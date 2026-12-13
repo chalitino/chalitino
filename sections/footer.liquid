@@ -70,7 +70,7 @@
     </div>
 
     <div class="footer__bottom">
-      <p class="footer__legal">{{ 'sections.footer.legal' | t: year: 'now' | date: '%Y', name: shop.name }} · <a href="https://www.shopify.com" rel="nofollow" target="_blank">{{ 'general.powered_by' | t }}</a></p>
+      <p class="footer__legal">{%- assign year = 'now' | date: '%Y' -%}{{ 'sections.footer.legal' | t: year: year, name: shop.name }} · <a href="https://www.shopify.com" rel="nofollow" target="_blank">{{ 'general.powered_by' | t }}</a></p>
       {%- if section.settings.show_social -%}
         <ul class="footer__social" role="list" aria-label="{{ 'sections.footer.follow' | t }}">
           {%- assign socials = 'instagram,facebook,linkedin,tiktok,youtube' | split: ',' -%}
