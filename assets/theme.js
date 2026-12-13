@@ -61,7 +61,7 @@
 
   /* ---- reveal on scroll ------------------------------------------------- */
   const revealIO = ('IntersectionObserver' in window && !reduce()) ? new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-inview'); revealIO.unobserve(e.target); } });
+    entries.forEach((e) => { if (e.isIntersecting || e.boundingClientRect.bottom < 0) { e.target.classList.add('is-inview'); revealIO.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }) : null;
   const observeReveal = (root = doc) => {
     root.querySelectorAll('[data-reveal]:not(.is-inview)').forEach((el) => {

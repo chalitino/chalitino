@@ -95,7 +95,7 @@
         {%- endif -%}
         {%- if section.settings.show_apply and shop.customer_accounts_enabled -%}
           {%- if customer == nil -%}
-            <a class="btn btn--small header__apply" href="{{ section.settings.apply_url | default: routes.account_register_url }}">{{ section.settings.apply_label | default: 'header.apply' | t }}</a>
+            <a class="btn btn--small header__apply" href="{{ section.settings.apply_url | default: routes.account_register_url }}">{% if section.settings.apply_label != blank %}{{ section.settings.apply_label | escape }}{% else %}{{ 'header.apply' | t }}{% endif %}</a>
           {%- elsif trade != 'true' -%}
             <a class="btn btn--small btn--secondary header__apply" href="{{ routes.account_url }}">{{ 'products.product.trade.awaiting_approval' | t }}</a>
           {%- endif -%}
@@ -154,7 +154,7 @@
           {%- if customer -%}
             <a class="btn btn--secondary btn--full" href="{{ routes.account_url }}">{% render 'icon', name: 'user', size: 18 %} {{ 'header.my_account' | t }}</a>
           {%- else -%}
-            <a class="btn btn--full" href="{{ section.settings.apply_url | default: routes.account_register_url }}">{{ section.settings.apply_label | default: 'header.apply' | t }}</a>
+            <a class="btn btn--full" href="{{ section.settings.apply_url | default: routes.account_register_url }}">{% if section.settings.apply_label != blank %}{{ section.settings.apply_label | escape }}{% else %}{{ 'header.apply' | t }}{% endif %}</a>
             <a class="btn btn--secondary btn--full" href="{{ routes.account_login_url }}">{{ 'header.login' | t }}</a>
           {%- endif -%}
         {%- endif -%}

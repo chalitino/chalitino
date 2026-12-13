@@ -6,6 +6,7 @@
   <div class="page-width">
     <div class="announcement__inner">
       <wt-marquee class="marquee" data-play="{{ section.settings.autoplay }}">
+        <div class="marquee__viewport">
         <div class="marquee__track" aria-live="off">
           {%- for block in section.blocks -%}
             {%- assign species = block.settings.species -%}
@@ -14,6 +15,7 @@
               {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
             </div>
           {%- endfor -%}
+        </div>
         </div>
         {%- if section.blocks.size > 1 -%}
         <button class="marquee__toggle icon-btn" type="button" aria-pressed="false" aria-label="{{ 'general.pause' | t }}">

@@ -50,8 +50,8 @@
 
       {%- if section.settings.show_newsletter -%}
         <div class="footer__col newsletter">
-          <h2 class="eyebrow footer__heading">{{ section.settings.newsletter_heading | default: 'general.newsletter.heading' | t }}</h2>
-          <p>{{ section.settings.newsletter_text | default: 'general.newsletter.text' | t }}</p>
+          <h2 class="eyebrow footer__heading">{% if section.settings.newsletter_heading != blank %}{{ section.settings.newsletter_heading | escape }}{% else %}{{ 'general.newsletter.heading' | t }}{% endif %}</h2>
+          <p>{% if section.settings.newsletter_text != blank %}{{ section.settings.newsletter_text | escape }}{% else %}{{ 'general.newsletter.text' | t }}{% endif %}</p>
           {%- form 'customer', id: 'FooterNewsletter', class: 'newsletter__form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
             <div class="field">

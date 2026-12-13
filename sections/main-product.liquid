@@ -164,9 +164,9 @@
 
           {%- when 'features' -%}
             <ul class="product__features" role="list" {{ block.shopify_attributes }}>
-              <li class="product__feature">{% render 'icon', name: 'leaf', size: 20 %}<span>{{ block.settings.f1 | default: 'products.product.facts.single_ingredient' | t }}</span></li>
-              <li class="product__feature">{% render 'icon', name: 'wind', size: 20 %}<span>{{ block.settings.f2 | default: 'products.product.facts.slow_dried' | t }}</span></li>
-              <li class="product__feature">{% render 'icon', name: 'barcode', size: 20 %}<span>{{ block.settings.f3 | default: 'products.product.facts.traceable' | t }}</span></li>
+              <li class="product__feature">{% render 'icon', name: 'leaf', size: 20 %}<span>{% if block.settings.f1 != blank %}{{ block.settings.f1 | escape }}{% else %}{{ 'products.product.facts.single_ingredient' | t }}{% endif %}</span></li>
+              <li class="product__feature">{% render 'icon', name: 'wind', size: 20 %}<span>{% if block.settings.f2 != blank %}{{ block.settings.f2 | escape }}{% else %}{{ 'products.product.facts.slow_dried' | t }}{% endif %}</span></li>
+              <li class="product__feature">{% render 'icon', name: 'barcode', size: 20 %}<span>{% if block.settings.f3 != blank %}{{ block.settings.f3 | escape }}{% else %}{{ 'products.product.facts.traceable' | t }}{% endif %}</span></li>
             </ul>
 
           {%- when 'description' -%}

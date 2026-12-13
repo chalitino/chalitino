@@ -26,7 +26,7 @@
 {%- if has_any -%}
 <div class="facts" data-reveal>
   <div class="facts__head">
-    <h2 class="facts__title">{{ heading | default: 'products.product.facts.title' | t }}</h2>
+    <h2 class="facts__title">{% if heading != blank %}{{ heading | escape }}{% else %}{{ 'products.product.facts.title' | t }}{% endif %}</h2>
     {%- if claims != blank -%}<p class="facts__claim">{{ claims }}</p>{%- endif -%}
   </div>
   <dl class="facts__list">

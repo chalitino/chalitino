@@ -5,7 +5,7 @@
         <div class="section__head section__head--row">
           <div>
             <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
-            <h2 class="h-m">{{ section.settings.heading | default: 'products.product.recommendations' | t }}</h2>
+            <h2 class="h-m">{% if section.settings.heading != blank %}{{ section.settings.heading | escape }}{% else %}{{ 'products.product.recommendations' | t }}{% endif %}</h2>
           </div>
         </div>
         <ul class="product-grid" role="list">
