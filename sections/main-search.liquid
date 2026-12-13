@@ -5,9 +5,10 @@
   assign trade = trade | strip
   assign sort_by = search.sort_by | default: search.default_sort_by
 -%}
+{%- assign terms = search.terms | escape -%}
 <div class="page-width" data-section-id="{{ section.id }}">
   <div class="page-head">
-    <h1 class="page-head__title">{% if search.performed %}{{ 'sections.search.results_for' | t: terms: search.terms | escape }}{% else %}{{ 'sections.search.title' | t }}{% endif %}</h1>
+    <h1 class="page-head__title">{% if search.performed %}{{ 'sections.search.results_for' | t: terms: terms }}{% else %}{{ 'sections.search.title' | t }}{% endif %}</h1>
     <form action="{{ routes.search_url }}" method="get" role="search" class="search-form search-page__form">
       <input type="hidden" name="options[prefix]" value="last">
       {% render 'icon', name: 'search', size: 22 %}
@@ -38,7 +39,7 @@
             <div class="active-facets" data-active-facets>{%- render 'active-facets', results: search -%}</div>
             <div class="collection-grid-wrap" data-collection-grid>
               {%- if search.results_count == 0 -%}
-                <div class="collection-empty"><p class="h-s">{{ 'sections.search.no_results' | t: terms: search.terms | escape }}</p><p class="muted">{{ 'sections.search.no_results_hint' | t }}</p></div>
+                <div class="collection-empty"><p class="h-s">{{ 'sections.search.no_results' | t: terms: terms }}</p><p class="muted">{{ 'sections.search.no_results_hint' | t }}</p></div>
               {%- else -%}
                 {%- assign products = search.results | where: 'object_type', 'product' -%}
                 {%- if products.size > 0 -%}
