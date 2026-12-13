@@ -3,7 +3,8 @@
     <div class="image-text{% if section.settings.reverse %} image-text--reverse{% endif %}" style="--ratio: {{ section.settings.ratio }}">
       <div class="image-text__media" data-reveal="scale">
         {%- if section.settings.image -%}
-          {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1400', sizes: '(min-width: 990px) 48vw, 92vw', loading: 'lazy', alt: section.settings.image.alt | default: section.settings.heading }}
+          {%- assign img_alt = section.settings.image.alt | default: section.settings.heading -%}
+          {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1400', sizes: '(min-width: 990px) 48vw, 92vw', loading: 'lazy', alt: img_alt }}
         {%- else -%}
           {{ 'image' | placeholder_svg_tag }}
         {%- endif -%}

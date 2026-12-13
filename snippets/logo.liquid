@@ -24,5 +24,5 @@
 {%- if file -%}
   {{ file | image_url: width: 600 | image_tag: width: w, height: h, class: class, alt: shop.name, loading: 'eager' }}
 {%- else -%}
-  <span class="logo-svg {{ class }}" style="--logo-w: {{ w }}px; --logo-ratio: {{ ratio }}">{{ asset | inline_asset_content }}</span>
+  <span class="logo-svg {{ class }}" role="img" aria-label="{{ shop.name | escape }}" style="--logo-w: {{ w }}px; --logo-ratio: {{ ratio }}; --logo-mask: url('{{ asset | asset_url }}')"></span>
 {%- endif -%}

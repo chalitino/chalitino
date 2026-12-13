@@ -14,10 +14,12 @@
           <div class="gallery__slide" data-media-id="{{ m.id }}" data-media-type="{{ m.media_type }}" role="group" aria-roledescription="slide" aria-label="{{ 'accessibility.slide_of' | t: current: forloop.index, total: media.size }}">
             {%- case m.media_type -%}
               {%- when 'image' -%}
+                {%- assign m_alt = m.alt | default: product.title -%}
+                {%- assign m_full = m | image_url: width: 2400 -%}
                 {%- if forloop.first -%}
-                  {{ m | image_url: width: 1600 | image_tag: widths: '480, 720, 960, 1200, 1600', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: m.alt | default: product.title, data-full: m | image_url: width: 2400 }}
+                  {{ m | image_url: width: 1600 | image_tag: widths: '480, 720, 960, 1200, 1600', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'eager', fetchpriority: 'high', alt: m_alt, data-full: m_full }}
                 {%- else -%}
-                  {{ m | image_url: width: 1600 | image_tag: widths: '480, 720, 960, 1200, 1600', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'lazy', alt: m.alt | default: product.title, data-full: m | image_url: width: 2400 }}
+                  {{ m | image_url: width: 1600 | image_tag: widths: '480, 720, 960, 1200, 1600', sizes: '(min-width: 990px) 55vw, 100vw', loading: 'lazy', alt: m_alt, data-full: m_full }}
                 {%- endif -%}
               {%- when 'video' -%}
                 {{ m | video_tag: controls: true, muted: true, loop: false, preload: 'metadata', image_size: '1200x' }}

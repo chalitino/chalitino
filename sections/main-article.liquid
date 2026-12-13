@@ -4,7 +4,8 @@
     <h1 class="article__title">{{ article.title | escape }}</h1>
   </div>
   {%- if article.image and section.settings.show_image -%}
-    <div class="article__media" data-reveal="scale">{{ article.image | image_url: width: 1800 | image_tag: widths: '720, 1080, 1800', sizes: '(min-width: 1080px) 1080px, 100vw', loading: 'eager', alt: article.image.alt | default: article.title }}</div>
+    {%- assign art_alt = article.image.alt | default: article.title -%}
+    <div class="article__media" data-reveal="scale">{{ article.image | image_url: width: 1800 | image_tag: widths: '720, 1080, 1800', sizes: '(min-width: 1080px) 1080px, 100vw', loading: 'eager', alt: art_alt }}</div>
   {%- endif -%}
   <div class="prose article__body page-width--narrow" style="padding:0; margin-inline:auto" data-reveal>{{ article.content }}</div>
   {%- if article.tags.size > 0 and section.settings.show_tags -%}

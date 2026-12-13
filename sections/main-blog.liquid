@@ -11,7 +11,7 @@
         {%- for article in blog.articles -%}
           <li data-reveal style="--i: {{ forloop.index0 | modulo: 6 }}">
             <a class="article-card" href="{{ article.url }}">
-              <div class="article-card__media">{%- if article.image -%}{{ article.image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '(min-width: 990px) 33vw, 92vw', loading: 'lazy', alt: article.image.alt | default: article.title }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}</div>
+              <div class="article-card__media">{%- if article.image -%}{%- assign art_alt = article.image.alt | default: article.title -%}{{ article.image | image_url: width: 900 | image_tag: widths: '450, 900', sizes: '(min-width: 990px) 33vw, 92vw', loading: 'lazy', alt: art_alt }}{%- else -%}{{ 'image' | placeholder_svg_tag }}{%- endif -%}</div>
               <p class="article-card__meta">{{ article.published_at | date: format: 'short' }}{% if section.settings.show_author %} · {{ 'sections.blog.by' | t: author: article.author }}{% endif %}</p>
               <h2 class="article-card__title">{{ article.title | escape }}</h2>
               {%- if section.settings.show_excerpt -%}<p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 28 }}</p>{%- endif -%}
