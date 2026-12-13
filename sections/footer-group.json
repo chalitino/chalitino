@@ -7,8 +7,8 @@
       "settings": { "color_scheme": "scheme-3", "show_address": true, "show_trade": true, "show_newsletter": true, "show_social": true, "show_localization": true, "show_payment": true },
       "blocks": {
         "m1": { "type": "menu", "settings": { "heading": "Assortiment", "menu": "b2b-categorieen" } },
-        "m2": { "type": "menu", "settings": { "heading": "Zakelijk", "menu": "b2b-footer" } },
-        "m3": { "type": "menu", "settings": { "heading": "Service", "menu": "wico-service" } }
+        "m2": { "type": "menu", "settings": { "heading": "Zakelijk", "menu": "wt-v2-zakelijk" } },
+        "m3": { "type": "menu", "settings": { "heading": "Service", "menu": "wt-v2-service" } }
       },
       "block_order": ["m1", "m2", "m3"]
     }

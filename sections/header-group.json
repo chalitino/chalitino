@@ -14,7 +14,7 @@
     },
     "header": {
       "type": "header",
-      "settings": { "color_scheme": "scheme-1", "menu": "b2b-nav", "mega_item": "Assortiment", "species_menu": "diersoorten", "show_utility": true, "show_cutoff": true, "utility_text": "Voor dierenwinkels, groothandel en merken", "utility_menu": "b2b-footer", "show_localization": true, "show_favorites": true, "show_apply": true, "apply_label": "Account aanvragen", "promo_species": "chicken", "promo_dog": 4, "promo_title": "Nieuw op het schap", "promo_line": "elke maand iets nieuws" }
+      "settings": { "color_scheme": "scheme-1", "menu": "wt-v2-hoofdmenu", "mega_item": "Assortiment", "species_menu": "diersoorten", "show_utility": true, "show_cutoff": true, "utility_text": "Voor dierenwinkels, groothandel en merken", "utility_menu": "wt-v2-service", "show_localization": true, "show_favorites": true, "show_apply": true, "apply_label": "Account aanvragen", "promo_species": "chicken", "promo_dog": 4, "promo_title": "Nieuw op het schap", "promo_line": "elke maand iets nieuws" }
     }
   },
   "order": ["announcement", "header"]
