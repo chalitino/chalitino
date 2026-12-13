@@ -81,7 +81,8 @@
       this.thumbs.forEach((th, k) => { th.setAttribute('aria-selected', k === this.index ? 'true' : 'false'); th.tabIndex = k === this.index ? 0 : -1; });
       this.dots.forEach((d, k) => d.setAttribute('aria-current', k === this.index ? 'true' : 'false'));
       this.slides.forEach((s, k) => { if (k !== this.index) s.querySelectorAll('video').forEach((v) => v.pause()); });
-      const th = this.thumbs[this.index]; th && th.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce() ? 'auto' : 'smooth' });
+      const th = this.thumbs[this.index];
+      if (th) { const strip = th.parentElement, sr = strip.getBoundingClientRect(), tr = th.getBoundingClientRect(); strip.scrollTo({ left: strip.scrollLeft + (tr.left - sr.left) - (sr.width - tr.width) / 2, behavior: reduce() ? 'auto' : 'smooth' }); }
     }
     show(i) {
       this.mark(i);
