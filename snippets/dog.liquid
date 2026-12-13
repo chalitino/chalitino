@@ -2,9 +2,12 @@
   One of the ten crayon dogs from the brand book (brand rule: a dog stands on Cream or a flat
   species colour, never on Brown or on a photo; one dog at a time; never recoloured or cropped).
   Accepts:
-    n       (Number 1-10)  which dog. 1 striped sweater, 2 dalmatian with scarf, 3 shaggy with bow,
-                           4 plaid sweater, 5 pink poodle, 6 dachshund, 7 small dachshund with hearts,
-                           8 spotted dog lying down, 9 party hat, 10 running dog with stars
+    n       (Number 1-10)  which dog (numbering = the brand's Funny-Dog-N files):
+                           1 small dachshund with hearts (wide), 2 shaggy white dog with blue bow (tall),
+                           3 purple running dog with stars (wide), 4 dalmatian with red scarf (tall),
+                           5 pink poodle, 6 brown dog in striped sweater (tall), 7 white dog in plaid sweater,
+                           8 blue dog with party hat, 9 spotted dog lying down (wide), 10 yellow dachshund (wide)
+                           Light dogs (2, 7, 9) read best on Cream; the others also work on a species colour.
     width   (Number)       rendered width in px (default 180)
     motion  (String)       '' | 'idle' | 'peek' | 'trot' | 'nod'  (CSS classes dog--idle …; reduced motion turns them off)
     flip    (Boolean)      mirror so the dog faces the text (brand rule: mirroring is allowed)
@@ -19,7 +22,7 @@
   assign w = width | default: 180
   assign file = 'dog-' | append: num | append: '.webp'
   assign src = file | asset_url
-  assign ratios = '1.21,1.15,1.20,0.84,1.08,0.76,0.52,0.60,0.88,0.49' | split: ','
+  assign ratios = '0.517,1.187,0.495,1.157,1.063,1.376,0.906,0.881,0.592,0.745' | split: ','
   assign idx = num | minus: 1
   assign ratio = ratios[idx] | times: 1.0
   assign h = w | times: ratio | round
