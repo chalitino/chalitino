@@ -1,0 +1,11 @@
+{%- comment -%} Chips for active filters. Accepts: results {%- endcomment -%}
+{%- for f in results.filters -%}
+  {%- for v in f.active_values -%}
+    <a class="active-facets__item" href="{{ v.url_to_remove }}" data-facet-link aria-label="{{ 'accessibility.remove' | t: title: v.label }}">{{ f.label }}: {{ v.label | escape }} {% render 'icon', name: 'close', size: 12 %}</a>
+  {%- endfor -%}
+  {%- if f.type == 'price_range' -%}
+    {%- if f.min_value.value != nil or f.max_value.value != nil -%}
+      <a class="active-facets__item" href="{{ f.url_to_remove }}" data-facet-link>{{ f.label }}: {% if f.min_value.value %}{{ f.min_value.value | money }}{% else %}{{ 0 | money }}{% endif %}–{% if f.max_value.value %}{{ f.max_value.value | money }}{% else %}{{ f.range_max | money }}{% endif %} {% render 'icon', name: 'close', size: 12 %}</a>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}

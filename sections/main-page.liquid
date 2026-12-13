@@ -1,0 +1,12 @@
+<div class="page-width page-width--narrow section" style="padding-top: var(--space-6)">
+  {%- render 'breadcrumbs' -%}
+  <div class="page-head" style="padding-top: var(--space-5)" data-reveal>
+    {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+    <h1 class="page-head__title">{{ page.title | escape }}</h1>
+  </div>
+  <div class="prose article__body" data-reveal style="--i:1">{{ page.content }}</div>
+</div>
+
+{% schema %}
+{ "name": "Pagina", "tag": "section", "settings": [ { "type": "text", "id": "eyebrow", "label": "Bovenregel" } ] }
+{% endschema %}

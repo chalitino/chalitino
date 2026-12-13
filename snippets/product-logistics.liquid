@@ -1,0 +1,29 @@
+{%- comment -%} Logistics block from b2b.* metafields. Accepts: product {%- endcomment -%}
+{%- assign pm = product.metafields -%}
+{%- liquid
+    assign lg = pm.b2b
+    assign has_lg = false
+    if lg.zakjes_per_karton.value != blank or lg.kartons_per_pallet.value != blank or lg.karton_afmetingen.value != blank or lg.ean_zak.value != blank or lg.ean_karton.value != blank or lg.moq_wederverkoop.value != blank or lg.levertijd.value != blank or lg.productsheet_pdf.value != blank or pm.custom.nummer.value != blank
+      assign has_lg = true
+    endif
+  -%}
+  {%- if has_lg -%}
+  <div class="facts facts--logistics" data-reveal>
+    <div class="facts__head"><h2 class="facts__title">{{ 'products.product.logistics.title' | t }}</h2></div>
+    <dl class="facts__list">
+      {%- if pm.custom.nummer.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.sku' | t }}</dt><dd>{{ pm.custom.nummer.value }}</dd></div>{%- endif -%}
+      {%- if lg.zakjes_per_karton.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.bags_per_carton' | t }}</dt><dd>{{ lg.zakjes_per_karton.value }}</dd></div>{%- endif -%}
+      {%- if lg.kartons_per_pallet.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.cartons_per_pallet' | t }}</dt><dd>{{ lg.kartons_per_pallet.value }}</dd></div>{%- endif -%}
+      {%- if lg.karton_afmetingen.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.carton_dimensions' | t }}</dt><dd>{{ lg.karton_afmetingen.value }}</dd></div>{%- endif -%}
+      {%- if lg.karton_gewicht.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.carton_weight' | t }}</dt><dd>{{ lg.karton_gewicht.value }}</dd></div>{%- endif -%}
+      {%- if lg.pallet_lagen.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.pallet_layers' | t }}</dt><dd>{{ lg.pallet_lagen.value }}</dd></div>{%- endif -%}
+      {%- if lg.ean_zak.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.ean_bag' | t }}</dt><dd class="mono">{{ lg.ean_zak.value }}</dd></div>{%- endif -%}
+      {%- if lg.ean_karton.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.ean_carton' | t }}</dt><dd class="mono">{{ lg.ean_karton.value }}</dd></div>{%- endif -%}
+      {%- if lg.moq_wederverkoop.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.moq_resale' | t }}</dt><dd>{{ lg.moq_wederverkoop.value }} {{ 'products.product.logistics.cartons' | t }}</dd></div>{%- endif -%}
+      {%- if lg.moq_private_label.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.moq_private_label' | t }}</dt><dd>{{ lg.moq_private_label.value }} {{ 'products.product.logistics.bags' | t }}</dd></div>{%- endif -%}
+      {%- if lg.levertijd.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.lead_time' | t }}</dt><dd>{{ lg.levertijd.value }}</dd></div>{%- endif -%}
+      {%- if lg.private_label_mogelijk.value == true -%}<div class="facts__row"><dt>{{ 'products.product.logistics.private_label_possible' | t }}</dt><dd>{{ 'products.product.logistics.yes' | t }}</dd></div>{%- endif -%}
+      {%- if lg.productsheet_pdf.value != blank -%}<div class="facts__row"><dt>{{ 'products.product.logistics.product_sheet' | t }}</dt><dd><a class="text-link" href="{{ lg.productsheet_pdf.value.url }}" target="_blank" rel="noopener">{% render 'icon', name: 'download', size: 16 %} {{ 'general.download' | t }}</a></dd></div>{%- endif -%}
+    </dl>
+  </div>
+  {%- endif -%}

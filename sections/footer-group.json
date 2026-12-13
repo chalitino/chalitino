@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Voettekstgroep",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": { "color_scheme": "scheme-2", "show_address": true, "show_newsletter": true, "show_social": true, "show_payment": true },
+      "blocks": {
+        "m1": { "type": "menu", "settings": { "heading": "Assortiment", "menu": "wico-shop" } },
+        "m2": { "type": "menu", "settings": { "heading": "Zakelijk", "menu": "b2b-footer" } },
+        "m3": { "type": "menu", "settings": { "heading": "Service", "menu": "wico-service" } }
+      },
+      "block_order": ["m1", "m2", "m3"]
+    }
+  },
+  "order": ["footer"]
+}

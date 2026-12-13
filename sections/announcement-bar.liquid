@@ -1,0 +1,63 @@
+{%- liquid
+  assign scheme = section.settings.color_scheme
+-%}
+{%- if section.blocks.size > 0 -%}
+<div class="announcement color-{{ scheme }}" role="region" aria-label="{{ 'sections.announcement.label' | t | default: 'Mededeling' }}">
+  <div class="page-width">
+    <div class="announcement__inner">
+      <wt-marquee class="marquee" data-play="{{ section.settings.autoplay }}">
+        <div class="marquee__track" aria-live="off">
+          {%- for block in section.blocks -%}
+            {%- assign species = block.settings.species -%}
+            <div class="marquee__item" {{ block.shopify_attributes }}>
+              {%- if species != blank -%}<span class="species-dot" style="--species: var(--species-{{ species }})" aria-hidden="true"></span>{%- endif -%}
+              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if section.blocks.size > 1 -%}
+        <button class="marquee__toggle icon-btn" type="button" aria-pressed="false" aria-label="{{ 'general.pause' | t }}">
+          <span data-icon-pause>{% render 'icon', name: 'pause', size: 14 %}</span>
+          <span data-icon-play hidden>{% render 'icon', name: 'play', size: 14 %}</span>
+        </button>
+        {%- endif -%}
+      </wt-marquee>
+      {%- if section.settings.show_localization and localization.available_languages.size > 1 -%}
+        <div class="announcement__lang">{% render 'localization', id: 'AnnouncementLocalization' %}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Mededelingenbalk",
+  "class": "section-announcement",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-2" },
+    { "type": "checkbox", "id": "autoplay", "label": "Automatisch laten lopen", "default": true, "info": "Bezoekers kunnen altijd pauzeren." },
+    { "type": "checkbox", "id": "show_localization", "label": "Taalkeuze tonen", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Tekst",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Tekst", "default": "100% natuurlijk · één ingrediënt" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "select", "id": "species", "label": "Kleurstip", "default": "", "options": [
+          { "value": "", "label": "Geen" }, { "value": "beef", "label": "Rund" }, { "value": "chicken", "label": "Kip" }, { "value": "turkey", "label": "Kalkoen" }, { "value": "duck", "label": "Eend" }, { "value": "ostrich", "label": "Struisvogel" }, { "value": "lamb", "label": "Lam" }, { "value": "goat", "label": "Geit" }, { "value": "deer", "label": "Hert" }, { "value": "wild_boar", "label": "Wild zwijn" }, { "value": "pork", "label": "Varken" }, { "value": "horse", "label": "Paard" }, { "value": "rabbit", "label": "Konijn" }, { "value": "camel", "label": "Kameel" }, { "value": "fish", "label": "Vis" }, { "value": "yak", "label": "Yakmelk" }, { "value": "supplement", "label": "Supplement" } ] }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "text", "settings": { "text": "100% natuurlijk · één ingrediënt", "species": "chicken" } },
+      { "type": "text", "settings": { "text": "Levering in 15 EU-landen", "species": "fish" } },
+      { "type": "text", "settings": { "text": "Gratis verzending vanaf € 350 (NL/BE)", "species": "deer" } },
+      { "type": "text", "settings": { "text": "Private label vanaf 1 pallet", "species": "beef" } }
+    ]
+  }
+}
+{% endschema %}

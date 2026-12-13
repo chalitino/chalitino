@@ -1,0 +1,33 @@
+<section class="recommendations color-{{ section.settings.color_scheme }}">
+  <wt-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent={{ section.settings.intent }}">
+    {%- if recommendations.performed and recommendations.products_count > 0 -%}
+      <div class="page-width">
+        <div class="section__head section__head--row">
+          <div>
+            <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            <h2 class="h-m">{{ section.settings.heading | default: 'products.product.recommendations' | t }}</h2>
+          </div>
+        </div>
+        <ul class="product-grid" role="list">
+          {%- for product in recommendations.products -%}
+            <li>{% render 'product-card', product: product, index: forloop.index0 %}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </wt-recommendations>
+</section>
+
+{% schema %}
+{
+  "name": "Aanbevelingen",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Past erbij" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Vaak samen besteld" },
+    { "type": "range", "id": "limit", "label": "Aantal", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "select", "id": "intent", "label": "Soort", "default": "related", "options": [ { "value": "related", "label": "Vergelijkbaar" }, { "value": "complementary", "label": "Aanvullend" } ] }
+  ]
+}
+{% endschema %}

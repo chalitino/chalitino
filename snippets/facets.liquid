@@ -1,0 +1,53 @@
+{%- comment -%} Storefront filters. Accepts: results (collection or search), section_id, mobile (Boolean) {%- endcomment -%}
+{%- liquid
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign filter_count = 0
+  for f in results.filters
+    assign filter_count = filter_count | plus: f.active_values.size
+    if f.type == 'price_range'
+      if f.min_value.value != nil or f.max_value.value != nil
+        assign filter_count = filter_count | plus: 1
+      endif
+    endif
+  endfor
+  assign fid = 'Facets-' | append: section_id
+  if mobile
+    assign fid = fid | append: '-mobile'
+  endif
+-%}
+<form class="facets" id="{{ fid }}" data-facets-form>
+  {%- if results.terms -%}<input type="hidden" name="q" value="{{ results.terms | escape }}"><input type="hidden" name="options[prefix]" value="last">{%- endif -%}
+  <input type="hidden" name="sort_by" value="{{ sort_by }}">
+  {%- for f in results.filters -%}
+    {%- assign is_species = false -%}
+    {%- if f.label contains 'Diersoort' or f.label contains 'diersoort' or f.label contains 'Species' -%}{%- assign is_species = true -%}{%- endif -%}
+    <details class="facet" data-index="{{ forloop.index }}"{% if forloop.index <= 3 or f.active_values.size > 0 %} open{% endif %}>
+      <summary class="facet__summary"><span>{{ f.label | escape }}{% if f.active_values.size > 0 %} <span class="chip" style="margin-left:.3em">{{ f.active_values.size }}</span>{% endif %}</span>{% render 'icon', name: 'chevron-down', size: 18 %}</summary>
+      <div class="facet__body">
+        {%- case f.type -%}
+          {%- when 'boolean' or 'list' -%}
+            {%- for v in f.values -%}
+              {%- capture sp -%}{%- if is_species -%}{%- render 'species', text: v.label -%}{%- endif -%}{%- endcapture -%}
+              {%- assign sp = sp | strip | split: '|' -%}
+              <label class="facet__option{% if v.count == 0 and v.active == false %} is-disabled{% endif %}">
+                <input type="checkbox" name="{{ v.param_name }}" value="{{ v.value | escape }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}>
+                {%- if is_species and sp[0] != blank and sp[0] != 'other' -%}<span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{%- endif -%}
+                <span>{{ v.label | escape }}</span><span class="facet__count">{{ v.count }}</span>
+              </label>
+            {%- endfor -%}
+          {%- when 'price_range' -%}
+            {%- assign max = f.range_max | money_without_currency | replace: ',', '.' | ceil -%}
+            <p class="field__hint" style="grid-column: 1 / -1">{{ 'products.facets.max_price' | t: price: f.range_max | money }}</p>
+            <div class="facet__price">
+              <div class="field"><label class="field__label" for="{{ fid }}-min">{{ 'products.facets.from' | t }}</label><input class="field__input" id="{{ fid }}-min" type="number" name="{{ f.min_value.param_name }}" inputmode="decimal" min="0" max="{{ max }}" placeholder="0" {% if f.min_value.value %}value="{{ f.min_value.value | money_without_currency | replace: ',', '.' }}"{% endif %}></div>
+              <div class="field"><label class="field__label" for="{{ fid }}-max">{{ 'products.facets.to' | t }}</label><input class="field__input" id="{{ fid }}-max" type="number" name="{{ f.max_value.param_name }}" inputmode="decimal" min="0" max="{{ max }}" placeholder="{{ max }}" {% if f.max_value.value %}value="{{ f.max_value.value | money_without_currency | replace: ',', '.' }}"{% endif %}></div>
+            </div>
+        {%- endcase -%}
+      </div>
+    </details>
+  {%- endfor -%}
+  {%- if filter_count > 0 -%}
+    <a class="text-link active-facets__clear" style="margin-top: var(--space-4)" href="{{ results.url | default: routes.search_url }}{% if results.terms %}?q={{ results.terms | url_encode }}{% endif %}" data-facet-link>{{ 'products.facets.clear_all' | t }}</a>
+  {%- endif -%}
+  <noscript><button class="btn btn--small" type="submit" style="margin-top: var(--space-4)">{{ 'products.facets.apply' | t }}</button></noscript>
+</form>

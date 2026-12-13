@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "main-collection", "settings": { "per_page": 24, "show_description": true, "species_banner": true, "show_image": true, "subnav": "diersoorten", "enable_filtering": true, "filter_layout": "sidebar", "enable_sorting": true } },
+    "cta": { "type": "cta-band", "settings": { "color_scheme": "scheme-2", "accent": "nog geen account?", "heading": "Inkoopprijzen zien? Vraag een account aan", "text": "Binnen een werkdag goedgekeurd. Daarna bestel je per zakje, karton of pallet.", "button_label": "Account aanvragen", "button_url": "shopify://pages/account-aanvragen", "button2_label": "", "button2_url": "" } }
+  },
+  "order": ["main", "cta"]
+}

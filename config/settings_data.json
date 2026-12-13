@@ -1,0 +1,80 @@
+{
+  "current": {
+    "logo_width": 168,
+    "logo_width_mobile": 132,
+    "color_schemes": {
+      "scheme-1": {
+        "settings": { "background": "#F3E6CF", "text": "#3B2416", "muted": "#6B4A38", "line": "#D6C3A1", "surface": "#E6D5B5", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#F0B43A" }
+      },
+      "scheme-2": {
+        "settings": { "background": "#3B2416", "text": "#F3E6CF", "muted": "#D6C3A1", "line": "#5A4030", "surface": "#4A3022", "button": "#F3E6CF", "button_text": "#3B2416", "accent": "#F0B43A" }
+      },
+      "scheme-3": {
+        "settings": { "background": "#E6D5B5", "text": "#3B2416", "muted": "#6B4A38", "line": "#C9B48E", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#F0B43A" }
+      },
+      "scheme-4": {
+        "settings": { "background": "#F0B43A", "text": "#3B2416", "muted": "#3B2416", "line": "#C98F24", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#3B2416" }
+      },
+      "scheme-5": {
+        "settings": { "background": "#8FBCE6", "text": "#3B2416", "muted": "#3B2416", "line": "#6E9BC5", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#3B2416" }
+      },
+      "scheme-6": {
+        "settings": { "background": "#9DB88A", "text": "#3B2416", "muted": "#3B2416", "line": "#7E9A6C", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#3B2416" }
+      }
+    },
+    "species_source": "brand",
+    "animal_metafield": "b2b.diersoort",
+    "body_size": 16,
+    "heading_scale": 100,
+    "show_accent_font": true,
+    "page_width": 1360,
+    "section_spacing": 110,
+    "radius": "soft",
+    "image_blend": "multiply",
+    "card_tile": "sand",
+    "card_ratio": "1/1",
+    "image_padding": 8,
+    "card_show_species": true,
+    "card_show_weight": true,
+    "card_show_facts": true,
+    "card_show_sku": false,
+    "card_second_image": true,
+    "card_quick_add": true,
+    "protein_metafield": "custom.eiwit",
+    "fat_metafield": "custom.vet",
+    "short_name_metafield": "custom.korte_naam",
+    "name_en_metafield": "custom.naam_en",
+    "content_metafield": "b2b.inhoud_per_zak",
+    "price_access": "approved",
+    "trade_tag": "b2b",
+    "trade_metafield": "custom.b2b_goedgekeurd",
+    "apply_page": "account-aanvragen",
+    "show_tax_note": true,
+    "zero_price_on_request": true,
+    "on_request_metafield": "custom.op_aanvraag",
+    "show_rrp": true,
+    "rrp_metafield": "custom.adviesprijs",
+    "show_carton": true,
+    "quote_page": "contact",
+    "cart_type": "drawer",
+    "cart_show_note": true,
+    "free_shipping_threshold": 350,
+    "free_shipping_countries": "NL, BE",
+    "motion_reveal": true,
+    "motion_page": true,
+    "motion_hover": true,
+    "predictive_search": true,
+    "search_collections": true,
+    "search_pages": true,
+    "org_legal_name": "Wico Diervoeding V.O.F.",
+    "org_street": "Maalbroekweg 1B",
+    "org_postcode": "6071 NS",
+    "org_city": "Swalmen",
+    "org_country": "Nederland",
+    "org_email": "info@wicotreats.com",
+    "org_phone": "+31 6 1314 8616",
+    "org_coc": "13033716",
+    "org_vat": "NL806311551B01"
+  },
+  "presets": {}
+}

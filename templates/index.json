@@ -1,0 +1,108 @@
+{
+  "sections": {
+    "hero": {
+      "type": "label-hero",
+      "settings": { "color_scheme": "scheme-1", "claim_num": "100%", "claim_text": "natuurlijk", "button_label": "Bekijk het assortiment", "button_url": "shopify://collections/alle-producten", "button2_label": "Account aanvragen", "button2_url": "shopify://pages/account-aanvragen", "button2_hide_trade": true, "autoplay": true, "interval": 6 },
+      "blocks": {
+        "s1": { "type": "slide", "settings": { "product": "wicotreats-kipfilet-100g-100-natuurlijk", "accent": "langzaam gedroogd", "title": "Kipfilet", "translations": "Chicken fillet, Hähnchenbrust, Filet de poulet", "weight": "100 g", "text": "" } },
+        "s2": { "type": "slide", "settings": { "product": "wicotreats-kophuid-hondensnack-250-g", "accent": "één ingrediënt", "title": "Runderkophuid", "translations": "Beef head skin, Rinderkopfhaut, Peau de bœuf", "weight": "250 g", "text": "" } },
+        "s3": { "type": "slide", "settings": { "product": "sprotjes-100g-gezonde-omega-3-vissnack", "accent": "vol omega 3", "title": "Sprotjes", "translations": "Sprats, Sprotten, Sprats", "weight": "100 g", "text": "" } },
+        "s4": { "type": "slide", "settings": { "product": "lamsoortjes-100-natuurlijk-hondensnack-100g", "accent": "voor de kleintjes", "title": "Lamsoortjes", "translations": "Lamb ears, Lammohren, Oreilles d'agneau", "weight": "100 g", "text": "" } }
+      },
+      "block_order": ["s1", "s2", "s3", "s4"]
+    },
+    "stats": {
+      "type": "stats",
+      "settings": { "color_scheme": "scheme-1" },
+      "blocks": {
+        "st1": { "type": "stat", "settings": { "number": "15", "label": "EU-landen waar we leveren" } },
+        "st2": { "type": "stat", "settings": { "number": "10", "label": "diersoorten, elk met eigen kleur" } },
+        "st3": { "type": "stat", "settings": { "number": "4", "label": "talen op elk etiket" } },
+        "st4": { "type": "stat", "settings": { "number": "1", "label": "ingrediënt per snack. Nooit meer." } }
+      },
+      "block_order": ["st1", "st2", "st3", "st4"]
+    },
+    "species": {
+      "type": "species-grid",
+      "settings": { "color_scheme": "scheme-1", "eyebrow": "Per diersoort", "heading": "Tien diersoorten, één ingrediënt", "text": "Elke soort heeft z'n eigen kleur op het etiket. Zo vindt de klant in de winkel in één oogopslag wat de hond lust.", "columns": 5, "show_count": true, "show_image": false },
+      "blocks": {
+        "sp1": { "type": "species", "settings": { "collection": "rund" } },
+        "sp2": { "type": "species", "settings": { "collection": "gevogelte" } },
+        "sp3": { "type": "species", "settings": { "collection": "paard" } },
+        "sp4": { "type": "species", "settings": { "collection": "lam-geit" } },
+        "sp5": { "type": "species", "settings": { "collection": "vis-zeevruchten" } },
+        "sp6": { "type": "species", "settings": { "collection": "hert-ree" } },
+        "sp7": { "type": "species", "settings": { "collection": "konijn" } },
+        "sp8": { "type": "species", "settings": { "collection": "varken" } },
+        "sp9": { "type": "species", "settings": { "collection": "kameel" } },
+        "sp10": { "type": "species", "settings": { "collection": "struisvogel" } }
+      },
+      "block_order": ["sp1", "sp2", "sp3", "sp4", "sp5", "sp6", "sp7", "sp8", "sp9", "sp10"]
+    },
+    "shelf": {
+      "type": "product-shelf",
+      "settings": { "color_scheme": "scheme-1", "collection": "bestsellers", "eyebrow": "Meest besteld", "heading": "De plank van deze maand", "text": "", "limit": 10, "show_line": true, "show_all": true }
+    },
+    "formats": {
+      "type": "formats",
+      "settings": { "color_scheme": "scheme-1", "eyebrow": "Hoe je het wilt", "heading": "Drie formaten, dezelfde snack", "text": "In het zakje, in de doos of onder je eigen merk. Het ingrediënt verandert nooit." },
+      "blocks": {
+        "f1": { "type": "format", "settings": { "title": "Gelabelde zakjes", "accent": "klaar voor de plank", "color": "#F0B43A", "text": "<p>Zakjes van 100 g tot 500 g met ons etiket in vier talen. Per karton bestellen, binnen een werkdag onderweg.</p>", "points": "Etiket in NL, EN, DE, FR\nBatch en THT op elk zakje\nEAN per zakje en per karton", "link_label": "Bekijk zakjes", "link": "shopify://collections/alle-producten" } },
+        "f2": { "type": "format", "settings": { "title": "Bulk", "accent": "voor de grote bak", "color": "#E0452C", "text": "<p>Dozen van 1, 5 en 10 kilo, zonder etiket per snack. Voor groothandel, hondenscholen en pensions.</p>", "points": "1, 5 en 10 kg\nPrijs per kilo\nVanaf één doos", "link_label": "Bekijk bulk", "link": "shopify://collections/bulk" } },
+        "f3": { "type": "format", "settings": { "title": "Private label", "accent": "jouw naam op de zak", "color": "#9DB88A", "text": "<p>Onze snack, jouw etiket. Wij drogen, verpakken en leveren traceerbaar aan. Vanaf één pallet.</p>", "points": "Eigen ontwerp of ons sjabloon\nBatchcode en THT per zakje\nProductblad per snack", "link_label": "Over private label", "link": "shopify://pages/private-label" } }
+      },
+      "block_order": ["f1", "f2", "f3"]
+    },
+    "process": {
+      "type": "process",
+      "settings": { "color_scheme": "scheme-3", "eyebrow": "Van hond tot hond uit te leggen", "heading": "Vijf stappen, elke stap te volgen", "text": "Elk zakje heeft een batchcode. Die leidt terug naar de leverancier, de droogdag en de controle.", "accent": "zo simpel is het" },
+      "blocks": {
+        "p1": { "type": "step", "settings": { "title": "Inkoop", "text": "Eén ingrediënt van gekeurde Europese leveranciers, per partij geregistreerd." } },
+        "p2": { "type": "step", "settings": { "title": "Drogen", "text": "Langzaam en op lage temperatuur. Geen toevoegingen, geen conservering." } },
+        "p3": { "type": "step", "settings": { "title": "Controle", "text": "Elke batch gekeurd op geur, hardheid en vocht voordat hij de zak in gaat." } },
+        "p4": { "type": "step", "settings": { "title": "Verpakken", "text": "Zakje, karton of bulk. Batchcode en THT op elke verpakking." } },
+        "p5": { "type": "step", "settings": { "title": "Leveren", "text": "Vanuit Swalmen naar vijftien EU-landen. Pallet, karton of één doos." } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5"]
+    },
+    "audiences": {
+      "type": "audiences",
+      "settings": { "color_scheme": "scheme-1", "eyebrow": "Wie we bedienen", "heading": "Voor iedereen die honden iets goeds wil geven", "text": "Van één schap in een dierenwinkel tot een pallet voor de groothandel.", "statement": "Eén aanvraag, binnen een werkdag antwoord.", "statement_text": "We keuren elke aanvraag met de hand. Daarna zie je inkoopprijzen en bestel je per zakje, karton of pallet.", "statement_button": "Account aanvragen", "statement_url": "shopify://pages/account-aanvragen" },
+      "blocks": {
+        "a1": { "type": "audience", "settings": { "title": "Dierenwinkels", "text": "Zakjes die zichzelf verkopen op het schap. Kleur per dier, naam in één woord, uitleg in vier talen." } },
+        "a2": { "type": "audience", "settings": { "title": "Groothandel & distributie", "text": "Pallets met vaste EAN's, productbladen per snack en levertijden waar je op kunt plannen." } },
+        "a3": { "type": "audience", "settings": { "title": "Online retailers", "text": "Witte productfoto's, teksten en voedingswaarden klaar om over te nemen." } },
+        "a4": { "type": "audience", "settings": { "title": "Private-label merken", "text": "Jouw etiket op onze snack. Vanaf één pallet, met batchcode en THT per zakje." } },
+        "a5": { "type": "audience", "settings": { "title": "Hondenscholen", "text": "Trainingssnacks in bulk. Klein, zacht, en honden werken er graag voor." } },
+        "a6": { "type": "audience", "settings": { "title": "Trimsalons, fokkers & pensions", "text": "Kauwsnacks voor rustige momenten. Per doos of per karton, zonder gedoe." } }
+      },
+      "block_order": ["a1", "a2", "a3", "a4", "a5", "a6"]
+    },
+    "story": {
+      "type": "story",
+      "settings": { "color_scheme": "scheme-1", "reverse": false, "eyebrow": "Ons verhaal", "heading": "Begonnen met één hond en één oven", "quote": "", "text": "<p>WicoTreats is in augustus 2025 opgericht in Swalmen. We drogen vlees, vis en orgaanvlees zoals het hoort: langzaam, zonder iets toe te voegen. Wat op het etiket staat, zit in de zak. Meer niet.</p>", "signature": "chalitino, oprichter", "button_label": "Lees ons verhaal", "button_url": "shopify://pages/ons-verhaal" },
+      "blocks": {
+        "fa1": { "type": "fact", "settings": { "label": "Sinds", "value": "2025" } },
+        "fa2": { "type": "fact", "settings": { "label": "Vanuit", "value": "Swalmen" } },
+        "fa3": { "type": "fact", "settings": { "label": "Ingrediënt", "value": "Eén" } }
+      },
+      "block_order": ["fa1", "fa2", "fa3"]
+    },
+    "faq": {
+      "type": "faq",
+      "settings": { "color_scheme": "scheme-1", "eyebrow": "Goed om te weten", "heading": "Vragen die we vaak krijgen", "button_label": "Stel je vraag", "button_url": "shopify://pages/contact", "schema": true },
+      "blocks": {
+        "q1": { "type": "qa", "settings": { "question": "Wat is de minimale bestelling?", "answer": "<p>Eén karton per snack. Voor bulk één doos van 1, 5 of 10 kilo. Voor private label één pallet.</p>", "open": true } },
+        "q2": { "type": "qa", "settings": { "question": "Hoe snel leveren jullie?", "answer": "<p>Voorraadartikelen gaan binnen één werkdag de deur uit vanuit Swalmen. Private label plannen we samen in, meestal binnen vier weken.</p>" } },
+        "q3": { "type": "qa", "settings": { "question": "Wanneer zie ik prijzen?", "answer": "<p>Zodra je zakelijke account is goedgekeurd. We keuren elke aanvraag met de hand, meestal binnen één werkdag.</p>" } },
+        "q4": { "type": "qa", "settings": { "question": "Zit er echt niets anders in?", "answer": "<p>Nee. Eén ingrediënt, langzaam gedroogd. Geen conservering, geen kleurstof, geen suiker.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": { "color_scheme": "scheme-2", "accent": "klaar om te bestellen?", "heading": "Vraag een zakelijk account aan", "text": "Binnen een werkdag goedgekeurd. Daarna inkoopprijzen, bestellen per karton en productbladen per snack.", "button_label": "Account aanvragen", "button_url": "shopify://pages/account-aanvragen", "button2_label": "Of bel ons", "button2_url": "shopify://pages/contact" }
+    }
+  },
+  "order": ["hero", "stats", "species", "shelf", "formats", "process", "audiences", "story", "faq", "cta"]
+}

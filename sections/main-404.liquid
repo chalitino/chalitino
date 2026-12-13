@@ -1,0 +1,9 @@
+<div class="page-width e404">
+  <p class="e404__code" aria-hidden="true">404</p>
+  <h1 class="h-l">{{ 'general.404.title' | t }}</h1>
+  <p class="intro">{{ 'general.404.text' | t }}</p>
+  <div class="btn-row"><a class="btn" href="{{ routes.all_products_collection_url }}">{{ 'general.404.button' | t }}</a><a class="btn btn--secondary" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></div>
+</div>
+{% schema %}
+{ "name": "404", "tag": "section", "settings": [] }
+{% endschema %}

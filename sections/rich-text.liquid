@@ -1,0 +1,48 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page-width{% if section.settings.narrow %} page-width--narrow{% endif %}">
+    <div class="rich-text{% if section.settings.center %} rich-text--center{% endif %}">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'eyebrow' -%}<p class="eyebrow" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+          {%- when 'accent' -%}<p class="accent-line" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</p>
+          {%- when 'heading' -%}<h2 class="{{ block.settings.size }}" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</h2>
+          {%- when 'text' -%}<div class="prose{% if block.settings.large %} intro{% endif %}" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'buttons' -%}
+            <div class="btn-row" data-reveal style="--i: {{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              {%- if block.settings.label1 != blank -%}<a class="btn" href="{{ block.settings.url1 }}">{{ block.settings.label1 | escape }}</a>{%- endif -%}
+              {%- if block.settings.label2 != blank -%}<a class="btn btn--secondary" href="{{ block.settings.url2 }}">{{ block.settings.label2 | escape }}</a>{%- endif -%}
+            </div>
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tekst",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "checkbox", "id": "narrow", "label": "Smalle kolom", "default": false },
+    { "type": "checkbox", "id": "center", "label": "Centreren", "default": false }
+  ],
+  "blocks": [
+    { "type": "eyebrow", "name": "Bovenregel", "limit": 1, "settings": [ { "type": "text", "id": "text", "label": "Tekst", "default": "Bovenregel" } ] },
+    { "type": "accent", "name": "Handgeschreven regel", "limit": 1, "settings": [ { "type": "text", "id": "text", "label": "Tekst", "default": "gewoon goed" } ] },
+    { "type": "heading", "name": "Kop", "limit": 1, "settings": [
+      { "type": "text", "id": "text", "label": "Tekst", "default": "Eén ingrediënt. Dat is het." },
+      { "type": "select", "id": "size", "label": "Grootte", "default": "h-l", "options": [ { "value": "h-xl", "label": "Extra groot" }, { "value": "h-l", "label": "Groot" }, { "value": "h-m", "label": "Middel" }, { "value": "h-s", "label": "Klein" } ] }
+    ] },
+    { "type": "text", "name": "Tekst", "settings": [
+      { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Vertel het verhaal in gewone woorden. Warm, open en zeker.</p>" },
+      { "type": "checkbox", "id": "large", "label": "Grotere letter", "default": true }
+    ] },
+    { "type": "buttons", "name": "Knoppen", "limit": 1, "settings": [
+      { "type": "text", "id": "label1", "label": "Knop 1", "default": "Bekijk het assortiment" }, { "type": "url", "id": "url1", "label": "Link 1" },
+      { "type": "text", "id": "label2", "label": "Knop 2" }, { "type": "url", "id": "url2", "label": "Link 2" }
+    ] }
+  ],
+  "presets": [ { "name": "Tekst", "blocks": [ { "type": "eyebrow" }, { "type": "heading" }, { "type": "text" } ] } ]
+}
+{% endschema %}

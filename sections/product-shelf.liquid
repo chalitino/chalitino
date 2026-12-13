@@ -1,0 +1,58 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.limit
+  assign products = collection.products
+-%}
+<section class="section section--tight color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="section__head section__head--row" data-reveal>
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h-m">{{ section.settings.heading | default: collection.title | escape }}</h2>
+        {%- if section.settings.text != blank -%}<p class="lead" style="margin-top: var(--space-2)">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+      <div class="carousel__nav">
+        <button class="carousel__btn" type="button" data-prev aria-label="{{ 'accessibility.scroll_left' | t }}">{% render 'icon', name: 'arrow-left', size: 18 %}</button>
+        <button class="carousel__btn" type="button" data-next aria-label="{{ 'accessibility.scroll_right' | t }}">{% render 'icon', name: 'arrow-right', size: 18 %}</button>
+      </div>
+    </div>
+  </div>
+  <wt-carousel class="carousel carousel--bleed">
+    <div class="page-width" style="position: relative">
+      <div class="carousel__nav" style="display:none"></div>
+      <ul class="carousel__track" role="list">
+        {%- if products.size > 0 -%}
+          {%- for product in products limit: limit -%}
+            <li>{% render 'product-card', product: product, index: forloop.index0, sizes: '(min-width: 990px) 24vw, (min-width: 750px) 38vw, 72vw' %}</li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..6) -%}
+            <li><article class="card card--tile-sand" style="--i: {{ forloop.index0 }}" data-reveal><div class="card__media">{{ 'product-' | append: forloop.index | placeholder_svg_tag: 'card__placeholder' }}</div><div class="card__body"><p class="card__meta"><span class="species-dot" style="--species:#F0B43A" aria-hidden="true"></span> Gevogelte</p><h3 class="card__title">Voorbeeldproduct</h3></div></article></li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+      {%- if section.settings.show_line -%}<div class="shelf__line" aria-hidden="true"></div>{%- endif -%}
+    </div>
+  </wt-carousel>
+  {%- if section.settings.show_all and collection -%}
+    <div class="page-width shelf__all"><a class="text-link" href="{{ collection.url }}">{{ 'sections.product_shelf.view_all' | t }} {% render 'icon', name: 'arrow-right', size: 16 %}</a></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Productplank",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "collection", "id": "collection", "label": "Collectie" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Meest besteld" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "De plank van deze maand" },
+    { "type": "text", "id": "text", "label": "Tekst" },
+    { "type": "range", "id": "limit", "label": "Aantal producten", "min": 4, "max": 16, "step": 1, "default": 10 },
+    { "type": "checkbox", "id": "show_line", "label": "Planklijn tonen", "default": true },
+    { "type": "checkbox", "id": "show_all", "label": "Link 'alles bekijken'", "default": true }
+  ],
+  "presets": [ { "name": "Productplank" } ]
+}
+{% endschema %}

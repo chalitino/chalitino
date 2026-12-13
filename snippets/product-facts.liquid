@@ -1,0 +1,52 @@
+{%- comment -%}
+  Label-style facts of a product: composition, analysis, origin, content, batch and best-before.
+  Accepts: product (Product), heading (String, optional)
+{%- endcomment -%}
+{%- liquid
+  assign pm = product.metafields
+  assign composition = pm.custom.samenstelling.value
+  if request.locale.iso_code != 'nl' and pm.custom.samenstelling_en.value != blank
+    assign composition = pm.custom.samenstelling_en.value
+  endif
+  assign protein = pm.custom.eiwit.value
+  assign fat = pm.custom.vet.value
+  assign ash = pm.custom.as.value
+  assign analysis = pm.custom.analyse.value
+  assign origin = pm.custom.herkomst.value
+  assign content = pm.b2b.inhoud_per_zak.value
+  assign batch = pm.custom.batch.value
+  assign tht = pm.custom.tht.value
+  assign feeding = pm.custom.voedingsadvies.value
+  assign claims = pm.custom.claims.value
+  assign has_any = false
+  if composition != blank or protein != blank or fat != blank or ash != blank or analysis != blank or origin != blank or content != blank or batch != blank or tht != blank or feeding != blank
+    assign has_any = true
+  endif
+-%}
+{%- if has_any -%}
+<div class="facts" data-reveal>
+  <div class="facts__head">
+    <h2 class="facts__title">{{ heading | default: 'products.product.facts.title' | t }}</h2>
+    {%- if claims != blank -%}<p class="facts__claim">{{ claims }}</p>{%- endif -%}
+  </div>
+  <dl class="facts__list">
+    {%- if composition != blank -%}<div class="facts__row"><dt>{{ 'products.product.facts.composition' | t }}</dt><dd>{{ composition }}</dd></div>{%- endif -%}
+    {%- if protein != blank or fat != blank or ash != blank -%}
+      <div class="facts__row"><dt>{{ 'products.product.facts.analysis' | t }}</dt><dd class="facts__analysis">
+        {%- if protein != blank -%}<span><b>{{ protein | replace: '.', ',' }}%</b> {{ 'products.product.facts.protein' | t | downcase }}</span>{%- endif -%}
+        {%- if fat != blank -%}<span><b>{{ fat | replace: '.', ',' }}%</b> {{ 'products.product.facts.fat' | t | downcase }}</span>{%- endif -%}
+        {%- if ash != blank -%}<span><b>{{ ash | replace: '.', ',' }}%</b> {{ 'products.product.facts.ash' | t | downcase }}</span>{%- endif -%}
+      </dd></div>
+    {%- elsif analysis != blank -%}
+      <div class="facts__row"><dt>{{ 'products.product.facts.analysis' | t }}</dt><dd>{{ analysis }}</dd></div>
+    {%- endif -%}
+    {%- if origin != blank -%}<div class="facts__row"><dt>{{ 'products.product.facts.origin' | t }}</dt><dd>{{ origin }}</dd></div>{%- endif -%}
+    {%- if content != blank -%}<div class="facts__row"><dt>{{ 'products.product.facts.content' | t }}</dt><dd>{{ content }}</dd></div>{%- endif -%}
+    {%- if feeding != blank -%}<div class="facts__row"><dt>{{ 'products.product.facts.feeding' | t }}</dt><dd>{{ feeding | newline_to_br }}</dd></div>{%- endif -%}
+    {%- if batch != blank or tht != blank -%}
+      <div class="facts__row facts__row--stamp"><dt>{{ 'products.product.facts.batch' | t }} · {{ 'products.product.facts.best_before' | t }}</dt><dd><span class="stamp">{% if batch != blank %}{{ batch }}{% endif %}{% if tht != blank %} · {{ tht }}{% endif %}</span></dd></div>
+    {%- endif -%}
+  </dl>
+  <p class="facts__foot">{{ 'products.product.facts.languages' | t }}</p>
+</div>
+{%- endif -%}

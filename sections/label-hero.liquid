@@ -1,0 +1,180 @@
+{%- liquid
+  assign slides = section.blocks | where: 'type', 'slide'
+  capture trade
+    render 'trade-access'
+  endcapture
+  assign trade = trade | strip
+-%}
+<section class="label-hero color-{{ section.settings.color_scheme }}" aria-label="{{ section.settings.aria_label | default: shop.name }}">
+  <div class="page-width">
+    <wt-label-hero data-autoplay="{{ section.settings.autoplay }}" data-interval="{{ section.settings.interval | times: 1000 }}" tabindex="-1">
+      <div class="label label--brown-text" role="region" aria-roledescription="carousel" aria-label="{{ shop.name }}">
+        <div class="label__top">
+          <div class="label__tab" aria-hidden="true">{% render 'logo', form: 'stacked', width: 84 %}</div>
+          <div class="label__claim" aria-hidden="true">
+            <span class="label__claim-num">{{ section.settings.claim_num | default: '100%' }}</span>
+            <span class="label__claim-text">{{ section.settings.claim_text | default: 'natuurlijk' }}</span>
+          </div>
+        </div>
+
+        <div class="label__stage">
+          <div class="label__slides">
+            {%- if slides.size == 0 -%}
+              {%- comment -%} Placeholder slide {%- endcomment -%}
+              <div class="label__slide" data-color="#F0B43A" aria-hidden="false">
+                <div class="label__copy">
+                  <p class="label__accent">{{ 'sections.label_hero.dried' | t }}</p>
+                  <h1 class="label__title">Kipfilet</h1>
+                  <div class="label__langs"><span>Chicken fillet</span><span>Hähnchenbrust</span><span>Filet de poulet</span></div>
+                  <p class="label__weight">{{ 'sections.label_hero.weight' | t }}</p>
+                </div>
+                <div class="label__arch">{{ 'product-1' | placeholder_svg_tag: 'label__img' }}</div>
+              </div>
+            {%- endif -%}
+            {%- for block in slides -%}
+              {%- liquid
+                assign product = block.settings.product
+                assign color = block.settings.color
+                assign title = block.settings.title
+                assign accent = block.settings.accent
+                assign img = block.settings.image
+                if product
+                  capture sp
+                    render 'species', product: product
+                  endcapture
+                  assign sp = sp | strip | split: '|'
+                  if color == blank
+                    assign color = sp[1]
+                  endif
+                  if title == blank
+                    assign short = settings.short_name_metafield | split: '.'
+                    if short.size == 2
+                      assign title = product.metafields[short[0]][short[1]].value
+                    endif
+                    if title == blank
+                      assign title = product.title
+                    endif
+                  endif
+                  if img == blank
+                    assign img = product.featured_image
+                  endif
+                  assign weight = block.settings.weight
+                  if weight == blank
+                    assign cm = settings.content_metafield | split: '.'
+                    if cm.size == 2
+                      assign weight = product.metafields[cm[0]][cm[1]].value
+                    endif
+                    if weight == blank and product.has_only_default_variant == false
+                      assign weight = product.selected_or_first_available_variant.title
+                    endif
+                  endif
+                  assign url = block.settings.url | default: product.url
+                else
+                  assign weight = block.settings.weight
+                  assign url = block.settings.url
+                endif
+                if color == blank
+                  assign color = '#F0B43A'
+                endif
+              -%}
+              <div class="label__slide" data-color="{{ color }}" aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ 'accessibility.slide_of' | t: current: forloop.index, total: slides.size }}" {{ block.shopify_attributes }}>
+                <div class="label__copy">
+                  {%- if accent != blank -%}<p class="label__accent">{{ accent | escape }}</p>{%- endif -%}
+                  {%- if forloop.first -%}<h1 class="label__title">{{ title | escape }}</h1>{%- else -%}<h2 class="label__title">{{ title | escape }}</h2>{%- endif -%}
+                  {%- if block.settings.translations != blank -%}
+                    <div class="label__langs">{% assign langs = block.settings.translations | split: ',' %}{% for l in langs %}<span lang="{% cycle 'en', 'de', 'fr' %}">{{ l | strip | escape }}</span>{% endfor %}</div>
+                  {%- elsif product and settings.name_en_metafield != blank -%}
+                    {%- assign ne = settings.name_en_metafield | split: '.' -%}
+                    {%- assign en = product.metafields[ne[0]][ne[1]].value -%}
+                    {%- if en != blank -%}<div class="label__langs"><span lang="en">{{ en }}</span></div>{%- endif -%}
+                  {%- endif -%}
+                  {%- if weight != blank -%}<p class="label__weight">{{ weight | escape }}</p>{%- endif -%}
+                  {%- if block.settings.text != blank -%}<p class="lead" style="margin-top: var(--space-3)">{{ block.settings.text | escape }}</p>{%- endif -%}
+                </div>
+                <div class="label__arch">
+                  {%- if img -%}
+                    {%- if forloop.first -%}
+                      {{ img | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1400', sizes: '(min-width: 990px) 640px, 90vw', class: 'label__img', loading: 'eager', fetchpriority: 'high', alt: title }}
+                    {%- else -%}
+                      {{ img | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1400', sizes: '(min-width: 990px) 640px, 90vw', class: 'label__img', loading: 'lazy', alt: title }}
+                    {%- endif -%}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'label__img' }}
+                  {%- endif -%}
+                </div>
+                {%- if url != blank -%}<a class="visually-hidden" href="{{ url }}">{{ 'products.product.view_product' | t }}: {{ title | escape }}</a>{%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="label__foot">
+            <div class="label__actions">
+              {%- if section.settings.button_label != blank -%}
+                <a class="btn" href="{{ section.settings.button_url | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }} {% render 'icon', name: 'arrow-right', size: 18 %}</a>
+              {%- endif -%}
+              {%- if section.settings.button2_label != blank -%}
+                {%- if trade == 'true' and section.settings.button2_hide_trade -%}{%- else -%}
+                <a class="btn btn--secondary" href="{{ section.settings.button2_url | default: routes.account_register_url }}">{{ section.settings.button2_label | escape }}</a>
+                {%- endif -%}
+              {%- endif -%}
+            </div>
+            {%- if slides.size > 1 -%}
+              <div class="label__nav">
+                <div class="label__dots" role="tablist" aria-label="{{ 'accessibility.slide_of' | t: current: 1, total: slides.size }}">
+                  {%- for block in slides -%}
+                    <button class="label__dot" type="button" role="tab" aria-current="{% if forloop.first %}true{% else %}false{% endif %}" aria-label="{{ 'accessibility.go_to_slide' | t: number: forloop.index }}"></button>
+                  {%- endfor -%}
+                </div>
+                <button class="label__toggle" type="button" aria-pressed="false" aria-label="{{ 'accessibility.pause_slideshow' | t }}">
+                  <span data-icon-pause>{% render 'icon', name: 'pause', size: 14 %}</span>
+                  <span data-icon-play hidden>{% render 'icon', name: 'play', size: 14 %}</span>
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </wt-label-hero>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Etiket-hero",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Het etiket op webformaat: bruin tabje met logo, dierkleur, Anton-productnaam, vertalingen, gewicht en de hond op de crème boog." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema (achter het etiket)", "default": "scheme-1" },
+    { "type": "text", "id": "claim_num", "label": "Claim, groot", "default": "100%" },
+    { "type": "text", "id": "claim_text", "label": "Claim, handgeschreven", "default": "natuurlijk" },
+    { "type": "header", "content": "Knoppen" },
+    { "type": "text", "id": "button_label", "label": "Knop 1", "default": "Bekijk het assortiment" },
+    { "type": "url", "id": "button_url", "label": "Link knop 1" },
+    { "type": "text", "id": "button2_label", "label": "Knop 2", "default": "Account aanvragen" },
+    { "type": "url", "id": "button2_url", "label": "Link knop 2" },
+    { "type": "checkbox", "id": "button2_hide_trade", "label": "Knop 2 verbergen voor goedgekeurde klanten", "default": true },
+    { "type": "header", "content": "Slideshow" },
+    { "type": "checkbox", "id": "autoplay", "label": "Automatisch wisselen", "default": true, "info": "Met zichtbare pauzeknop. Staat uit bij 'minder beweging'." },
+    { "type": "range", "id": "interval", "label": "Seconden per slide", "min": 4, "max": 12, "step": 1, "default": 6 }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Kleur, naam, foto en inhoud komen automatisch van het product. Hieronder kun je ze overschrijven." },
+        { "type": "text", "id": "accent", "label": "Handgeschreven regel", "default": "langzaam gedroogd" },
+        { "type": "text", "id": "title", "label": "Productnaam (Anton)" },
+        { "type": "text", "id": "translations", "label": "Vertalingen", "info": "Drie, gescheiden met komma's: Engels, Duits, Frans." },
+        { "type": "text", "id": "weight", "label": "Inhoud", "placeholder": "100 g" },
+        { "type": "text", "id": "text", "label": "Korte zin" },
+        { "type": "color", "id": "color", "label": "Dierkleur (overschrijven)" },
+        { "type": "image_picker", "id": "image", "label": "Foto (overschrijven)", "info": "Witte achtergrond. Wordt met multiply op de crème boog gelegd." },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Etiket-hero", "blocks": [ { "type": "slide" }, { "type": "slide" }, { "type": "slide" } ] } ]
+}
+{% endschema %}

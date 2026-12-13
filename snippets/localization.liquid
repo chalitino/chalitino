@@ -1,0 +1,25 @@
+{%- comment -%} Country + language selectors. params: id, class {%- endcomment -%}
+{%- if localization.available_languages.size > 1 or localization.available_countries.size > 1 -%}
+<wt-localization class="localization {{ class }}">
+  {%- form 'localization', id: id -%}
+    {%- if localization.available_languages.size > 1 -%}
+      <label class="visually-hidden" for="{{ id }}-lang">{{ 'general.language' | t }}</label>
+      <select id="{{ id }}-lang" class="localization__select" data-name="locale_code" aria-label="{{ 'general.language' | t }}">
+        {%- for language in localization.available_languages -%}
+          <option value="{{ language.iso_code }}" lang="{{ language.iso_code }}" {% if language.iso_code == localization.language.iso_code %}selected{% endif %}>{{ language.endonym_name | capitalize }}</option>
+        {%- endfor -%}
+      </select>
+      <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
+    {%- endif -%}
+    {%- if localization.available_countries.size > 1 -%}
+      <label class="visually-hidden" for="{{ id }}-country">{{ 'general.country' | t }}</label>
+      <select id="{{ id }}-country" class="localization__select" data-name="country_code" aria-label="{{ 'general.country' | t }}">
+        {%- for country in localization.available_countries -%}
+          <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+        {%- endfor -%}
+      </select>
+      <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">
+    {%- endif -%}
+  {%- endform -%}
+</wt-localization>
+{%- endif -%}

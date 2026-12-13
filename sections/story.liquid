@@ -1,0 +1,62 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="story{% if section.settings.reverse %} story--reverse{% endif %}">
+      <div class="story__media{% unless section.settings.image %} story__media--placeholder{% endunless %}" data-reveal="scale">
+        {%- if section.settings.image -%}
+          {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '480, 720, 960, 1400', sizes: '(min-width: 990px) 45vw, 92vw', loading: 'lazy', alt: section.settings.image.alt | default: section.settings.heading }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+      <div class="story__body">
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow" data-reveal>{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h-l" data-reveal style="--i:1">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.quote != blank -%}<p class="story__quote" data-reveal style="--i:2">“{{ section.settings.quote | escape }}”</p>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="lead prose" data-reveal style="--i:3">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.signature != blank -%}<p class="accent-line story__signature" data-reveal style="--i:4">{{ section.settings.signature | escape }}</p>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <dl class="story__facts" data-reveal style="--i:5">
+            {%- for block in section.blocks -%}
+              <div class="story__fact" {{ block.shopify_attributes }}>
+                <dt class="eyebrow muted">{{ block.settings.label | escape }}</dt>
+                <dd class="story__fact-value">{{ block.settings.value | escape }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}<div data-reveal style="--i:6"><a class="btn btn--secondary" href="{{ section.settings.button_url }}">{{ section.settings.button_label | escape }}</a></div>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Verhaal",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "image_picker", "id": "image", "label": "Foto", "info": "Staand, 4:5. Oprichter, droogruimte of hond." },
+    { "type": "checkbox", "id": "reverse", "label": "Foto rechts", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Ons verhaal" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Begonnen met één hond en één oven" },
+    { "type": "text", "id": "quote", "label": "Citaat" },
+    { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>WicoTreats is in augustus 2025 opgericht in Swalmen. We drogen vlees, vis en orgaanvlees zoals het hoort: langzaam, zonder iets toe te voegen. Wat op het etiket staat, zit in de zak. Meer niet.</p>" },
+    { "type": "text", "id": "signature", "label": "Handgeschreven ondertekening", "default": "chalitino, oprichter" },
+    { "type": "text", "id": "button_label", "label": "Knoptekst", "default": "Lees ons verhaal" },
+    { "type": "url", "id": "button_url", "label": "Link" }
+  ],
+  "blocks": [
+    { "type": "fact", "name": "Feit", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Sinds" },
+      { "type": "text", "id": "value", "label": "Waarde", "default": "2025" }
+    ] }
+  ],
+  "max_blocks": 3,
+  "presets": [ { "name": "Verhaal", "blocks": [
+    { "type": "fact", "settings": { "label": "Sinds", "value": "2025" } },
+    { "type": "fact", "settings": { "label": "Vanuit", "value": "Swalmen" } },
+    { "type": "fact", "settings": { "label": "Ingrediënt", "value": "Eén" } }
+  ] } ]
+}
+{% endschema %}

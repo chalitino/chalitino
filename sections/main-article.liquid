@@ -1,0 +1,46 @@
+<article class="page-width page-width--medium section article" style="padding-top: var(--space-6)">
+  <div class="article__head" data-reveal>
+    <p class="article__meta"><a href="{{ blog.url }}">{{ blog.title | escape }}</a> · {{ article.published_at | date: format: 'long' }}{% if section.settings.show_author %} · {{ 'sections.blog.by' | t: author: article.author }}{% endif %}</p>
+    <h1 class="article__title">{{ article.title | escape }}</h1>
+  </div>
+  {%- if article.image and section.settings.show_image -%}
+    <div class="article__media" data-reveal="scale">{{ article.image | image_url: width: 1800 | image_tag: widths: '720, 1080, 1800', sizes: '(min-width: 1080px) 1080px, 100vw', loading: 'eager', alt: article.image.alt | default: article.title }}</div>
+  {%- endif -%}
+  <div class="prose article__body page-width--narrow" style="padding:0; margin-inline:auto" data-reveal>{{ article.content }}</div>
+  {%- if article.tags.size > 0 and section.settings.show_tags -%}
+    <div class="btn-row page-width--narrow" style="padding:0; margin-inline:auto; width:100%">{%- for tag in article.tags -%}<a class="chip chip--line" href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag }}</a>{%- endfor -%}</div>
+  {%- endif -%}
+  <nav class="article__nav" aria-label="{{ 'sections.blog.back' | t }}">
+    {%- if blog.previous_article -%}<a class="text-link" href="{{ blog.previous_article.url }}">{% render 'icon', name: 'arrow-left', size: 14 %} {{ blog.previous_article.title | truncatewords: 6 }}</a>{%- else -%}<span></span>{%- endif -%}
+    <a class="text-link" href="{{ blog.url }}">{{ 'sections.blog.back' | t }}</a>
+    {%- if blog.next_article -%}<a class="text-link" href="{{ blog.next_article.url }}">{{ blog.next_article.title | truncatewords: 6 }} {% render 'icon', name: 'arrow-right', size: 14 %}</a>{%- else -%}<span></span>{%- endif -%}
+  </nav>
+  {%- if blog.comments_enabled? -%}
+    <div class="comments page-width--narrow" style="padding:0; margin-inline:auto; width:100%" id="comments">
+      <h2 class="h-s">{{ 'sections.blog.comments' | t: count: article.comments_count }}</h2>
+      {%- paginate article.comments by 10 -%}
+        {%- for comment in article.comments -%}<div class="comment"><p class="comment__meta"><strong>{{ comment.author }}</strong> · {{ comment.created_at | date: format: 'short' }}</p><div>{{ comment.content }}</div></div>{%- endfor -%}
+        {%- render 'pagination', paginate: paginate, anchor: '#comments' -%}
+      {%- endpaginate -%}
+      {%- form 'new_comment', article, class: 'form' -%}
+        <h3 class="h-xs">{{ 'sections.blog.comment_form' | t }}</h3>
+        {%- if form.posted_successfully? -%}<p class="form__message form__message--success" role="status">{% if blog.moderated? %}{{ 'sections.blog.comment_moderated' | t }}{% else %}{{ 'sections.blog.comment_success' | t }}{% endif %}</p>{%- endif -%}
+        {%- if form.errors -%}<div class="form__message form__message--error" role="alert"><ul>{% for field in form.errors %}<li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>{% endfor %}</ul></div>{%- endif -%}
+        <div class="form__row form__row--2">
+          <div class="field"><label class="field__label" for="CommentAuthor">{{ 'sections.blog.comment_name' | t }}</label><input class="field__input" id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required></div>
+          <div class="field"><label class="field__label" for="CommentEmail">{{ 'sections.blog.comment_email' | t }}</label><input class="field__input" id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required></div>
+        </div>
+        <div class="field"><label class="field__label" for="CommentBody">{{ 'sections.blog.comment_body' | t }}</label><textarea class="field__textarea" id="CommentBody" name="comment[body]" required>{{ form.body }}</textarea></div>
+        <div><button class="btn" type="submit">{{ 'sections.blog.comment_submit' | t }}</button></div>
+      {%- endform -%}
+    </div>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{ "name": "Artikel", "tag": "section", "settings": [
+  { "type": "checkbox", "id": "show_image", "label": "Hoofdfoto tonen", "default": true },
+  { "type": "checkbox", "id": "show_author", "label": "Auteur tonen", "default": false },
+  { "type": "checkbox", "id": "show_tags", "label": "Tags tonen", "default": true }
+] }
+{% endschema %}

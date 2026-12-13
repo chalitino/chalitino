@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-cart", "settings": {} }, "shelf": { "type": "product-shelf", "settings": { "collection": "bestsellers", "eyebrow": "Vergeet niet", "heading": "Vaak samen besteld", "limit": 8, "show_line": true, "show_all": false } } }, "order": ["main", "shelf"] }

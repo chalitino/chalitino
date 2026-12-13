@@ -1,0 +1,136 @@
+{%- comment -%}
+  Works out the species of a product, collection or text and outputs "key|#hex|Name".
+  Species colours follow the brand book (page 16). Calf follows beef, seafood follows fish,
+  poultry follows chicken, lamb and goat follow lamb, deer and roe follow deer, wild boar follows pork.
+
+  Accepts: product (Product, optional), collection (Collection, optional), text (String, optional)
+  Usage:
+    {%- capture sp -%}{%- render 'species', product: product -%}{%- endcapture -%}
+    {%- assign sp = sp | strip | split: '|' -%}  sp[0] key, sp[1] colour, sp[2] name
+{%- endcomment -%}
+{%- liquid
+  assign hay = ' '
+  assign meta_color = ''
+  assign meta_name = ''
+  if product
+    assign key_parts = settings.animal_metafield | split: '.'
+    if key_parts.size == 2
+      assign entry = product.metafields[key_parts[0]][key_parts[1]].value
+      if entry
+        assign meta_name = entry.naam.value | default: entry.naam_en.value
+        assign meta_color = entry.kleurcode.value
+        assign hay = hay | append: entry.handle | append: ' ' | append: entry.naam.value | append: ' ' | append: entry.naam_en.value | append: ' '
+      endif
+    endif
+    assign tag_text = product.tags | join: ' '
+    assign hay = hay | append: tag_text | append: ' ' | append: product.type | append: ' ' | append: product.title | append: ' '
+    for c in product.collections limit: 6
+      assign hay = hay | append: c.handle | append: ' '
+    endfor
+  endif
+  if collection
+    assign hay = hay | append: collection.handle | append: ' ' | append: collection.title | append: ' '
+  endif
+  if text
+    assign hay = hay | append: text | append: ' '
+  endif
+  assign hay = hay | downcase | replace: '-', ' ' | replace: '&amp;', ' ' | replace: '&', ' ' | replace: ',', ' ' | replace: '/', ' ' | replace: '  ', ' ' | append: ' '
+
+  assign key = 'other'
+  if hay contains 'wild boar' or hay contains 'wildzwijn' or hay contains 'wild zwijn' or hay contains 'wildschwein' or hay contains 'sanglier' or hay contains ' boar '
+    assign key = 'wild_boar'
+  elsif hay contains 'struisvogel' or hay contains 'ostrich' or hay contains 'strauss' or hay contains 'strauß' or hay contains 'autruche'
+    assign key = 'ostrich'
+  elsif hay contains 'kalkoen' or hay contains 'turkey' or hay contains 'truthahn' or hay contains ' pute ' or hay contains 'dinde'
+    assign key = 'turkey'
+  elsif hay contains ' eend' or hay contains 'eenden' or hay contains 'duck' or hay contains ' ente ' or hay contains 'enten' or hay contains 'canard'
+    assign key = 'duck'
+  elsif hay contains 'gevogelte' or hay contains 'poultry' or hay contains ' kip ' or hay contains 'kippen' or hay contains 'kipfilet' or hay contains 'chicken' or hay contains 'huhn' or hay contains 'hühn' or hay contains 'poulet' or hay contains 'volaille' or hay contains 'geflügel'
+    assign key = 'chicken'
+  elsif hay contains 'rund' or hay contains 'beef' or hay contains ' rind' or hay contains 'kalf' or hay contains 'calf' or hay contains 'veal' or hay contains 'bull' or hay contains 'boeuf' or hay contains 'bœuf' or hay contains ' ox '
+    assign key = 'beef'
+  elsif hay contains ' lam ' or hay contains 'lams' or hay contains 'lamb' or hay contains 'lamm' or hay contains 'agneau' or hay contains 'schaap' or hay contains 'schapen' or hay contains 'sheep' or hay contains 'geit' or hay contains 'goat' or hay contains 'ziege' or hay contains 'chèvre'
+    if hay contains 'geit' or hay contains 'goat' or hay contains 'ziege' or hay contains 'chèvre'
+      if hay contains ' lam ' or hay contains 'lams' or hay contains 'lamb' or hay contains 'lamm' or hay contains 'agneau'
+        assign key = 'lamb'
+      else
+        assign key = 'goat'
+      endif
+    else
+      assign key = 'lamb'
+    endif
+  elsif hay contains 'hert' or hay contains 'herten' or hay contains 'deer' or hay contains 'venison' or hay contains 'hirsch' or hay contains ' ree ' or hay contains 'reeën' or hay contains ' roe ' or hay contains 'cerf' or hay contains 'chevreuil'
+    assign key = 'deer'
+  elsif hay contains 'varken' or hay contains 'pork' or hay contains ' pig ' or hay contains 'schwein' or hay contains 'porc'
+    assign key = 'pork'
+  elsif hay contains 'paard' or hay contains 'horse' or hay contains 'pferd' or hay contains 'cheval'
+    assign key = 'horse'
+  elsif hay contains 'konijn' or hay contains 'rabbit' or hay contains 'kaninchen' or hay contains 'lapin' or hay contains ' hare '
+    assign key = 'rabbit'
+  elsif hay contains 'kameel' or hay contains 'camel' or hay contains 'kamel' or hay contains 'chameau'
+    assign key = 'camel'
+  elsif hay contains ' vis ' or hay contains 'vis ' or hay contains 'fish' or hay contains 'fisch' or hay contains 'poisson' or hay contains 'zeevrucht' or hay contains 'seafood' or hay contains 'zalm' or hay contains 'salmon' or hay contains 'kabeljauw' or hay contains ' cod ' or hay contains 'sprot' or hay contains 'garnaal' or hay contains 'shrimp' or hay contains 'krab' or hay contains 'crab' or hay contains 'octopus' or hay contains 'schelvis' or hay contains 'haddock'
+    assign key = 'fish'
+  elsif hay contains ' yak'
+    assign key = 'yak'
+  elsif hay contains 'supplement' or hay contains 'voedingssupplement' or hay contains 'complément' or hay contains 'ergänzung'
+    assign key = 'supplement'
+  endif
+
+  case key
+    when 'beef'
+      assign color = '#E0452C'
+    when 'chicken'
+      assign color = '#F0B43A'
+    when 'turkey'
+      assign color = '#D9824A'
+    when 'duck'
+      assign color = '#B5A58A'
+    when 'ostrich'
+      assign color = '#8C9EB5'
+    when 'lamb'
+      assign color = '#C4956A'
+    when 'goat'
+      assign color = '#A8A060'
+    when 'deer'
+      assign color = '#9DB88A'
+    when 'wild_boar'
+      assign color = '#E8955A'
+    when 'pork'
+      assign color = '#DE8A86'
+    when 'horse'
+      assign color = '#A67C6D'
+    when 'rabbit'
+      assign color = '#C98BB0'
+    when 'camel'
+      assign color = '#D4B483'
+    when 'fish'
+      assign color = '#8FBCE6'
+    when 'yak'
+      assign color = '#C9A27E'
+    when 'supplement'
+      assign color = '#8FA67A'
+    else
+      assign color = '#E6D5B5'
+  endcase
+
+  if settings.species_source == 'metaobject' and meta_color != blank
+    assign color = meta_color
+  endif
+
+  assign name_key = 'species.' | append: key
+  assign name = name_key | t
+  if key == 'chicken' and hay contains 'gevogelte'
+    assign name = 'species.poultry' | t
+  elsif key == 'lamb' and hay contains 'geit'
+    assign name = 'species.lamb_goat' | t
+  elsif key == 'deer' and hay contains 'ree'
+    assign name = 'species.deer_roe' | t
+  elsif key == 'fish' and hay contains 'zeevrucht'
+    assign name = 'species.fish_seafood' | t
+  endif
+  if meta_name != blank and settings.species_source == 'metaobject'
+    assign name = meta_name
+  endif
+-%}
+{{ key }}|{{ color }}|{{ name }}

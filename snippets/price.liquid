@@ -1,0 +1,72 @@
+{%- comment -%}
+  Price for a product or variant, respecting trade access and "on request" products.
+  Accepts: product (Product), variant (Variant, optional), show_range (Boolean), show_rrp (Boolean),
+           show_unit (Boolean), size ('s' | 'm' | 'l'), trade ('true' | 'false', optional)
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant | default: product.variants.first
+  if trade == nil
+    capture trade
+      render 'trade-access'
+    endcapture
+    assign trade = trade | strip
+  endif
+  assign size = size | default: 'm'
+  assign on_request = false
+  assign orq = settings.on_request_metafield | split: '.'
+  if orq.size == 2
+    assign orq_val = product.metafields[orq[0]][orq[1]].value
+    if orq_val == true or orq_val == 'true'
+      assign on_request = true
+    endif
+  endif
+  if settings.zero_price_on_request and target.price == 0
+    assign on_request = true
+  endif
+-%}
+<div class="price price--{{ size }}{% if target.compare_at_price > target.price %} price--sale{% endif %}" data-price>
+  {%- if trade != 'true' -%}
+    {%- if customer -%}
+      <span class="price__locked">{% render 'icon', name: 'lock', size: 14 %}{{ 'products.product.trade.awaiting_approval' | t }}</span>
+    {%- else -%}
+      <a class="price__locked" href="{{ routes.account_login_url }}">{% render 'icon', name: 'lock', size: 14 %}{{ 'products.product.trade.login_for_prices' | t }}</a>
+    {%- endif -%}
+  {%- elsif on_request -%}
+    <span class="price__request">{{ 'products.product.on_request' | t }}</span>
+  {%- else -%}
+    {%- if show_range and product.price_varies -%}
+      {%- assign low = product.price_min | money -%}
+      <span class="price__current">{{ 'products.product.from_price_html' | t: price: low }}</span>
+    {%- else -%}
+      {%- if target.compare_at_price > target.price -%}
+        <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+        <s class="price__compare">{{ target.compare_at_price | money }}</s>
+        <span class="visually-hidden">{{ 'products.product.sale_price' | t }}</span>
+      {%- endif -%}
+      <span class="price__current">{{ target.price | money }}</span>
+    {%- endif -%}
+    {%- if settings.show_tax_note -%}
+      <span class="price__tax">{% if cart.taxes_included %}{{ 'products.product.incl_vat' | t }}{% else %}{{ 'products.product.excl_vat' | t }}{% endif %}</span>
+    {%- endif -%}
+    {%- if show_unit and target.unit_price_measurement -%}
+      <span class="price__unit">{{ target.unit_price | money }} {{ 'products.product.per' | t }} {% if target.unit_price_measurement.reference_value != 1 %}{{ target.unit_price_measurement.reference_value }} {% endif %}{{ target.unit_price_measurement.reference_unit }}</span>
+    {%- endif -%}
+    {%- if show_rrp and settings.show_rrp -%}
+      {%- liquid
+        assign rrp_key = settings.rrp_metafield | split: '.'
+        assign rrp = blank
+        if rrp_key.size == 2
+          assign rrp = target.metafields[rrp_key[0]][rrp_key[1]].value | default: product.metafields[rrp_key[0]][rrp_key[1]].value
+        endif
+      -%}
+      {%- if rrp != blank -%}
+        {%- if rrp.amount -%}
+          {%- assign rrp_cents = rrp.amount | times: 100 -%}
+          <span class="price__rrp">{{ 'products.product.rrp' | t }}: {{ rrp_cents | money }} <small>{{ 'products.product.rrp_note' | t }}</small></span>
+        {%- else -%}
+          <span class="price__rrp">{{ 'products.product.rrp' | t }}: {{ rrp }} <small>{{ 'products.product.rrp_note' | t }}</small></span>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+</div>

@@ -1,0 +1,131 @@
+{%- comment -%}
+  Product card: white product photo blended onto paper, species line, Anton name, protein/fat, price and quick add.
+  Accepts: product (Product), index (Number), sizes (String), lazy (Boolean), trade ('true'|'false'), quick_add (Boolean), class (String)
+{%- endcomment -%}
+{%- liquid
+  capture sp
+    render 'species', product: product
+  endcapture
+  assign sp = sp | strip | split: '|'
+  assign species_key = sp[0]
+  assign species_color = sp[1]
+  assign species_name = sp[2]
+  assign fv = product.selected_or_first_available_variant | default: product.variants.first
+  assign idx = index | default: 0
+  assign sizes_attr = sizes | default: '(min-width: 1360px) 320px, (min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+  if trade == nil
+    capture trade
+      render 'trade-access'
+    endcapture
+    assign trade = trade | strip
+  endif
+  if quick_add == nil
+    assign quick_add = settings.card_quick_add
+  endif
+
+  assign content_key = settings.content_metafield | split: '.'
+  assign content = ''
+  if content_key.size == 2
+    assign content = product.metafields[content_key[0]][content_key[1]].value
+  endif
+  if content == blank and product.variants.size == 1 and fv.title != 'Default Title'
+    assign content = fv.title
+  elsif content == blank and product.variants.size > 1
+    for opt in product.options_with_values
+      if opt.name == 'Gewicht' or opt.name == 'Inhoud' or opt.name == 'Weight' or opt.name == 'Aantal'
+        assign content = opt.values | join: ' / '
+      endif
+    endfor
+  endif
+
+  assign pk = settings.protein_metafield | split: '.'
+  assign fk = settings.fat_metafield | split: '.'
+  assign protein = ''
+  assign fat = ''
+  if pk.size == 2
+    assign protein = product.metafields[pk[0]][pk[1]].value
+  endif
+  if fk.size == 2
+    assign fat = product.metafields[fk[0]][fk[1]].value
+  endif
+
+  assign on_request = false
+  assign orq = settings.on_request_metafield | split: '.'
+  if orq.size == 2
+    assign orq_val = product.metafields[orq[0]][orq[1]].value
+    if orq_val == true or orq_val == 'true'
+      assign on_request = true
+    endif
+  endif
+  if settings.zero_price_on_request and fv.price == 0
+    assign on_request = true
+  endif
+
+  assign is_new = false
+  if product.tags contains 'Nieuw' or product.tags contains 'New' or product.tags contains 'nieuw'
+    assign is_new = true
+  endif
+  assign is_best = false
+  if product.tags contains 'Bestseller' or product.tags contains 'bestseller'
+    assign is_best = true
+  endif
+  assign second = product.media[1]
+-%}
+<article class="card card--tile-{{ settings.card_tile }} {{ class }}" style="--species: {{ species_color }}; --i: {{ idx }}" data-species="{{ species_key }}" data-reveal>
+  <a class="card__media" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+    {%- if product.featured_media -%}
+      {%- assign alt1 = product.featured_media.alt | default: product.title -%}
+      {%- render 'image', image: product.featured_media.preview_image, sizes: sizes_attr, widths: '240, 360, 480, 640, 800, 1000', class: 'card__img', loading: 'lazy', alt: alt1 -%}
+      {%- if settings.card_second_image and second and second.media_type == 'image' -%}
+        {%- assign alt2 = second.alt | default: product.title -%}
+        {%- render 'image', image: second.preview_image, sizes: sizes_attr, widths: '240, 360, 480, 640, 800, 1000', class: 'card__img card__img--second', loading: 'lazy', alt: alt2 -%}
+      {%- endif -%}
+    {%- else -%}
+      <span class="card__placeholder">{{ 'product-1' | placeholder_svg_tag }}</span>
+    {%- endif -%}
+    <span class="card__badges">
+      {%- unless product.available -%}<span class="badge badge--muted">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif fv.compare_at_price > fv.price -%}<span class="badge badge--accent">{{ 'products.product.sale' | t }}</span>
+      {%- elsif is_new -%}<span class="badge">{{ 'products.product.new' | t }}</span>
+      {%- elsif is_best -%}<span class="badge">{{ 'products.product.bestseller' | t }}</span>
+      {%- endunless -%}
+    </span>
+  </a>
+  <div class="card__body">
+    {%- if settings.card_show_species or settings.card_show_weight -%}
+      <p class="card__meta">
+        {%- if settings.card_show_species and species_key != 'other' -%}<span class="species-dot" aria-hidden="true"></span><span>{{ species_name }}</span>{%- endif -%}
+        {%- if settings.card_show_weight and content != blank -%}<span class="card__meta-sep" aria-hidden="true">·</span><span>{{ content }}</span>{%- endif -%}
+        {%- if settings.card_show_sku and fv.sku != blank -%}<span class="card__sku">{{ fv.sku }}</span>{%- endif -%}
+      </p>
+    {%- endif -%}
+    <h3 class="card__title"><a href="{{ product.url }}" class="card__link">{{ product.title }}</a></h3>
+    {%- if settings.card_show_facts and protein != blank or fat != blank -%}
+      <p class="card__facts">
+        {%- if protein != blank -%}<span class="chip">{{ 'products.product.facts.protein' | t }} {{ protein | replace: '.', ',' }}%</span>{%- endif -%}
+        {%- if fat != blank -%}<span class="chip">{{ 'products.product.facts.fat' | t }} {{ fat | replace: '.', ',' }}%</span>{%- endif -%}
+      </p>
+    {%- endif -%}
+    <div class="card__footer">
+      {%- render 'price', product: product, show_range: true, size: 's', trade: trade -%}
+      {%- if quick_add and trade == 'true' and product.available and on_request == false -%}
+        {%- if product.variants.size == 1 -%}
+          <wt-product-form class="card__quick">
+            {%- assign quick_id = product.id | prepend: 'quick-' -%}
+            {%- form 'product', product, id: quick_id, class: 'card__form' -%}
+              <input type="hidden" name="id" value="{{ fv.id }}">
+              <button type="submit" class="btn btn--icon btn--small" name="add" aria-label="{{ 'products.product.add_to_cart' | t }}: {{ product.title | escape }}" data-add>
+                <span class="btn__icon" data-icon-add>{% render 'icon', name: 'plus', size: 18 %}</span>
+                <span class="btn__icon" data-icon-done hidden>{% render 'icon', name: 'check', size: 18 %}</span>
+              </button>
+            {%- endform -%}
+          </wt-product-form>
+        {%- else -%}
+          <a class="btn btn--icon btn--small" href="{{ product.url }}" aria-label="{{ 'products.product.choose_options' | t }}: {{ product.title | escape }}">{% render 'icon', name: 'arrow-right', size: 18 %}</a>
+        {%- endif -%}
+      {%- elsif on_request and trade == 'true' -%}
+        <a class="btn btn--icon btn--small" href="{{ product.url }}" aria-label="{{ 'products.product.request_quote' | t }}: {{ product.title | escape }}">{% render 'icon', name: 'arrow-right', size: 18 %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</article>

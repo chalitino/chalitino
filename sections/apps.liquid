@@ -1,0 +1,19 @@
+<section class="section section--tight color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="apps">
+      {%- for block in section.blocks -%}
+        {%- render block -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Apps",
+  "tag": "section",
+  "settings": [ { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" } ],
+  "blocks": [ { "type": "@app" } ],
+  "presets": [ { "name": "Apps" } ]
+}
+{% endschema %}

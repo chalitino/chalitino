@@ -1,0 +1,29 @@
+{%- comment -%}
+  Renders the WicoTreats logo from the drawn SVG files, or the merchant's uploaded file.
+  Accepts: form ('wordmark' | 'stacked' | 'monogram'), width (Number px), class (String)
+{%- endcomment -%}
+{%- liquid
+  assign form = form | default: 'wordmark'
+  assign w = width | default: settings.logo_width
+  case form
+    when 'stacked'
+      assign file = settings.logo_stacked
+      assign asset = 'logo-stacked.svg'
+      assign ratio = 2.0
+    when 'monogram'
+      assign file = settings.logo_monogram
+      assign asset = 'logo-monogram.svg'
+      assign ratio = 1.874
+    else
+      assign file = settings.logo_wordmark
+      assign asset = 'logo-wordmark.svg'
+      assign ratio = 8.6
+  endcase
+  assign h = w | divided_by: ratio | round
+-%}
+{%- if file -%}
+  {{ file | image_url: width: 600 | image_tag: width: w, height: h, class: class, alt: shop.name, loading: 'eager' }}
+{%- else -%}
+  {%- assign svg = asset | inline_asset_content -%}
+  <span class="logo-svg {{ class }}" style="--logo-w: {{ w }}px; --logo-ratio: {{ ratio }}">{{ svg }}</span>
+{%- endif -%}

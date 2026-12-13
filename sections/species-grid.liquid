@@ -1,0 +1,79 @@
+{%- assign blocks = section.blocks -%}
+<section class="section section--tight color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="section__head section__head--row" data-reveal>
+        <div>
+          {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+          {%- if section.settings.heading != blank -%}<h2 class="h-m">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        </div>
+        {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <ul class="species-grid" role="list" style="--species-cols: {{ section.settings.columns }}">
+      {%- for block in blocks -%}
+        {%- liquid
+          assign c = block.settings.collection
+          capture sp
+            if c
+              render 'species', collection: c, text: block.settings.title
+            else
+              render 'species', text: block.settings.title
+            endif
+          endcapture
+          assign sp = sp | strip | split: '|'
+          assign color = block.settings.color | default: sp[1]
+          assign title = block.settings.title | default: c.title | default: sp[2]
+          assign url = block.settings.url | default: c.url
+          assign count = c.all_products_count
+          assign img = block.settings.image | default: c.featured_image
+        -%}
+        <li style="--i: {{ forloop.index0 }}" data-reveal {{ block.shopify_attributes }}>
+          <a class="species-tile{% if block.settings.wide %} species-tile--wide{% endif %}" href="{{ url | default: '#' }}" style="--species: {{ color }}">
+            {%- if c and section.settings.show_count -%}<span class="species-tile__count">{{ 'sections.species_grid.count' | t: count: count }}</span>{%- else -%}<span></span>{%- endif -%}
+            {%- if img and section.settings.show_image -%}
+              {{ img | image_url: width: 480 | image_tag: widths: '240, 480', sizes: '200px', class: 'species-tile__img', loading: 'lazy', alt: '' }}
+            {%- endif -%}
+            <span class="species-tile__name">{{ title | escape }}</span>
+            <span class="species-tile__arrow" aria-hidden="true">{% render 'icon', name: 'arrow-right', size: 16 %}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+      {%- if blocks.size == 0 -%}
+        {%- assign demo = 'Rund|#E0452C,Gevogelte|#F0B43A,Paard|#A67C6D,Lam & geit|#C4956A,Vis|#8FBCE6,Hert & ree|#9DB88A,Konijn|#C98BB0,Varken|#DE8A86,Kameel|#D4B483,Struisvogel|#8C9EB5' | split: ',' -%}
+        {%- for d in demo -%}
+          {%- assign parts = d | split: '|' -%}
+          <li style="--i: {{ forloop.index0 }}" data-reveal><a class="species-tile" href="#" style="--species: {{ parts[1] }}"><span></span><span class="species-tile__name">{{ parts[0] }}</span><span class="species-tile__arrow" aria-hidden="true">{% render 'icon', name: 'arrow-right', size: 16 %}</span></a></li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Diersoorten",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Per diersoort" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Tien diersoorten, één ingrediënt" },
+    { "type": "text", "id": "text", "label": "Tekst", "default": "Elke soort heeft z'n eigen kleur op het etiket. Zo vindt de klant in de winkel in één oogopslag wat de hond lust." },
+    { "type": "range", "id": "columns", "label": "Kolommen op desktop", "min": 3, "max": 6, "step": 1, "default": 5 },
+    { "type": "checkbox", "id": "show_count", "label": "Aantal snacks tonen", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "Collectiefoto tonen", "default": true }
+  ],
+  "blocks": [
+    { "type": "species", "name": "Diersoort", "settings": [
+      { "type": "collection", "id": "collection", "label": "Collectie" },
+      { "type": "text", "id": "title", "label": "Naam (overschrijven)" },
+      { "type": "color", "id": "color", "label": "Kleur (overschrijven)" },
+      { "type": "image_picker", "id": "image", "label": "Foto (overschrijven)" },
+      { "type": "url", "id": "url", "label": "Link (overschrijven)" },
+      { "type": "checkbox", "id": "wide", "label": "Dubbel breed", "default": false }
+    ] }
+  ],
+  "max_blocks": 16,
+  "presets": [ { "name": "Diersoorten", "blocks": [ { "type": "species" }, { "type": "species" }, { "type": "species" }, { "type": "species" }, { "type": "species" } ] } ]
+}
+{% endschema %}

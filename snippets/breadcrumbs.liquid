@@ -1,0 +1,32 @@
+{%- unless template.name == 'index' or template.name == 'cart' -%}
+<nav class="breadcrumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+  <ol class="breadcrumbs__list" role="list">
+    <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+    {%- case template.name -%}
+      {%- when 'product' -%}
+        {%- if collection -%}
+          <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+        {%- elsif product.collections.first -%}
+          <li><a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a></li>
+        {%- endif -%}
+        <li aria-current="page">{{ product.title }}</li>
+      {%- when 'collection' -%}
+        <li><a href="{{ routes.collections_url }}">{{ 'products.collection.all' | t }}</a></li>
+        <li aria-current="page">{{ collection.title }}</li>
+      {%- when 'list-collections' -%}
+        <li aria-current="page">{{ 'products.collection.all' | t }}</li>
+      {%- when 'blog' -%}
+        <li aria-current="page">{{ blog.title }}</li>
+      {%- when 'article' -%}
+        <li><a href="{{ blog.url }}">{{ blog.title }}</a></li>
+        <li aria-current="page">{{ article.title }}</li>
+      {%- when 'page' -%}
+        <li aria-current="page">{{ page.title }}</li>
+      {%- when 'search' -%}
+        <li aria-current="page">{{ 'sections.search.title' | t }}</li>
+      {%- else -%}
+        <li aria-current="page">{{ page_title }}</li>
+    {%- endcase -%}
+  </ol>
+</nav>
+{%- endunless -%}

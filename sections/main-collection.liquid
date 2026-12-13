@@ -1,0 +1,122 @@
+{%- liquid
+  capture sp
+    render 'species', collection: collection
+  endcapture
+  assign sp = sp | strip | split: '|'
+  assign is_species = false
+  if sp[0] != 'other'
+    assign is_species = true
+  endif
+  capture trade
+    render 'trade-access'
+  endcapture
+  assign trade = trade | strip
+  assign per_page = section.settings.per_page
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+-%}
+<div class="page-width" data-section-id="{{ section.id }}">
+  {%- render 'breadcrumbs' -%}
+  <div class="collection-banner">
+    <div class="collection-banner__card{% unless is_species and section.settings.species_banner %} collection-banner__card--plain{% endunless %}"{% if is_species %} style="--species: {{ sp[1] }}"{% endif %} data-reveal>
+      {%- if is_species -%}<p class="eyebrow">{{ 'species.label' | t }} · {{ sp[2] }}</p>{%- endif -%}
+      <h1 class="collection-banner__title">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank and section.settings.show_description -%}<div class="collection-banner__text">{{ collection.description }}</div>{%- endif -%}
+      <p class="collection-banner__count" data-count-mobile>{{ 'products.collection.count' | t: count: collection.products_count }}</p>
+      {%- if collection.image and section.settings.show_image and is_species and section.settings.species_banner -%}
+        {{ collection.image | image_url: width: 800 | image_tag: widths: '400, 800', sizes: '400px', class: 'collection-banner__img', loading: 'eager', alt: '' }}
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.subnav != blank -%}
+    <nav class="subnav" aria-label="{{ 'products.collection.categories' | t }}">
+      {%- for link in section.settings.subnav.links -%}
+        {%- capture lsp -%}{%- render 'species', text: link.title -%}{%- endcapture -%}
+        {%- assign lsp = lsp | strip | split: '|' -%}
+        <a class="subnav__link" href="{{ link.url }}"{% if link.current or link.url == collection.url %} aria-current="page"{% endif %}>{% if lsp[0] != 'other' %}<span class="species-dot" style="--species: {{ lsp[1] }}" aria-hidden="true"></span>{% endif %}{{ link.title | escape }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+
+  {%- paginate collection.products by per_page -%}
+  <wt-facets data-section="{{ section.id }}">
+    <div class="toolbar">
+      <p class="toolbar__count" data-count>{{ 'products.facets.results' | t: count: collection.products_count }}</p>
+      <div class="toolbar__group">
+        {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+          <button class="btn btn--small btn--secondary facets-btn--mobile" type="button" data-open="FacetsDrawer" aria-haspopup="dialog">{% render 'icon', name: 'filter', size: 16 %} {{ 'products.facets.filter' | t }}</button>
+        {%- endif -%}
+        {%- if section.settings.enable_sorting -%}
+          <form class="toolbar__sort" data-facets-form>
+            <label for="SortBy-{{ section.id }}">{{ 'products.facets.sort_by' | t }}</label>
+            <select id="SortBy-{{ section.id }}" name="sort_by">
+              {%- for opt in collection.sort_options -%}<option value="{{ opt.value }}"{% if opt.value == sort_by %} selected{% endif %}>{{ opt.name }}</option>{%- endfor -%}
+            </select>
+          </form>
+        {%- endif -%}
+        <div class="toolbar__view" role="group" aria-label="{{ 'products.facets.view' | t }}">
+          <button type="button" data-view="3" aria-pressed="false" aria-label="{{ 'products.facets.columns_2' | t }}">{% render 'icon', name: 'grid-2', size: 18 %}</button>
+          <button type="button" data-view="4" aria-pressed="true" aria-label="{{ 'products.facets.columns_4' | t }}">{% render 'icon', name: 'grid', size: 18 %}</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="collection-layout{% if section.settings.filter_layout == 'sidebar' and section.settings.enable_filtering and collection.filters.size > 0 %} collection-layout--sidebar{% endif %}">
+      {%- if section.settings.enable_filtering and collection.filters.size > 0 -%}
+        {%- if section.settings.filter_layout == 'sidebar' -%}
+          <aside class="facets-wrap facets-wrap--desktop" aria-label="{{ 'products.facets.filter' | t }}" data-facets-desktop>
+            {%- render 'facets', results: collection, section_id: section.id -%}
+          </aside>
+        {%- endif -%}
+        <wt-drawer id="FacetsDrawer">
+          <dialog class="drawer drawer--left" aria-label="{{ 'products.facets.filter_and_sort' | t }}">
+            <div class="drawer__panel">
+              <div class="drawer__head"><h2 class="drawer__title">{{ 'products.facets.filter' | t }}</h2><button class="icon-btn" type="button" data-close aria-label="{{ 'products.facets.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button></div>
+              <div class="drawer__body" data-facets-mobile>{%- render 'facets', results: collection, section_id: section.id, mobile: true -%}</div>
+              <div class="drawer__foot"><button class="btn btn--full" type="button" data-close>{{ 'products.facets.apply' | t }}</button></div>
+            </div>
+          </dialog>
+        </wt-drawer>
+      {%- endif -%}
+
+      <div>
+        <div class="active-facets" data-active-facets>{%- render 'active-facets', results: collection -%}</div>
+        <div class="collection-grid-wrap" data-collection-grid>
+          {%- if collection.products.size == 0 -%}
+            <div class="collection-empty">
+              <p class="h-s">{{ 'products.facets.no_results' | t }}</p>
+              <p class="muted">{{ 'products.facets.no_results_hint' | t }}</p>
+              <a class="btn btn--secondary" href="{{ collection.url }}" data-facet-link>{{ 'products.facets.clear_all' | t }}</a>
+            </div>
+          {%- else -%}
+            <ul class="product-grid{% if section.settings.filter_layout == 'sidebar' %} product-grid--3{% endif %}" role="list">
+              {%- for product in collection.products -%}
+                <li>{% render 'product-card', product: product, index: forloop.index0, trade: trade %}</li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+          <div class="collection-pagination" data-pagination>{%- render 'pagination', paginate: paginate -%}</div>
+        </div>
+      </div>
+    </div>
+  </wt-facets>
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collectiepagina",
+  "tag": "section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Producten per pagina", "min": 12, "max": 48, "step": 4, "default": 24 },
+    { "type": "checkbox", "id": "show_description", "label": "Omschrijving tonen", "default": true },
+    { "type": "checkbox", "id": "species_banner", "label": "Dierkleur-banner bij diersoortcollecties", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "Collectiefoto in banner", "default": true },
+    { "type": "link_list", "id": "subnav", "label": "Subnavigatie (chips)", "info": "Bijvoorbeeld het menu 'diersoorten' of 'wico-shop'." },
+    { "type": "header", "content": "Filteren en sorteren" },
+    { "type": "checkbox", "id": "enable_filtering", "label": "Filters tonen", "default": true, "info": "Stel filters in via de Search & Discovery-app." },
+    { "type": "select", "id": "filter_layout", "label": "Filters op desktop", "default": "sidebar", "options": [ { "value": "sidebar", "label": "Zijbalk" }, { "value": "drawer", "label": "Lade" } ] },
+    { "type": "checkbox", "id": "enable_sorting", "label": "Sorteren tonen", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+{%- if predictive_search.performed -%}
+  {%- assign total = predictive_search.resources.products.size | plus: predictive_search.resources.collections.size | plus: predictive_search.resources.pages.size | plus: predictive_search.resources.articles.size -%}
+  {%- if total == 0 -%}
+    <p class="search-results__empty">{{ 'sections.search.no_results' | t: terms: predictive_search.terms | escape }} {{ 'sections.search.no_results_hint' | t }}</p>
+  {%- else -%}
+    <div class="search-results__group">
+      {%- if predictive_search.resources.products.size > 0 -%}
+        <h3 class="eyebrow">{{ 'sections.search.products' | t }}</h3>
+        <ul class="search-results__list" role="list">
+          {%- for product in predictive_search.resources.products -%}
+            {%- capture sp -%}{%- render 'species', product: product -%}{%- endcapture -%}
+            {%- assign sp = sp | strip | split: '|' -%}
+            <li>
+              <a class="search-item" href="{{ product.url }}" data-result>
+                <span class="search-item__img" style="--species: {{ sp[1] }}">{% if product.featured_image %}{{ product.featured_image | image_url: width: 112 | image_tag: loading: 'lazy', alt: '' }}{% endif %}</span>
+                <span>
+                  <span class="search-item__title">{{ product.title | escape }}</span><br>
+                  <span class="search-item__meta"><span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span> {{ sp[2] }}{% if product.selected_or_first_available_variant.sku != blank %} · {{ product.selected_or_first_available_variant.sku }}{% endif %}</span>
+                </span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <a class="text-link" style="margin-top: var(--space-3)" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&type=product">{{ 'sections.search.search_for' | t: terms: predictive_search.terms | escape }} {% render 'icon', name: 'arrow-right', size: 14 %}</a>
+      {%- endif -%}
+    </div>
+    <div class="search-results__group">
+      {%- if predictive_search.resources.queries.size > 0 -%}
+        <h3 class="eyebrow">{{ 'sections.search.suggestions' | t }}</h3>
+        <ul class="search-results__list" role="list">
+          {%- for q in predictive_search.resources.queries -%}
+            <li><a class="search-item" href="{{ q.url }}" data-result><span>{{ q.styled_text }}</span></a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if predictive_search.resources.collections.size > 0 -%}
+        <h3 class="eyebrow" style="margin-top: var(--space-4)">{{ 'sections.search.collections' | t }}</h3>
+        <ul class="search-results__list" role="list">
+          {%- for c in predictive_search.resources.collections -%}
+            {%- capture sp -%}{%- render 'species', collection: c -%}{%- endcapture -%}
+            {%- assign sp = sp | strip | split: '|' -%}
+            <li><a class="search-item" href="{{ c.url }}" data-result>{% if sp[0] != 'other' %}<span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{% endif %}<span class="search-item__title">{{ c.title | escape }}</span></a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if predictive_search.resources.pages.size > 0 -%}
+        <h3 class="eyebrow" style="margin-top: var(--space-4)">{{ 'sections.search.pages' | t }}</h3>
+        <ul class="search-results__list" role="list">
+          {%- for p in predictive_search.resources.pages -%}
+            <li><a class="search-item" href="{{ p.url }}" data-result><span class="search-item__title">{{ p.title | escape }}</span></a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if predictive_search.resources.articles.size > 0 -%}
+        <h3 class="eyebrow" style="margin-top: var(--space-4)">{{ 'sections.search.articles' | t }}</h3>
+        <ul class="search-results__list" role="list">
+          {%- for a in predictive_search.resources.articles -%}
+            <li><a class="search-item" href="{{ a.url }}" data-result><span class="search-item__title">{{ a.title | escape }}</span></a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endif -%}

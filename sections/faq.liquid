@@ -1,0 +1,58 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="faq">
+      <div class="faq__head" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h-l">{{ section.settings.heading | default: 'sections.faq.title' | t }}</h2>
+        {%- if section.settings.text != blank -%}<p class="lead" style="margin-top: var(--space-4)">{{ section.settings.text | escape }}</p>{%- endif -%}
+        {%- if section.settings.button_label != blank -%}<a class="btn btn--secondary" style="margin-top: var(--space-5)" href="{{ section.settings.button_url }}">{{ section.settings.button_label | escape }}</a>{%- endif -%}
+      </div>
+      <div class="accordion" data-reveal style="--i:1">
+        {%- for block in section.blocks -%}
+          <details class="accordion__item" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+            <summary class="accordion__summary"><span>{{ block.settings.question | escape }}</span>{% render 'icon', name: 'chevron-down', size: 20 %}</summary>
+            <div class="accordion__body prose">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+  {%- if section.settings.schema -%}
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {%- for block in section.blocks -%}
+      { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ] }
+  </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Veelgestelde vragen",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Goed om te weten" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Vragen die we vaak krijgen" },
+    { "type": "text", "id": "text", "label": "Tekst" },
+    { "type": "text", "id": "button_label", "label": "Knoptekst", "default": "Stel je vraag" },
+    { "type": "url", "id": "button_url", "label": "Link" },
+    { "type": "checkbox", "id": "schema", "label": "FAQ-gegevens voor Google meesturen", "default": true }
+  ],
+  "blocks": [
+    { "type": "qa", "name": "Vraag", "settings": [
+      { "type": "text", "id": "question", "label": "Vraag", "default": "Wat is de minimale bestelling?" },
+      { "type": "richtext", "id": "answer", "label": "Antwoord", "default": "<p>Eén karton per snack. Voor bulk één doos. Voor private label één pallet.</p>" },
+      { "type": "checkbox", "id": "open", "label": "Standaard open", "default": false }
+    ] }
+  ],
+  "presets": [ { "name": "Veelgestelde vragen", "blocks": [
+    { "type": "qa", "settings": { "question": "Wat is de minimale bestelling?", "answer": "<p>Eén karton per snack. Voor bulk één doos van 1, 5 of 10 kilo. Voor private label één pallet.</p>", "open": true } },
+    { "type": "qa", "settings": { "question": "Hoe snel leveren jullie?", "answer": "<p>Voorraadartikelen gaan binnen één werkdag de deur uit vanuit Swalmen. Private label plannen we samen in, meestal binnen vier weken.</p>" } },
+    { "type": "qa", "settings": { "question": "Wanneer zie ik prijzen?", "answer": "<p>Zodra je zakelijke account is goedgekeurd. We keuren elke aanvraag met de hand, meestal binnen één werkdag.</p>" } },
+    { "type": "qa", "settings": { "question": "Zit er echt niets anders in?", "answer": "<p>Nee. Eén ingrediënt, langzaam gedroogd. Geen conservering, geen kleurstof, geen suiker.</p>" } }
+  ] } ]
+}
+{% endschema %}

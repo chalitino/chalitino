@@ -1,0 +1,45 @@
+<section class="section section--tight color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <div class="section__head" data-reveal>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="h-m">{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+    <ul class="stats" role="list" style="--stats-cols: {{ section.blocks.size | at_least: 2 | at_most: 4 }}">
+      {%- for block in section.blocks -%}
+        <li class="stat" style="--i: {{ forloop.index0 }}" data-reveal {{ block.shopify_attributes }}>
+          <span class="stat__number"><wt-counter data-to="{{ block.settings.number }}" data-prefix="{{ block.settings.prefix | escape }}" data-suffix="{{ block.settings.suffix | escape }}">{{ block.settings.prefix }}{{ block.settings.number }}{{ block.settings.suffix }}</wt-counter></span>
+          <span class="stat__label">{{ block.settings.label | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cijfers",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel" },
+    { "type": "text", "id": "heading", "label": "Kop" }
+  ],
+  "blocks": [
+    { "type": "stat", "name": "Cijfer", "settings": [
+      { "type": "text", "id": "number", "label": "Getal", "default": "15", "info": "Alleen cijfers, telt op bij scrollen." },
+      { "type": "text", "id": "prefix", "label": "Ervoor" },
+      { "type": "text", "id": "suffix", "label": "Erachter" },
+      { "type": "text", "id": "label", "label": "Omschrijving", "default": "EU-landen waar we leveren" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "Cijfers", "blocks": [
+    { "type": "stat", "settings": { "number": "15", "label": "EU-landen waar we leveren" } },
+    { "type": "stat", "settings": { "number": "10", "label": "diersoorten, elk met eigen kleur" } },
+    { "type": "stat", "settings": { "number": "4", "label": "talen op elk etiket" } },
+    { "type": "stat", "settings": { "number": "1", "label": "ingrediënt per snack. Nooit meer." } }
+  ] } ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{%- comment -%}
+  Quantity stepper. Accepts: id (String), value (Number), min, max, step, name (String), label (String), form (String),
+  carton (Number, optional: bags per carton), compact (Boolean)
+{%- endcomment -%}
+{%- liquid
+  assign v = value | default: 1
+  assign mn = min | default: 1
+  assign st = step | default: 1
+  assign nm = name | default: 'quantity'
+-%}
+<wt-quantity class="qty{% if compact %} qty--compact{% endif %}">
+  <button class="qty__btn" type="button" data-qty-minus aria-label="{{ 'accessibility.decrease' | t: title: label }}">{% render 'icon', name: 'minus', size: 16 %}</button>
+  <input class="qty__input" type="number" id="{{ id }}" name="{{ nm }}" value="{{ v }}" min="{{ mn }}" step="{{ st }}"{% if max %} max="{{ max }}"{% endif %} inputmode="numeric" pattern="[0-9]*" aria-label="{{ 'accessibility.quantity_for' | t: title: label }}"{% if form %} form="{{ form }}"{% endif %}{% if data_index %} data-index="{{ data_index }}"{% endif %}>
+  <button class="qty__btn" type="button" data-qty-plus aria-label="{{ 'accessibility.increase' | t: title: label }}">{% render 'icon', name: 'plus', size: 16 %}</button>
+  {%- if carton and carton > 1 -%}
+    <button class="qty__carton" type="button" data-qty-set="{{ carton }}">{{ 'products.product.carton' | t: count: carton }}</button>
+  {%- endif -%}
+</wt-quantity>

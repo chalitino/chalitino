@@ -1,0 +1,61 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="section__head section__head--row" data-reveal>
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h-l">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      </div>
+      {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="audiences">
+      {%- for block in section.blocks -%}
+        <article class="audience" style="--i: {{ forloop.index0 }}" data-reveal {{ block.shopify_attributes }}>
+          <h3 class="audience__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}<p class="audience__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+          {%- if block.settings.link_label != blank -%}<a class="text-link audience__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} {% render 'icon', name: 'arrow-right', size: 14 %}</a>{%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.statement != blank -%}
+      <div class="statement" data-reveal>
+        <p class="statement__title">{{ section.settings.statement | escape }}</p>
+        {%- if section.settings.statement_text != blank -%}<p>{{ section.settings.statement_text | escape }}</p>{%- endif -%}
+        {%- if section.settings.statement_button != blank -%}<a class="btn" style="--btn-bg: var(--color-cream); --btn-fg: var(--color-brown); --btn-border: var(--color-cream); justify-self: start; margin-top: var(--space-2)" href="{{ section.settings.statement_url }}">{{ section.settings.statement_button | escape }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wie we bedienen",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Wie we bedienen" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Voor iedereen die honden iets goeds wil geven" },
+    { "type": "text", "id": "text", "label": "Tekst", "default": "Van één schap in een dierenwinkel tot een pallet voor de groothandel." },
+    { "type": "text", "id": "statement", "label": "Bruine kaart: kop", "default": "Eén aanvraag, binnen een werkdag antwoord." },
+    { "type": "text", "id": "statement_text", "label": "Bruine kaart: tekst", "default": "We keuren elke aanvraag met de hand. Daarna zie je inkoopprijzen en bestel je per zakje, karton of pallet." },
+    { "type": "text", "id": "statement_button", "label": "Bruine kaart: knop", "default": "Account aanvragen" },
+    { "type": "url", "id": "statement_url", "label": "Bruine kaart: link" }
+  ],
+  "blocks": [
+    { "type": "audience", "name": "Doelgroep", "settings": [
+      { "type": "text", "id": "title", "label": "Titel", "default": "Dierenwinkels" },
+      { "type": "text", "id": "text", "label": "Tekst", "default": "Zakjes die zichzelf verkopen op het schap. Kleur per dier, naam in één woord." },
+      { "type": "text", "id": "link_label", "label": "Linktekst" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "max_blocks": 8,
+  "presets": [ { "name": "Wie we bedienen", "blocks": [
+    { "type": "audience", "settings": { "title": "Dierenwinkels", "text": "Zakjes die zichzelf verkopen op het schap. Kleur per dier, naam in één woord, uitleg in vier talen." } },
+    { "type": "audience", "settings": { "title": "Groothandel & distributie", "text": "Pallets met vaste EAN's, productbladen per snack en levertijden waar je op kunt plannen." } },
+    { "type": "audience", "settings": { "title": "Online retailers", "text": "Witte productfoto's, teksten en voedingswaarden klaar om over te nemen." } },
+    { "type": "audience", "settings": { "title": "Private-label merken", "text": "Jouw etiket op onze snack. Vanaf één pallet, met batchcode en THT per zakje." } },
+    { "type": "audience", "settings": { "title": "Hondenscholen", "text": "Trainingssnacks in bulk. Klein, zacht, en honden werken er graag voor." } },
+    { "type": "audience", "settings": { "title": "Trimsalons, fokkers & pensions", "text": "Kauwsnacks voor rustige momenten. Per doos of per karton, zonder gedoe." } }
+  ] } ]
+}
+{% endschema %}

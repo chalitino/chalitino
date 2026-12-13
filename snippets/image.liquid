@@ -1,0 +1,14 @@
+{%- comment -%}
+  Responsive image. Accepts: image (Image), sizes (String), widths (String, comma separated),
+  class (String), loading ('lazy' | 'eager'), fetchpriority, alt (String), crop ('center' etc., optional), ratio (Number, optional)
+{%- endcomment -%}
+{%- liquid
+  assign widths_list = widths | default: '240, 360, 480, 640, 800, 1000, 1200, 1600'
+  assign sizes_attr = sizes | default: '(min-width: 1360px) 25vw, (min-width: 750px) 33vw, 50vw'
+  assign load = loading | default: 'lazy'
+  assign alt_text = alt | default: image.alt | default: ''
+  assign fp = fetchpriority | default: 'auto'
+-%}
+{%- if image -%}
+  {{ image | image_url: width: 1600 | image_tag: widths: widths_list, sizes: sizes_attr, class: class, loading: load, alt: alt_text, fetchpriority: fp }}
+{%- endif -%}

@@ -1,0 +1,33 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="js">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'gift_card.title' | t }} · {{ shop.name }}</title>
+  <meta name="robots" content="noindex, nofollow">
+  {%- render 'font-face' -%}{%- render 'css-variables' -%}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+</head>
+<body class="color-scheme-1">
+  <main class="page-width gift-card">
+    {% render 'logo', form: 'stacked', width: 160 %}
+    <p class="accent-line">{{ 'gift_card.subtitle' | t }}</p>
+    <h1 class="h-l">{{ gift_card.initial_value | money }}</h1>
+    {%- if gift_card.enabled == false or gift_card.expired -%}<p class="badge">{{ 'gift_card.expired' | t }}</p>{%- endif -%}
+    <p class="gift-card__code" id="GiftCardCode">{{ gift_card.code | format_code }}</p>
+    <p class="muted">{{ 'gift_card.redeem' | t }}{% if gift_card.expires_on %} · {{ 'gift_card.expires_on' | t: date: gift_card.expires_on | date: format: 'short' }}{% endif %}</p>
+    <div class="gift-card__qr" id="QrCode" data-identifier="{{ gift_card.qr_identifier }}"></div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn--secondary" type="button" data-copy="{{ gift_card.code | format_code }}">{{ 'gift_card.copy' | t }}</button>
+      <a class="btn" href="{{ shop.url }}">{{ 'gift_card.shop' | t }}</a>
+      <button class="btn btn--ghost" type="button" onclick="window.print()">{{ 'gift_card.print' | t }}</button>
+    </div>
+  </main>
+  <div id="wt-toast" class="toast-region" aria-live="polite"></div>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => { const q = document.getElementById('QrCode'); if (window.QRCode && q) new QRCode(q, { text: q.dataset.identifier, width: 120, height: 120 }); });
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => navigator.clipboard?.writeText(b.dataset.copy)));
+  </script>
+</body>
+</html>

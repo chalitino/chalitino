@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-list-collections", "settings": { "heading": "Alle categorieën", "hide_empty": true } } }, "order": ["main"] }

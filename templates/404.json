@@ -1,0 +1,1 @@
+{ "sections": { "main": { "type": "main-404", "settings": {} }, "shelf": { "type": "product-shelf", "settings": { "collection": "bestsellers", "eyebrow": "Wel op de plank", "heading": "Onze bestsellers", "limit": 8, "show_line": true, "show_all": true } } }, "order": ["main", "shelf"] }

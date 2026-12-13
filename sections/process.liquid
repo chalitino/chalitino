@@ -1,0 +1,50 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="section__head section__head--row" data-reveal>
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h-l">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      </div>
+      {%- if section.settings.text != blank -%}<p class="lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <wt-inview class="process" style="--steps: {{ section.blocks.size }}">
+      <div class="process__line" aria-hidden="true"></div>
+      {%- for block in section.blocks -%}
+        <div class="process__step" style="--i: {{ forloop.index0 }}" data-reveal {{ block.shopify_attributes }}>
+          <span class="process__num" aria-hidden="true">{{ forloop.index }}</span>
+          <h3 class="process__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}<p class="process__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </wt-inview>
+    {%- if section.settings.accent != blank -%}<p class="accent-line" style="margin-top: var(--space-7)" data-reveal>{{ section.settings.accent | escape }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Stappen (traceerbaar)",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-3" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Van hond tot hond uit te leggen" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Vijf stappen, elke stap te volgen" },
+    { "type": "text", "id": "text", "label": "Tekst", "default": "Elk zakje heeft een batchcode. Die leidt terug naar de leverancier, de droogdag en de controle." },
+    { "type": "text", "id": "accent", "label": "Handgeschreven slotregel", "default": "zo simpel is het" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Stap", "settings": [
+      { "type": "text", "id": "title", "label": "Titel", "default": "Inkoop" },
+      { "type": "text", "id": "text", "label": "Tekst", "default": "Eén ingrediënt van gekeurde Europese leveranciers." }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "Stappen (traceerbaar)", "blocks": [
+    { "type": "step", "settings": { "title": "Inkoop", "text": "Eén ingrediënt van gekeurde Europese leveranciers, per partij geregistreerd." } },
+    { "type": "step", "settings": { "title": "Drogen", "text": "Langzaam en op lage temperatuur. Geen toevoegingen, geen conservering." } },
+    { "type": "step", "settings": { "title": "Controle", "text": "Elke batch gekeurd op geur, hardheid en vocht voordat hij de zak in gaat." } },
+    { "type": "step", "settings": { "title": "Verpakken", "text": "Zakje, karton of bulk. Batchcode en THT op elke verpakking." } },
+    { "type": "step", "settings": { "title": "Leveren", "text": "Vanuit Swalmen naar vijftien EU-landen. Pallet, karton of één doos." } }
+  ] } ]
+}
+{% endschema %}

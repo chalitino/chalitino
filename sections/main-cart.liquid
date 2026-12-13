@@ -1,0 +1,66 @@
+{%- liquid
+  capture trade
+    render 'trade-access'
+  endcapture
+  assign trade = trade | strip
+  assign threshold = settings.free_shipping_threshold | times: 100
+-%}
+<div class="page-width section" data-section-type="main-cart" data-section-id="{{ section.id }}">
+  <div class="page-head" style="padding-top: 0">
+    <h1 class="page-head__title">{{ 'sections.cart.title' | t }}</h1>
+    {%- if trade == 'true' and settings.show_tax_note -%}<p class="muted">{{ 'sections.cart.trade_note' | t }}</p>{%- endif -%}
+  </div>
+  {%- if cart.item_count == 0 -%}
+    <div class="cart-empty">
+      {% render 'icon', name: 'cart', size: 48 %}
+      <p class="h-m">{{ 'sections.cart.empty' | t }}</p>
+      <p class="muted lead">{{ 'sections.cart.empty_hint' | t }}</p>
+      <a class="btn btn--large" href="{{ routes.all_products_collection_url }}">{{ 'sections.cart.continue' | t }}</a>
+    </div>
+  {%- else -%}
+    <div class="cart-page">
+      <wt-cart>
+        <div class="cart-lines" role="list">
+          {%- for item in cart.items -%}{%- render 'cart-line', item: item, trade: trade, page: true -%}{%- endfor -%}
+        </div>
+        {%- if settings.cart_show_note -%}
+          <div class="cart-note" style="margin-top: var(--space-6)">
+            <label class="field__label" for="CartNote">{{ 'sections.cart.note' | t }}</label>
+            <textarea class="field__textarea" id="CartNote" data-cart-note name="note" placeholder="{{ 'sections.cart.note_placeholder' | t }}" style="min-height: 100px">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+      </wt-cart>
+      <aside class="cart-page__aside">
+        {%- if threshold > 0 and trade == 'true' -%}
+          {%- assign remaining = threshold | minus: cart.total_price -%}
+          {%- assign pct = cart.total_price | times: 100 | divided_by: threshold | at_most: 100 -%}
+          <div class="shipping-bar{% if remaining <= 0 %} is-reached{% endif %}" style="--progress: {{ pct }}%">
+            <span>{% if remaining <= 0 %}{{ 'sections.cart.free_shipping_reached' | t }}{% else %}{{ 'sections.cart.free_shipping_progress' | t: amount: remaining | money }}{% endif %} <small class="muted">({{ settings.free_shipping_countries }})</small></span>
+            <div class="shipping-bar__track" aria-hidden="true"><div class="shipping-bar__fill"></div></div>
+          </div>
+        {%- endif -%}
+        <div class="cart-summary">
+          {%- for d in cart.cart_level_discount_applications -%}<div class="cart-summary__row"><span>{{ 'sections.cart.discount' | t }} · {{ d.title }}</span><span>−{{ d.total_allocated_amount | money }}</span></div>{%- endfor -%}
+          <div class="cart-summary__row cart-summary__row--total"><span>{{ 'sections.cart.subtotal' | t }}</span><span class="mono">{% if trade == 'true' %}{{ cart.total_price | money }}{% else %}—{% endif %}</span></div>
+          <p class="cart-summary__note">{% if cart.taxes_included %}{{ 'sections.cart.taxes_included' | t }}{% else %}{{ 'sections.cart.taxes_note' | t }}{% endif %}</p>
+        </div>
+        {%- if trade == 'true' -%}
+          <form action="{{ routes.cart_url }}" method="post" id="CartPageForm">
+            <button class="btn btn--full btn--large" type="submit" name="checkout">{% render 'icon', name: 'lock', size: 16 %} {{ 'sections.cart.checkout' | t }}</button>
+          </form>
+        {%- else -%}
+          <div class="gate" style="grid-template-columns: 1fr">
+            <p class="gate__title">{{ 'products.product.trade.gate_title' | t }}</p>
+            <p class="gate__text">{{ 'products.product.trade.gate_text' | t }}</p>
+            <div class="gate__actions"><a class="btn" href="{{ settings.apply_page.url | default: routes.account_register_url }}">{{ 'products.product.trade.apply' | t }}</a>{% unless customer %}<a class="text-link" href="{{ routes.account_login_url }}">{{ 'header.login' | t }}</a>{% endunless %}</div>
+          </div>
+        {%- endif -%}
+        <a class="text-link" href="{{ routes.all_products_collection_url }}">{% render 'icon', name: 'arrow-left', size: 14 %} {{ 'sections.cart.continue' | t }}</a>
+      </aside>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Winkelwagen", "tag": "section", "settings": [] }
+{% endschema %}

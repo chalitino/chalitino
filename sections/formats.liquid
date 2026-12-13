@@ -1,0 +1,62 @@
+<section class="section color-{{ section.settings.color_scheme }}">
+  <div class="page-width">
+    <div class="section__head" data-reveal>
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="h-l">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="intro">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="formats">
+      {%- for block in section.blocks -%}
+        <article class="format" style="--format-color: {{ block.settings.color }}; --i: {{ forloop.index0 }}" data-reveal {{ block.shopify_attributes }}>
+          <div>
+            <p class="eyebrow" style="margin-bottom: var(--space-3)">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</p>
+            <h3 class="format__title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.accent != blank -%}<p class="accent-line" style="margin-top: var(--space-2)">{{ block.settings.accent | escape }}</p>{%- endif -%}
+          </div>
+          <div class="format__body">
+            {%- if block.settings.text != blank -%}<div class="lead">{{ block.settings.text }}</div>{%- endif -%}
+            {%- if block.settings.points != blank -%}
+              <ul class="format__points" role="list">
+                {%- assign pts = block.settings.points | newline_to_br | split: '<br />' -%}
+                {%- for p in pts -%}{%- if p != blank -%}<li>{{ p | strip | escape }}</li>{%- endif -%}{%- endfor -%}
+              </ul>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank -%}
+              <a class="btn btn--secondary format__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }} {% render 'icon', name: 'arrow-right', size: 16 %}</a>
+            {%- endif -%}
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Drie formaten",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Bovenregel", "default": "Hoe je het wilt" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Drie formaten, dezelfde snack" },
+    { "type": "text", "id": "text", "label": "Tekst", "default": "In het zakje, in de doos of onder je eigen merk. Het ingrediënt verandert nooit." }
+  ],
+  "blocks": [
+    { "type": "format", "name": "Formaat", "settings": [
+      { "type": "text", "id": "title", "label": "Titel", "default": "Gelabelde zakjes" },
+      { "type": "text", "id": "accent", "label": "Handgeschreven regel", "default": "klaar voor de plank" },
+      { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Zakjes van 100 g tot 500 g met ons etiket in vier talen. Per karton bestellen, binnen een werkdag onderweg.</p>" },
+      { "type": "textarea", "id": "points", "label": "Punten (één per regel)", "default": "Etiket in NL, EN, DE, FR\nBatch en THT op elk zakje\nEAN per zakje en per karton" },
+      { "type": "color", "id": "color", "label": "Stipkleur", "default": "#F0B43A" },
+      { "type": "text", "id": "link_label", "label": "Knoptekst", "default": "Bekijk zakjes" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "Drie formaten", "blocks": [
+    { "type": "format", "settings": { "title": "Gelabelde zakjes", "accent": "klaar voor de plank", "color": "#F0B43A", "text": "<p>Zakjes van 100 g tot 500 g met ons etiket in vier talen. Per karton bestellen, binnen een werkdag onderweg.</p>", "points": "Etiket in NL, EN, DE, FR\nBatch en THT op elk zakje\nEAN per zakje en per karton", "link_label": "Bekijk zakjes" } },
+    { "type": "format", "settings": { "title": "Bulk", "accent": "voor de grote bak", "color": "#E0452C", "text": "<p>Dozen van 1, 5 en 10 kilo, zonder etiket per snack. Voor groothandel, hondenscholen en pensions.</p>", "points": "1, 5 en 10 kg\nPrijs per kilo\nVanaf één doos", "link_label": "Bekijk bulk" } },
+    { "type": "format", "settings": { "title": "Private label", "accent": "jouw naam op de zak", "color": "#9DB88A", "text": "<p>Onze snack, jouw etiket. Wij drogen, verpakken en leveren traceerbaar aan. Vanaf één pallet.</p>", "points": "Eigen ontwerp of ons sjabloon\nBatchcode en THT per zakje\nProductblad per snack", "link_label": "Over private label" } }
+  ] } ]
+}
+{% endschema %}

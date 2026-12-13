@@ -1,0 +1,22 @@
+{
+  "type": "header",
+  "name": "Koptekstgroep",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": { "color_scheme": "scheme-2", "autoplay": true, "show_localization": false },
+      "blocks": {
+        "a1": { "type": "text", "settings": { "text": "100% natuurlijk · één ingrediënt", "species": "chicken" } },
+        "a2": { "type": "text", "settings": { "text": "Levering in 15 EU-landen", "species": "fish" } },
+        "a3": { "type": "text", "settings": { "text": "Gratis verzending vanaf € 350 (NL/BE)", "species": "deer" } },
+        "a4": { "type": "text", "settings": { "text": "Private label vanaf 1 pallet", "species": "beef" } }
+      },
+      "block_order": ["a1", "a2", "a3", "a4"]
+    },
+    "header": {
+      "type": "header",
+      "settings": { "color_scheme": "scheme-1", "menu": "b2b-nav", "show_apply": true, "apply_label": "Account aanvragen" }
+    }
+  },
+  "order": ["announcement", "header"]
+}

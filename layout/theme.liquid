@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js blend-{{ settings.image_blend }}{% if settings.motion_page %} motion-page{% endif %}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F3E6CF">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 96, height: 96 }}">
+    <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+  {%- else -%}
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
+  {%- endif -%}
+  <title>
+    {{- page_title -}}
+    {%- if current_tags %} &ndash; {{ 'general.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
+    {%- if current_page != 1 %} &ndash; {{ 'general.pagination.page' | t: number: current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+  {%- render 'meta-tags' -%}
+  {%- render 'font-face' -%}
+  {%- render 'css-variables' -%}
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <script src="{{ 'theme.js' | asset_url }}" type="module"></script>
+  {%- if request.page_type == 'product' -%}
+    <script src="{{ 'product.js' | asset_url }}" type="module"></script>
+  {%- endif -%}
+  {%- if request.page_type == 'collection' or request.page_type == 'search' -%}
+    <script src="{{ 'collection.js' | asset_url }}" type="module"></script>
+  {%- endif -%}
+  {%- render 'structured-data' -%}
+  {{ content_for_header }}
+</head>
+<body class="color-scheme-1 template-{{ request.page_type | handle }}{% if template.suffix %} template-{{ request.page_type | handle }}--{{ template.suffix | handle }}{% endif %}">
+  <a class="skip-link" href="#MainContent">{{ 'general.skip_to_content' | t }}</a>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  {%- sections 'header-group' -%}
+
+  <main id="MainContent" class="main" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {%- sections 'footer-group' -%}
+
+  {%- if settings.cart_type == 'drawer' -%}
+    {%- section 'cart-drawer' -%}
+  {%- endif -%}
+
+  <div id="wt-toast" class="toast-region" aria-live="polite"></div>
+
+  <script>
+    window.WT = {
+      routes: {
+        root: {{ routes.root_url | json }},
+        cart: {{ routes.cart_url | json }},
+        cartAdd: {{ routes.cart_add_url | json }},
+        cartChange: {{ routes.cart_change_url | json }},
+        cartUpdate: {{ routes.cart_update_url | json }},
+        search: {{ routes.search_url | json }},
+        predictive: {{ routes.predictive_search_url | json }}
+      },
+      cartType: {{ settings.cart_type | json }},
+      money: {{ shop.money_format | json }},
+      locale: {{ request.locale.iso_code | json }},
+      strings: {
+        adding: {{ 'products.product.adding' | t | json }},
+        added: {{ 'products.product.added' | t | json }},
+        addToCart: {{ 'products.product.add_to_cart' | t | json }},
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        cartAdded: {{ 'sections.cart.added' | t | json }},
+        cartError: {{ 'sections.cart.error' | t | json }},
+        error: {{ 'general.error' | t | json }},
+        copied: {{ 'general.copied' | t | json }},
+        close: {{ 'general.close' | t | json }},
+        pause: {{ 'general.pause' | t | json }},
+        play: {{ 'general.play' | t | json }},
+        slideOf: {{ 'accessibility.slide_of' | t: current: '[current]', total: '[total]' | json }},
+        itemsOne: {{ 'header.cart_items.one' | t: count: '[count]' | json }},
+        itemsOther: {{ 'header.cart_items.other' | t: count: '[count]' | json }},
+        resultsOne: {{ 'products.facets.results.one' | t: count: '[count]' | json }},
+        resultsOther: {{ 'products.facets.results.other' | t: count: '[count]' | json }}
+      }
+    };
+  </script>
+</body>
+</html>

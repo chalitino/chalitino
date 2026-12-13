@@ -1,0 +1,33 @@
+<section class="section section--tight">
+  <div class="page-width">
+    <div class="cta-band color-{{ section.settings.color_scheme }}" data-reveal="scale">
+      <div>
+        {%- if section.settings.accent != blank -%}<p class="accent-line" style="margin-bottom: var(--space-3)">{{ section.settings.accent | escape }}</p>{%- endif -%}
+        <h2 class="cta-band__title">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}<p class="lead" style="margin-top: var(--space-4)">{{ section.settings.text | escape }}</p>{%- endif -%}
+      </div>
+      <div class="cta-band__actions">
+        {%- if section.settings.button_label != blank -%}<a class="btn btn--large" href="{{ section.settings.button_url }}">{{ section.settings.button_label | escape }} {% render 'icon', name: 'arrow-right', size: 18 %}</a>{%- endif -%}
+        {%- if section.settings.button2_label != blank -%}<a class="btn btn--large btn--secondary" href="{{ section.settings.button2_url }}">{{ section.settings.button2_label | escape }}</a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Oproep (band)",
+  "tag": "section",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-2" },
+    { "type": "text", "id": "accent", "label": "Handgeschreven regel", "default": "klaar om te bestellen?" },
+    { "type": "text", "id": "heading", "label": "Kop", "default": "Vraag een zakelijk account aan" },
+    { "type": "text", "id": "text", "label": "Tekst", "default": "Binnen een werkdag goedgekeurd. Daarna inkoopprijzen, bestellen per karton en productbladen per snack." },
+    { "type": "text", "id": "button_label", "label": "Knop 1", "default": "Account aanvragen" },
+    { "type": "url", "id": "button_url", "label": "Link knop 1" },
+    { "type": "text", "id": "button2_label", "label": "Knop 2", "default": "Of bel ons" },
+    { "type": "url", "id": "button2_url", "label": "Link knop 2" }
+  ],
+  "presets": [ { "name": "Oproep (band)" } ]
+}
+{% endschema %}

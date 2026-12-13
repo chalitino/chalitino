@@ -1,0 +1,15 @@
+<div class="page-width auth" style="grid-template-columns: 1fr; max-width: 640px">
+  <div class="auth__card">
+    <h1 class="h-l">{{ 'customer.activate.title' | t }}</h1>
+    <p class="lead muted">{{ 'customer.activate.text' | t }}</p>
+    {%- form 'activate_customer_password', class: 'form' -%}
+      {%- if form.errors -%}<div class="form__message form__message--error" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+      <div class="field"><label class="field__label" for="ActPassword">{{ 'customer.activate.password' | t }}</label><input class="field__input" id="ActPassword" type="password" name="customer[password]" autocomplete="new-password" required></div>
+      <div class="field"><label class="field__label" for="ActConfirm">{{ 'customer.activate.confirm' | t }}</label><input class="field__input" id="ActConfirm" type="password" name="customer[password_confirmation]" autocomplete="new-password" required></div>
+      <div class="btn-row"><button class="btn" type="submit">{{ 'customer.activate.submit' | t }}</button><button class="btn btn--secondary" type="submit" name="decline">{{ 'customer.activate.cancel' | t }}</button></div>
+    {%- endform -%}
+  </div>
+</div>
+{% schema %}
+{ "name": "Account activeren", "tag": "section", "settings": [] }
+{% endschema %}

@@ -1,0 +1,69 @@
+{%- liquid
+  capture trade
+    render 'trade-access'
+  endcapture
+  assign trade = trade | strip
+  assign sort_by = search.sort_by | default: search.default_sort_by
+-%}
+<div class="page-width" data-section-id="{{ section.id }}">
+  <div class="page-head">
+    <h1 class="page-head__title">{% if search.performed %}{{ 'sections.search.results_for' | t: terms: search.terms | escape }}{% else %}{{ 'sections.search.title' | t }}{% endif %}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form search-page__form">
+      <input type="hidden" name="options[prefix]" value="last">
+      {% render 'icon', name: 'search', size: 22 %}
+      <input class="search-form__input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search_placeholder' | t }}" aria-label="{{ 'general.search' | t }}">
+      <button class="btn" type="submit">{{ 'general.search_submit' | t }}</button>
+    </form>
+  </div>
+  {%- if search.performed -%}
+    {%- paginate search.results by section.settings.per_page -%}
+      <wt-facets data-section="{{ section.id }}">
+        <div class="toolbar">
+          <p class="toolbar__count" data-count>{{ 'sections.search.count' | t: count: search.results_count }}</p>
+          <div class="toolbar__group">
+            {%- if search.filters.size > 0 -%}<button class="btn btn--small btn--secondary facets-btn--mobile" type="button" data-open="FacetsDrawer">{% render 'icon', name: 'filter', size: 16 %} {{ 'products.facets.filter' | t }}</button>{%- endif -%}
+            <form class="toolbar__sort" data-facets-form>
+              <input type="hidden" name="q" value="{{ search.terms | escape }}"><input type="hidden" name="options[prefix]" value="last">
+              <label for="SortBy-{{ section.id }}">{{ 'products.facets.sort_by' | t }}</label>
+              <select id="SortBy-{{ section.id }}" name="sort_by">{%- for opt in search.sort_options -%}<option value="{{ opt.value }}"{% if opt.value == sort_by %} selected{% endif %}>{{ opt.name }}</option>{%- endfor -%}</select>
+            </form>
+          </div>
+        </div>
+        <div class="collection-layout{% if search.filters.size > 0 %} collection-layout--sidebar{% endif %}">
+          {%- if search.filters.size > 0 -%}
+            <aside class="facets-wrap facets-wrap--desktop" data-facets-desktop>{%- render 'facets', results: search, section_id: section.id -%}</aside>
+            <wt-drawer id="FacetsDrawer"><dialog class="drawer drawer--left" aria-label="{{ 'products.facets.filter' | t }}"><div class="drawer__panel"><div class="drawer__head"><h2 class="drawer__title">{{ 'products.facets.filter' | t }}</h2><button class="icon-btn" type="button" data-close aria-label="{{ 'products.facets.close' | t }}">{% render 'icon', name: 'close', size: 22 %}</button></div><div class="drawer__body" data-facets-mobile>{%- render 'facets', results: search, section_id: section.id, mobile: true -%}</div><div class="drawer__foot"><button class="btn btn--full" type="button" data-close>{{ 'products.facets.apply' | t }}</button></div></div></dialog></wt-drawer>
+          {%- endif -%}
+          <div>
+            <div class="active-facets" data-active-facets>{%- render 'active-facets', results: search -%}</div>
+            <div class="collection-grid-wrap" data-collection-grid>
+              {%- if search.results_count == 0 -%}
+                <div class="collection-empty"><p class="h-s">{{ 'sections.search.no_results' | t: terms: search.terms | escape }}</p><p class="muted">{{ 'sections.search.no_results_hint' | t }}</p></div>
+              {%- else -%}
+                {%- assign products = search.results | where: 'object_type', 'product' -%}
+                {%- if products.size > 0 -%}
+                  <ul class="product-grid product-grid--3" role="list">
+                    {%- for product in products -%}<li>{% render 'product-card', product: product, index: forloop.index0, trade: trade %}</li>{%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                {%- assign non_products = search.results | where: 'object_type', 'page' -%}
+                {%- assign articles = search.results | where: 'object_type', 'article' -%}
+                {%- if non_products.size > 0 or articles.size > 0 -%}
+                  <div class="result-list" style="margin-top: var(--space-7)">
+                    {%- for item in articles -%}<div class="result-item"><span class="eyebrow muted">{{ 'sections.search.articles' | t }}</span><a class="result-item__title" href="{{ item.url }}">{{ item.title | escape }}</a><p class="result-item__text">{{ item.excerpt_or_content | strip_html | truncatewords: 30 }}</p></div>{%- endfor -%}
+                    {%- for item in non_products -%}<div class="result-item"><span class="eyebrow muted">{{ 'sections.search.pages' | t }}</span><a class="result-item__title" href="{{ item.url }}">{{ item.title | escape }}</a><p class="result-item__text">{{ item.content | strip_html | truncatewords: 30 }}</p></div>{%- endfor -%}
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+              <div class="collection-pagination" data-pagination>{%- render 'pagination', paginate: paginate -%}</div>
+            </div>
+          </div>
+        </div>
+      </wt-facets>
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Zoekresultaten", "tag": "section", "settings": [ { "type": "range", "id": "per_page", "label": "Resultaten per pagina", "min": 12, "max": 48, "step": 4, "default": 24 } ] }
+{% endschema %}

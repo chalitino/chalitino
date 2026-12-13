@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "settings": { "gallery_style": "species", "show_thumbs": true, "enable_zoom": true },
+      "blocks": {
+        "title": { "type": "title", "settings": { "show_sku": true } },
+        "price": { "type": "price", "settings": {} },
+        "accent": { "type": "accent", "settings": { "text": "langzaam gedroogd, één ingrediënt" } },
+        "variants": { "type": "variant_picker", "settings": { "style": "pills" } },
+        "buy": { "type": "buy_buttons", "settings": { "show_quantity": true, "show_stock": true, "low_stock": 10, "request_text": "Bulk en pallets prijzen we per aanvraag. Je hoort binnen een werkdag van ons." } },
+        "features": { "type": "features", "settings": {} },
+        "description": { "type": "description", "settings": { "heading": "Over deze snack" } },
+        "facts": { "type": "facts", "settings": {} },
+        "logistics": { "type": "logistics", "settings": { "public": false } },
+        "shipping": { "type": "collapsible", "settings": { "heading": "Verzending en levertijd", "content": "<p>Voorraadartikelen gaan binnen één werkdag de deur uit vanuit Swalmen. Gratis verzending in NL en BE vanaf € 350. Pallets plannen we samen in.</p>", "open": false } },
+        "pl": { "type": "collapsible", "settings": { "heading": "Ook onder jouw eigen etiket", "content": "<p>Deze snack is leverbaar als private label. Jouw ontwerp of ons sjabloon, met batchcode en THT per zakje. Vanaf één pallet.</p>", "open": false } }
+      },
+      "block_order": ["title", "price", "accent", "variants", "buy", "features", "description", "facts", "logistics", "shipping", "pl"]
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": { "color_scheme": "scheme-1", "eyebrow": "Past erbij", "heading": "Vaak samen besteld", "limit": 4, "intent": "related" }
+    }
+  },
+  "order": ["main", "recommendations"]
+}
