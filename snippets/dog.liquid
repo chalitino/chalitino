@@ -1,0 +1,33 @@
+{%- comment -%}
+  One of the ten crayon dogs from the brand book (brand rule: a dog stands on Cream or a flat
+  species colour, never on Brown or on a photo; one dog at a time; never recoloured or cropped).
+  Accepts:
+    n       (Number 1-10)  which dog. 1 striped sweater, 2 dalmatian with scarf, 3 shaggy with bow,
+                           4 plaid sweater, 5 pink poodle, 6 dachshund, 7 small dachshund with hearts,
+                           8 spotted dog lying down, 9 party hat, 10 running dog with stars
+    width   (Number)       rendered width in px (default 180)
+    motion  (String)       '' | 'idle' | 'peek' | 'trot' | 'nod'  (CSS classes dog--idle …; reduced motion turns them off)
+    flip    (Boolean)      mirror so the dog faces the text (brand rule: mirroring is allowed)
+    class   (String)       extra classes
+    lazy    (Boolean)      loading="lazy" (default true)
+{%- endcomment -%}
+{%- liquid
+  assign num = n | default: 1 | times: 1
+  if num < 1 or num > 10
+    assign num = 1
+  endif
+  assign w = width | default: 180
+  assign file = 'dog-' | append: num | append: '.webp'
+  assign src = file | asset_url
+  assign ratios = '1.21,1.15,1.20,0.84,1.08,0.76,0.52,0.60,0.88,0.49' | split: ','
+  assign idx = num | minus: 1
+  assign ratio = ratios[idx] | times: 1.0
+  assign h = w | times: ratio | round
+  assign loading = 'lazy'
+  if lazy == false
+    assign loading = 'eager'
+  endif
+-%}
+<span class="dog dog--{{ num }}{% if motion != blank %} dog--{{ motion }}{% endif %}{% if flip %} dog--flip{% endif %}{% if class != blank %} {{ class }}{% endif %}" style="--dog-w: {{ w }}px" aria-hidden="true">
+  <img class="dog__img" src="{{ src }}" width="{{ w }}" height="{{ h }}" alt="" loading="{{ loading }}" decoding="async">
+</span>
