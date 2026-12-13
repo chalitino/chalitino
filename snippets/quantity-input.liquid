@@ -1,18 +1,28 @@
 {%- comment -%}
-  Quantity stepper. Accepts: id (String), value (Number), min, max, step, name (String), label (String), form (String),
-  carton (Number, optional: bags per carton), compact (Boolean)
+  Quantity stepper with optional carton unit toggle.
+  Accepts: id (String), value (Number), min, max, step, name (String), label (String), form (String),
+           carton (Number: bags per carton, optional), moq (Number: minimum cartons, optional),
+           unit_toggle (Boolean: show 'per zak / per karton'), compact (Boolean), data_index
 {%- endcomment -%}
 {%- liquid
   assign v = value | default: 1
   assign mn = min | default: 1
   assign st = step | default: 1
   assign nm = name | default: 'quantity'
+  assign ct = carton | default: 0 | times: 1
+  assign mq = moq | default: 0 | times: 1
 -%}
-<wt-quantity class="qty{% if compact %} qty--compact{% endif %}">
-  <button class="qty__btn" type="button" data-qty-minus aria-label="{{ 'accessibility.decrease' | t: title: label }}">{% render 'icon', name: 'minus', size: 16 %}</button>
-  <input class="qty__input" type="number" id="{{ id }}" name="{{ nm }}" value="{{ v }}" min="{{ mn }}" step="{{ st }}"{% if max %} max="{{ max }}"{% endif %} inputmode="numeric" pattern="[0-9]*" aria-label="{{ 'accessibility.quantity_for' | t: title: label }}"{% if form %} form="{{ form }}"{% endif %}{% if data_index %} data-index="{{ data_index }}"{% endif %}>
-  <button class="qty__btn" type="button" data-qty-plus aria-label="{{ 'accessibility.increase' | t: title: label }}">{% render 'icon', name: 'plus', size: 16 %}</button>
-  {%- if carton and carton > 1 -%}
-    <button class="qty__carton" type="button" data-qty-set="{{ carton }}">{{ 'products.product.carton' | t: count: carton }}</button>
+<wt-quantity class="qty{% if compact %} qty--compact{% endif %}" data-carton="{{ ct }}" data-moq="{{ mq }}" data-note-bags="{{ 'products.product.qty_note_bags' | t: bags: '[bags]', cartons: '[cartons]' | escape }}" data-note-carton="{{ 'products.product.carton_note' | t: count: '[count]' | escape }}" data-note-rounded="{{ 'products.product.qty_rounded' | t: count: '[count]' | escape }}">
+  <div class="qty__group">
+    <button class="qty__btn" type="button" data-qty-minus aria-label="{{ 'accessibility.decrease' | t: title: label }}">{% render 'icon', name: 'minus', size: 16 %}</button>
+    <input class="qty__input" type="number" id="{{ id }}" name="{{ nm }}" value="{{ v }}" min="{{ mn }}" step="{{ st }}"{% if max %} max="{{ max }}"{% endif %} inputmode="numeric" pattern="[0-9]*" aria-label="{{ 'accessibility.quantity_for' | t: title: label }}"{% if form %} form="{{ form }}"{% endif %}{% if data_index %} data-index="{{ data_index }}"{% endif %}>
+    <button class="qty__btn" type="button" data-qty-plus aria-label="{{ 'accessibility.increase' | t: title: label }}">{% render 'icon', name: 'plus', size: 16 %}</button>
+  </div>
+  {%- if ct > 1 and unit_toggle -%}
+    <div class="qty__unit" role="group" aria-label="{{ 'products.product.unit' | t }}">
+      <button type="button" data-unit="bag" aria-pressed="true">{{ 'products.product.unit_bag' | t }}</button>
+      <button type="button" data-unit="carton" aria-pressed="false">{{ 'products.product.unit_carton' | t }}</button>
+    </div>
   {%- endif -%}
+  {%- if ct > 1 -%}<p class="qty__note" data-qty-note>{{ 'products.product.carton_note' | t: count: ct }}</p>{%- endif -%}
 </wt-quantity>

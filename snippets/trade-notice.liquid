@@ -1,0 +1,14 @@
+{%- comment -%} Calm notice for logged-in customers whose trade account is not approved yet. Accepts: class {%- endcomment -%}
+{%- if customer -%}
+  {%- capture trade -%}{% render 'trade-access' %}{%- endcapture -%}
+  {%- assign trade = trade | strip -%}
+  {%- if trade != 'true' -%}
+    <div class="notice {{ class }}" role="status">
+      <span class="notice__icon">{% render 'icon', name: 'lock', size: 18 %}</span>
+      <div>
+        <p class="notice__title">{{ 'products.product.trade.pending_title' | t }}</p>
+        <p class="notice__text">{{ 'products.product.trade.pending_text' | t }}</p>
+      </div>
+    </div>
+  {%- endif -%}
+{%- endif -%}

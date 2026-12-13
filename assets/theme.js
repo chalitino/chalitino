@@ -307,24 +307,62 @@
   }
   customElements.define('wt-carousel', WTCarousel);
 
-  /* ---- quantity --------------------------------------------------------- */
+  /* ---- quantity (bags / cartons) --------------------------------------- */
   class WTQuantity extends HTMLElement {
     connectedCallback() {
       this.input = this.querySelector('input');
       if (!this.input) return;
+      this.carton = parseInt(this.dataset.carton || '0', 10) || 0;
+      this.moq = parseInt(this.dataset.moq || '0', 10) || 0;
+      this.unit = 'bag';
+      this.note = this.querySelector('[data-qty-note]');
+      this.baseMin = parseInt(this.input.min || '1', 10) || 1;
       this.addEventListener('click', (e) => {
+        const u = e.target.closest('[data-unit]');
+        if (u) { e.preventDefault(); this.setUnit(u.dataset.unit); return; }
         const b = e.target.closest('button'); if (!b) return;
         e.preventDefault();
-        const min = parseInt(this.input.min || '1', 10); const max = this.input.max ? parseInt(this.input.max, 10) : Infinity; const step = parseInt(this.input.step || '1', 10);
-        let v = parseInt(this.input.value || '1', 10) || min;
+        const step = this.step();
+        let v = this.value();
         if (b.hasAttribute('data-qty-minus')) v -= step;
         if (b.hasAttribute('data-qty-plus')) v += step;
         if (b.hasAttribute('data-qty-set')) v = parseInt(b.dataset.qtySet, 10) || v;
-        v = Math.max(min, Math.min(max, v));
-        this.input.value = v;
-        this.input.dispatchEvent(new Event('change', { bubbles: true }));
+        this.set(v);
       });
-      this.input.addEventListener('change', () => { const min = parseInt(this.input.min || '1', 10); if (!this.input.value || parseInt(this.input.value, 10) < min) this.input.value = min; });
+      this.input.addEventListener('change', () => this.set(this.value(), true));
+      this.renderNote();
+    }
+    value() { return parseInt(this.input.value || '0', 10) || 0; }
+    step() { return this.unit === 'carton' ? this.carton : (parseInt(this.input.step || '1', 10) || 1); }
+    min() { const m = this.unit === 'carton' ? Math.max(this.carton * Math.max(this.moq, 1), this.baseMin) : this.baseMin; return m; }
+    set(v, typed) {
+      const max = this.input.max ? parseInt(this.input.max, 10) : Infinity;
+      const min = this.min(); const step = this.step();
+      let rounded = false;
+      if (this.unit === 'carton' && step > 1 && v % step !== 0) { v = Math.ceil(v / step) * step; rounded = true; }
+      v = Math.max(min, Math.min(max, v || min));
+      this.input.value = v;
+      this.input.dispatchEvent(new CustomEvent('wt:qty', { bubbles: true, detail: { value: v, unit: this.unit } }));
+      if (!typed) this.input.dispatchEvent(new Event('change', { bubbles: true }));
+      this.renderNote(rounded && typed);
+    }
+    setUnit(unit) {
+      if (unit === this.unit) return;
+      this.unit = unit;
+      this.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === unit ? 'true' : 'false'));
+      this.input.step = this.step();
+      this.input.min = this.min();
+      this.set(this.value());
+    }
+    renderNote(rounded) {
+      if (!this.note || this.carton < 2) return;
+      const v = this.value();
+      const cartons = Math.round((v / this.carton) * 10) / 10;
+      let txt;
+      if (rounded) txt = (this.dataset.noteRounded || '[count]').split('[count]').join(v);
+      else if (v >= this.carton) txt = (this.dataset.noteBags || '[bags] / [cartons]').split('[bags]').join(v).split('[cartons]').join(cartons);
+      else txt = (this.dataset.noteCarton || '[count]').split('[count]').join(this.carton);
+      this.note.textContent = txt;
     }
   }
   customElements.define('wt-quantity', WTQuantity);
@@ -465,6 +503,78 @@
     }
   }
   customElements.define('wt-predictive-search', WTPredictiveSearch);
+
+  /* ---- announcement rotator (crossfade) -------------------------------- */
+  class WTAnnouncement extends HTMLElement {
+    connectedCallback() {
+      this.items = [...this.querySelectorAll('.announcement__item')];
+      if (this.items.length < 2) return;
+      this.index = 0; this.interval = parseInt(this.dataset.interval || '6000', 10);
+      const bar = this.closest('.announcement');
+      bar && bar.querySelector('[data-announcement-prev]')?.addEventListener('click', () => { this.go(this.index - 1); this.restart(); });
+      bar && bar.querySelector('[data-announcement-next]')?.addEventListener('click', () => { this.go(this.index + 1); this.restart(); });
+      this.addEventListener('pointerenter', () => this.stop());
+      this.addEventListener('pointerleave', () => this.start());
+      this.addEventListener('focusin', () => this.stop());
+      this.addEventListener('focusout', () => this.start());
+      doc.addEventListener('visibilitychange', () => (doc.hidden ? this.stop() : this.start()));
+      this.start();
+    }
+    disconnectedCallback() { this.stop(); }
+    go(i) {
+      this.index = (i + this.items.length) % this.items.length;
+      this.items.forEach((el, k) => { el.classList.toggle('is-active', k === this.index); el.setAttribute('aria-hidden', k === this.index ? 'false' : 'true'); });
+    }
+    start() { if (this.dataset.autoplay !== 'true' || reduce() || this.timer) return; this.timer = setInterval(() => this.go(this.index + 1), this.interval); }
+    stop() { clearInterval(this.timer); this.timer = null; }
+    restart() { this.stop(); this.start(); }
+  }
+  customElements.define('wt-announcement', WTAnnouncement);
+
+  /* ---- order cut-off clock (shop time zone, seeded by the server) ------ */
+  class WTCutoff extends HTMLElement {
+    connectedCallback() {
+      this.out = this.querySelector('[data-cutoff-text]') || this;
+      const [hh, mm] = (this.dataset.time || '15:00').split(':').map((n) => parseInt(n, 10) || 0);
+      this.cut = hh * 60 + mm;
+      this.days = (this.dataset.days || '1,2,3,4,5').split(',').map((d) => parseInt(d, 10)).filter(Boolean);
+      const off = this.dataset.offset || '+0000';
+      const sign = off[0] === '-' ? -1 : 1;
+      this.offsetMin = sign * (parseInt(off.slice(1, 3), 10) * 60 + parseInt(off.slice(3, 5), 10));
+      const server = parseInt(this.dataset.now || '0', 10) * 1000;
+      this.skew = server ? server - Date.now() : 0;
+      this.names = (this.dataset.dayNames || 'zondag,maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag').split(',');
+      this.render();
+      this.timer = setInterval(() => this.render(), 30000);
+    }
+    disconnectedCallback() { clearInterval(this.timer); }
+    shopNow() { const d = new Date(Date.now() + this.skew + this.offsetMin * 60000); return { day: d.getUTCDay() === 0 ? 7 : d.getUTCDay(), minutes: d.getUTCHours() * 60 + d.getUTCMinutes() }; }
+    render() {
+      const { day, minutes } = this.shopNow();
+      const fmt = (s, k, v) => s.split(`[${k}]`).join(v);
+      if (this.days.includes(day) && minutes < this.cut) {
+        const left = this.cut - minutes; const h = Math.floor(left / 60); const m = left % 60;
+        const time = h > 0 ? `${h} u ${String(m).padStart(2, '0')} min` : `${m} min`;
+        this.out.textContent = `${fmt(this.dataset.before || '[time]', 'time', this.dataset.time)} (${fmt(this.dataset.remaining || '[time]', 'time', time)})`;
+        this.classList.remove('status--muted');
+      } else {
+        let next = day; for (let i = 0; i < 8; i++) { next = (next % 7) + 1; if (this.days.includes(next)) break; }
+        const name = this.names[next % 7] || '';
+        this.out.textContent = fmt(this.dataset.after || '[day]', 'day', name);
+      }
+    }
+  }
+  customElements.define('wt-cutoff', WTCutoff);
+
+  /* ---- favourites badge (prefilled from storage until favorites.js loads) */
+  const syncFavBadge = () => {
+    let n = 0;
+    try { const raw = JSON.parse(localStorage.getItem('wt:favorites:v1') || '[]'); n = Array.isArray(raw) ? raw.length : (raw.items || []).length; } catch (e) { n = 0; }
+    doc.querySelectorAll('[data-fav-count]').forEach((el) => { el.textContent = n; el.dataset.count = n; });
+  };
+  syncFavBadge();
+  doc.addEventListener('wt:favorites:change', syncFavBadge);
+  window.addEventListener('storage', (e) => { if (e.key === 'wt:favorites:v1') syncFavBadge(); });
 
   /* ---- localization form ----------------------------------------------- */
   class WTLocalization extends HTMLElement {

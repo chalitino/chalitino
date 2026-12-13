@@ -10,13 +10,51 @@
   {
     "name": "Logo",
     "settings": [
-      { "type": "paragraph", "content": "Het thema bevat de getekende letters van het logo (woordmerk, gestapeld en monogram). Upload hier alleen een eigen bestand als je een ander logo wilt gebruiken." },
-      { "type": "image_picker", "id": "logo_wordmark", "label": "Woordmerk (eigen bestand)" },
-      { "type": "image_picker", "id": "logo_stacked", "label": "Gestapeld logo (eigen bestand)" },
-      { "type": "image_picker", "id": "logo_monogram", "label": "Monogram (eigen bestand)" },
-      { "type": "range", "id": "logo_width", "min": 120, "max": 260, "step": 4, "unit": "px", "label": "Logobreedte desktop", "default": 168 },
-      { "type": "range", "id": "logo_width_mobile", "min": 100, "max": 200, "step": 4, "unit": "px", "label": "Logobreedte mobiel", "default": 132 },
-      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Vierkant, minimaal 96 × 96 px. Zonder bestand wordt het monogram gebruikt." }
+      {
+        "type": "paragraph",
+        "content": "Het thema bevat de getekende letters van het logo (woordmerk, gestapeld en monogram). Upload hier alleen een eigen bestand als je een ander logo wilt gebruiken."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_wordmark",
+        "label": "Woordmerk (eigen bestand)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_stacked",
+        "label": "Gestapeld logo (eigen bestand)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_monogram",
+        "label": "Monogram (eigen bestand)"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 120,
+        "max": 260,
+        "step": 4,
+        "unit": "px",
+        "label": "Logobreedte desktop",
+        "default": 168
+      },
+      {
+        "type": "range",
+        "id": "logo_width_mobile",
+        "min": 100,
+        "max": 200,
+        "step": 4,
+        "unit": "px",
+        "label": "Logobreedte mobiel",
+        "default": 132
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Vierkant, minimaal 96 × 96 px. Zonder bestand wordt het monogram gebruikt."
+      }
     ]
   },
   {
@@ -26,14 +64,60 @@
         "type": "color_scheme_group",
         "id": "color_schemes",
         "definition": [
-          { "type": "color", "id": "background", "label": "Achtergrond", "default": "#F3E6CF" },
-          { "type": "color", "id": "text", "label": "Tekst", "default": "#3B2416" },
-          { "type": "color", "id": "muted", "label": "Gedempte tekst", "default": "#6B4A38" },
-          { "type": "color", "id": "line", "label": "Lijnen", "default": "#D6C3A1" },
-          { "type": "color", "id": "surface", "label": "Vlak (kaarten, velden)", "default": "#E6D5B5" },
-          { "type": "color", "id": "button", "label": "Knop", "default": "#3B2416" },
-          { "type": "color", "id": "button_text", "label": "Knoptekst", "default": "#F3E6CF" },
-          { "type": "color", "id": "accent", "label": "Accent", "default": "#F0B43A" }
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Achtergrond",
+            "default": "#FFFFFF"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Tekst",
+            "default": "#3B2416"
+          },
+          {
+            "type": "color",
+            "id": "muted",
+            "label": "Gedempte tekst",
+            "default": "#6B4A38"
+          },
+          {
+            "type": "color",
+            "id": "line",
+            "label": "Lijnen",
+            "default": "#E6DCCB"
+          },
+          {
+            "type": "color",
+            "id": "surface",
+            "label": "Crème vlak",
+            "default": "#F3E6CF"
+          },
+          {
+            "type": "color",
+            "id": "paper",
+            "label": "Licht vlak (velden, hover)",
+            "default": "#FAF5EC"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Knop",
+            "default": "#3B2416"
+          },
+          {
+            "type": "color",
+            "id": "button_text",
+            "label": "Knoptekst",
+            "default": "#F3E6CF"
+          },
+          {
+            "type": "color",
+            "id": "accent",
+            "label": "Accent",
+            "default": "#3B2416"
+          }
         ],
         "role": {
           "background": "background",
@@ -48,143 +132,678 @@
           "links": "text"
         }
       },
-      { "type": "header", "content": "Diersoortkleuren" },
-      { "type": "select", "id": "species_source", "label": "Bron van de diersoortkleur", "options": [
-        { "value": "brand", "label": "Brand book (vaste kleur per soort)" },
-        { "value": "metaobject", "label": "Metaobject 'Diersoort' (veld kleurcode)" }
-      ], "default": "brand", "info": "Het brand book geeft elke soort één vaste kleur. Kies het metaobject alleen als je de kleuren in Shopify zelf beheert." },
-      { "type": "text", "id": "animal_metafield", "label": "Metaveld diersoort op product", "default": "b2b.diersoort", "info": "Namespace.key van het metaobject-veld. Daarnaast worden tags, producttype en titel herkend." }
+      {
+        "type": "header",
+        "content": "Diersoortkleuren"
+      },
+      {
+        "type": "select",
+        "id": "species_source",
+        "label": "Bron van de diersoortkleur",
+        "options": [
+          {
+            "value": "brand",
+            "label": "Brand book (vaste kleur per soort)"
+          },
+          {
+            "value": "metaobject",
+            "label": "Metaobject 'Diersoort' (veld kleurcode)"
+          }
+        ],
+        "default": "brand",
+        "info": "Het brand book geeft elke soort één vaste kleur. Kies het metaobject alleen als je de kleuren in Shopify zelf beheert."
+      },
+      {
+        "type": "text",
+        "id": "animal_metafield",
+        "label": "Metaveld diersoort op product",
+        "default": "b2b.diersoort",
+        "info": "Namespace.key van het metaobject-veld. Daarnaast worden tags, producttype en titel herkend."
+      }
     ]
   },
   {
     "name": "Typografie",
     "settings": [
-      { "type": "paragraph", "content": "Anton voor koppen en productnamen, Schibsted Grotesk voor leestekst, Covered By Your Grace als handgeschreven accent. De lettertypes zitten in het thema." },
-      { "type": "range", "id": "body_size", "min": 15, "max": 18, "step": 1, "unit": "px", "label": "Basisgrootte tekst", "default": 16 },
-      { "type": "range", "id": "heading_scale", "min": 85, "max": 115, "step": 5, "unit": "%", "label": "Schaal koppen", "default": 100 },
-      { "type": "checkbox", "id": "show_accent_font", "label": "Handgeschreven accentregels tonen", "default": true }
+      {
+        "type": "paragraph",
+        "content": "Anton voor koppen en productnamen, Schibsted Grotesk voor leestekst, Covered By Your Grace als handgeschreven accent. De lettertypes zitten in het thema."
+      },
+      {
+        "type": "range",
+        "id": "body_size",
+        "min": 15,
+        "max": 18,
+        "step": 1,
+        "unit": "px",
+        "label": "Basisgrootte tekst",
+        "default": 16
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 85,
+        "max": 115,
+        "step": 5,
+        "unit": "%",
+        "label": "Schaal koppen",
+        "default": 100
+      },
+      {
+        "type": "checkbox",
+        "id": "show_accent_font",
+        "label": "Handgeschreven accentregels tonen",
+        "default": true
+      }
     ]
   },
   {
     "name": "Lay-out",
     "settings": [
-      { "type": "range", "id": "page_width", "min": 1200, "max": 1600, "step": 20, "unit": "px", "label": "Paginabreedte", "default": 1360 },
-      { "type": "range", "id": "section_spacing", "min": 60, "max": 160, "step": 10, "unit": "px", "label": "Ruimte tussen secties (desktop)", "default": 110 },
-      { "type": "select", "id": "radius", "label": "Hoeken", "options": [
-        { "value": "sharp", "label": "Strak" },
-        { "value": "soft", "label": "Zacht (zoals het etiket)" },
-        { "value": "round", "label": "Rond" }
-      ], "default": "soft" }
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1200,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "label": "Paginabreedte",
+        "default": 1360
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "min": 48,
+        "max": 160,
+        "step": 8,
+        "unit": "px",
+        "label": "Ruimte tussen secties (desktop)",
+        "default": 96
+      },
+      {
+        "type": "select",
+        "id": "radius",
+        "label": "Hoeken",
+        "options": [
+          {
+            "value": "sharp",
+            "label": "Strak (2 px)"
+          },
+          {
+            "value": "soft",
+            "label": "Licht afgerond (4 px)"
+          },
+          {
+            "value": "round",
+            "label": "Rond (8 px)"
+          }
+        ],
+        "default": "soft"
+      }
     ]
   },
   {
     "name": "Productfoto's",
     "settings": [
-      { "type": "paragraph", "content": "Productfoto's op een witte achtergrond worden met 'vermenigvuldigen' op het crème papier gelegd: het wit verdwijnt en de snack ligt los op de achtergrond." },
-      { "type": "select", "id": "image_blend", "label": "Witte achtergrond", "options": [
-        { "value": "multiply", "label": "Laten versmelten met het papier (aanbevolen)" },
-        { "value": "none", "label": "Foto tonen zoals hij is" }
-      ], "default": "multiply" },
-      { "type": "select", "id": "card_tile", "label": "Vlak achter de foto op kaarten", "options": [
-        { "value": "sand", "label": "Zand" },
-        { "value": "cream", "label": "Crème" },
-        { "value": "species", "label": "Diersoortkleur" }
-      ], "default": "sand" },
-      { "type": "select", "id": "card_ratio", "label": "Verhouding fotovlak", "options": [
-        { "value": "1/1", "label": "Vierkant" },
-        { "value": "4/5", "label": "Staand" }
-      ], "default": "1/1" },
-      { "type": "range", "id": "image_padding", "min": 0, "max": 20, "step": 2, "unit": "%", "label": "Witruimte rond de foto", "default": 8 }
+      {
+        "type": "paragraph",
+        "content": "Productfoto's staan op een witte achtergrond (1:1, product vult ongeveer 85% van het vlak, zachte natuurlijke schaduw). Het thema plaatst ze op wit met een kleine witruimte."
+      },
+      {
+        "type": "select",
+        "id": "image_blend",
+        "label": "Bijna-witte randen laten wegvallen",
+        "options": [
+          {
+            "value": "multiply",
+            "label": "Ja (vermenigvuldigen, aanbevolen)"
+          },
+          {
+            "value": "none",
+            "label": "Nee, foto tonen zoals hij is"
+          }
+        ],
+        "default": "multiply"
+      },
+      {
+        "type": "select",
+        "id": "card_ratio",
+        "label": "Verhouding fotovlak",
+        "options": [
+          {
+            "value": "1/1",
+            "label": "Vierkant"
+          },
+          {
+            "value": "4/5",
+            "label": "Staand"
+          }
+        ],
+        "default": "1/1"
+      },
+      {
+        "type": "range",
+        "id": "image_padding",
+        "min": 0,
+        "max": 16,
+        "step": 2,
+        "unit": "%",
+        "label": "Witruimte rond de foto",
+        "default": 6
+      }
     ]
   },
   {
     "name": "Productkaart",
     "settings": [
-      { "type": "checkbox", "id": "card_show_species", "label": "Diersoort tonen", "default": true },
-      { "type": "checkbox", "id": "card_show_weight", "label": "Inhoud tonen", "default": true },
-      { "type": "checkbox", "id": "card_show_facts", "label": "Eiwit en vet tonen", "default": true },
-      { "type": "checkbox", "id": "card_show_sku", "label": "Artikelnummer tonen", "default": false },
-      { "type": "checkbox", "id": "card_second_image", "label": "Tweede foto bij hover", "default": true },
-      { "type": "checkbox", "id": "card_quick_add", "label": "Snel toevoegen", "default": true },
-      { "type": "text", "id": "protein_metafield", "label": "Metaveld eiwit", "default": "custom.eiwit" },
-      { "type": "text", "id": "fat_metafield", "label": "Metaveld vet", "default": "custom.vet" },
-      { "type": "text", "id": "short_name_metafield", "label": "Metaveld korte naam (zoals op de zak)", "default": "custom.korte_naam" },
-      { "type": "text", "id": "name_en_metafield", "label": "Metaveld Engelse naam", "default": "custom.naam_en" },
-      { "type": "text", "id": "content_metafield", "label": "Metaveld inhoud per zak", "default": "b2b.inhoud_per_zak" }
+      {
+        "type": "checkbox",
+        "id": "card_show_species",
+        "label": "Diersoort tonen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_weight",
+        "label": "Inhoud tonen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_facts",
+        "label": "Eiwit en vet tonen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_second_image",
+        "label": "Tweede foto bij hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "Snel toevoegen",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "protein_metafield",
+        "label": "Metaveld eiwit",
+        "default": "custom.eiwit"
+      },
+      {
+        "type": "text",
+        "id": "fat_metafield",
+        "label": "Metaveld vet",
+        "default": "custom.vet"
+      },
+      {
+        "type": "text",
+        "id": "short_name_metafield",
+        "label": "Metaveld korte naam (zoals op de zak)",
+        "default": "custom.korte_naam"
+      },
+      {
+        "type": "text",
+        "id": "name_en_metafield",
+        "label": "Metaveld Engelse naam",
+        "default": "custom.naam_en"
+      },
+      {
+        "type": "text",
+        "id": "content_metafield",
+        "label": "Metaveld inhoud per zak",
+        "default": "b2b.inhoud_per_zak"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_sku",
+        "label": "Artikelnummer tonen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_stock",
+        "label": "Voorraadstatus tonen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_carton",
+        "label": "Kartonprijs tonen (zakelijk)",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "low_stock_threshold",
+        "min": 0,
+        "max": 50,
+        "step": 1,
+        "label": "Drempel 'laatste stuks'",
+        "default": 10
+      },
+      {
+        "type": "text",
+        "id": "nummer_metafield",
+        "label": "Metaveld artikelnummer",
+        "default": "custom.nummer",
+        "info": "Leeg laten om de SKU van de variant te gebruiken."
+      }
     ]
   },
   {
     "name": "Zakelijk (B2B)",
     "settings": [
-      { "type": "select", "id": "price_access", "label": "Wie ziet prijzen", "options": [
-        { "value": "everyone", "label": "Iedereen" },
-        { "value": "customers", "label": "Ingelogde klanten" },
-        { "value": "approved", "label": "Goedgekeurde zakelijke klanten" }
-      ], "default": "approved" },
-      { "type": "text", "id": "trade_tag", "label": "Klanttag voor goedkeuring", "default": "b2b", "info": "Een klant met deze tag ziet prijzen en kan bestellen." },
-      { "type": "text", "id": "trade_metafield", "label": "Klant-metaveld voor goedkeuring", "default": "custom.b2b_goedgekeurd", "info": "Namespace.key van een waar/onwaar-metaveld. Tag of metaveld: één van beide is genoeg." },
-      { "type": "page", "id": "apply_page", "label": "Pagina 'Account aanvragen'" },
-      { "type": "checkbox", "id": "show_tax_note", "label": "Btw-vermelding bij prijzen", "default": true },
-      { "type": "checkbox", "id": "zero_price_on_request", "label": "Prijs € 0 tonen als 'op aanvraag'", "default": true },
-      { "type": "text", "id": "on_request_metafield", "label": "Metaveld 'op aanvraag'", "default": "custom.op_aanvraag" },
-      { "type": "checkbox", "id": "show_rrp", "label": "Adviesprijs tonen", "default": true },
-      { "type": "text", "id": "rrp_metafield", "label": "Metaveld adviesprijs (variant of product)", "default": "custom.adviesprijs" },
-      { "type": "checkbox", "id": "show_carton", "label": "Kartonknop bij aantal", "default": true, "info": "Leest b2b.zakjes_per_karton." },
-      { "type": "page", "id": "quote_page", "label": "Pagina voor prijsaanvraag", "info": "Knop 'Vraag prijs aan' bij producten op aanvraag." }
+      {
+        "type": "select",
+        "id": "price_access",
+        "label": "Wie ziet prijzen",
+        "options": [
+          {
+            "value": "everyone",
+            "label": "Iedereen"
+          },
+          {
+            "value": "customers",
+            "label": "Ingelogde klanten"
+          },
+          {
+            "value": "approved",
+            "label": "Goedgekeurde zakelijke klanten"
+          }
+        ],
+        "default": "approved"
+      },
+      {
+        "type": "text",
+        "id": "trade_tag",
+        "label": "Klanttag voor goedkeuring",
+        "default": "b2b",
+        "info": "Een klant met deze tag ziet prijzen en kan bestellen."
+      },
+      {
+        "type": "text",
+        "id": "trade_metafield",
+        "label": "Klant-metaveld voor goedkeuring",
+        "default": "custom.b2b_goedgekeurd",
+        "info": "Namespace.key van een waar/onwaar-metaveld. Tag of metaveld: één van beide is genoeg."
+      },
+      {
+        "type": "page",
+        "id": "apply_page",
+        "label": "Pagina 'Account aanvragen'"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_tax_note",
+        "label": "Btw-vermelding bij prijzen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "zero_price_on_request",
+        "label": "Prijs € 0 tonen als 'op aanvraag'",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "on_request_metafield",
+        "label": "Metaveld 'op aanvraag'",
+        "default": "custom.op_aanvraag"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_rrp",
+        "label": "Adviesprijs tonen",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "rrp_metafield",
+        "label": "Metaveld adviesprijs (variant of product)",
+        "default": "custom.adviesprijs"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_carton",
+        "label": "Kartonknop bij aantal",
+        "default": true,
+        "info": "Leest b2b.zakjes_per_karton."
+      },
+      {
+        "type": "page",
+        "id": "quote_page",
+        "label": "Pagina voor prijsaanvraag",
+        "info": "Knop 'Vraag prijs aan' bij producten op aanvraag."
+      },
+      {
+        "type": "header",
+        "content": "Btw, kartons en minimum"
+      },
+      {
+        "type": "range",
+        "id": "btw_percentage",
+        "min": 0,
+        "max": 27,
+        "step": 1,
+        "unit": "%",
+        "label": "Btw-percentage voor de omrekening excl./incl.",
+        "default": 21
+      },
+      {
+        "type": "text",
+        "id": "carton_metafield",
+        "label": "Metaveld zakjes per karton",
+        "default": "b2b.zakjes_per_karton"
+      },
+      {
+        "type": "text",
+        "id": "moq_metafield",
+        "label": "Metaveld minimale afname (kartons)",
+        "default": "b2b.moq_wederverkoop"
+      },
+      {
+        "type": "text",
+        "id": "levertijd_metafield",
+        "label": "Metaveld levertijd",
+        "default": "b2b.levertijd"
+      },
+      {
+        "type": "number",
+        "id": "min_order_first",
+        "label": "Minimale eerste bestelling (bedrag)",
+        "default": 250,
+        "info": "0 = geen minimum."
+      },
+      {
+        "type": "number",
+        "id": "min_order_repeat",
+        "label": "Minimale herhaalbestelling (bedrag)",
+        "default": 150
+      },
+      {
+        "type": "textarea",
+        "id": "staffel",
+        "label": "Staffel (kartons:korting %, één per regel)",
+        "default": "5:5\n10:10",
+        "info": "Alleen weergave. Zet de korting zelf als automatische korting met minimale aantallen."
+      },
+      {
+        "type": "header",
+        "content": "Levertijd en besteltijd"
+      },
+      {
+        "type": "text",
+        "id": "cutoff_time",
+        "label": "Besteltijd voor verzending dezelfde dag (UU:MM)",
+        "default": "15:00"
+      },
+      {
+        "type": "text",
+        "id": "cutoff_days",
+        "label": "Verzenddagen (1 = maandag … 7 = zondag)",
+        "default": "1,2,3,4,5"
+      },
+      {
+        "type": "text",
+        "id": "delivery_countries",
+        "label": "Levering in (tekst)",
+        "default": "15 EU-landen"
+      },
+      {
+        "type": "text",
+        "id": "quick_order_page",
+        "label": "Pagina 'Snel bestellen'",
+        "info": "Handle van de pagina (bijv. snel-bestellen).",
+        "default": "snel-bestellen"
+      },
+      {
+        "type": "text",
+        "id": "favorites_page",
+        "label": "Pagina 'Favorieten'",
+        "info": "Handle van de pagina (bijv. snel-bestellen).",
+        "default": "favorieten"
+      }
     ]
   },
   {
     "name": "Winkelwagen",
     "settings": [
-      { "type": "select", "id": "cart_type", "label": "Type", "options": [
-        { "value": "drawer", "label": "Lade" },
-        { "value": "page", "label": "Pagina" }
-      ], "default": "drawer" },
-      { "type": "checkbox", "id": "cart_show_note", "label": "Opmerkingenveld", "default": true },
-      { "type": "number", "id": "free_shipping_threshold", "label": "Gratis verzending vanaf (bedrag)", "default": 350, "info": "0 verbergt de verzendbalk." },
-      { "type": "text", "id": "free_shipping_countries", "label": "Geldt voor (landcodes)", "default": "NL, BE" }
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Lade"
+          },
+          {
+            "value": "page",
+            "label": "Pagina"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Opmerkingenveld",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Gratis verzending vanaf (bedrag)",
+        "default": 350,
+        "info": "0 verbergt de verzendbalk."
+      },
+      {
+        "type": "text",
+        "id": "free_shipping_countries",
+        "label": "Geldt voor (landcodes)",
+        "default": "NL, BE"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_po",
+        "label": "Veld voor referentie / PO-nummer",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Illustratie (honden)",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "De tien getekende honden uit het brand book. Een hond staat alleen op crème of op een dierkleur, nooit op bruin of op een foto."
+      },
+      {
+        "type": "range",
+        "id": "dog_hero",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "label": "Hond in de kop van de homepage",
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "dog_cart",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "label": "Hond in de winkelwagen",
+        "default": 1
+      },
+      {
+        "type": "range",
+        "id": "dog_empty",
+        "min": 1,
+        "max": 10,
+        "step": 1,
+        "label": "Hond bij lege lijsten en 404",
+        "default": 9
+      },
+      {
+        "type": "textarea",
+        "id": "dog_map",
+        "label": "Hond per categorie (collectie-handle:nummer, één per regel)",
+        "default": "kauwsnacks:6\noren:1\ntrainingssnacks:3\norgaanvlees-pens:4\npootjes-nekken:7\nvleesstrips-filet:10\nhele-vis:2\nnatuurlijke-kauwers:8\nsnackboxen:5\nsupplementen:9",
+        "info": "1 teckel met hartjes, 2 ruige witte hond, 3 rennende paarse hond, 4 dalmatiër met sjaal, 5 roze poedel, 6 bruine hond met trui, 7 witte hond met ruitjestrui, 8 blauwe hond met feesthoed, 9 liggende gevlekte hond, 10 gele teckel"
+      }
     ]
   },
   {
     "name": "Beweging",
     "settings": [
-      { "type": "checkbox", "id": "motion_reveal", "label": "Elementen laten verschijnen bij scrollen", "default": true },
-      { "type": "checkbox", "id": "motion_page", "label": "Zachte overgang tussen pagina's", "default": true },
-      { "type": "checkbox", "id": "motion_hover", "label": "Foto's zacht laten zoomen bij hover", "default": true },
-      { "type": "paragraph", "content": "Bezoekers die 'minder beweging' in hun systeem hebben ingesteld, zien nooit animaties." }
+      {
+        "type": "checkbox",
+        "id": "motion_dogs",
+        "label": "Honden subtiel laten bewegen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "motion_reveal",
+        "label": "Elementen laten verschijnen bij scrollen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "motion_page",
+        "label": "Zachte overgang tussen pagina's",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "motion_hover",
+        "label": "Foto's zacht laten zoomen bij hover",
+        "default": true
+      },
+      {
+        "type": "paragraph",
+        "content": "Bezoekers die 'minder beweging' in hun systeem hebben ingesteld, zien nooit animaties."
+      }
     ]
   },
   {
     "name": "Zoeken",
     "settings": [
-      { "type": "checkbox", "id": "predictive_search", "label": "Zoeksuggesties", "default": true },
-      { "type": "checkbox", "id": "search_collections", "label": "Collecties in suggesties", "default": true },
-      { "type": "checkbox", "id": "search_pages", "label": "Pagina's in suggesties", "default": true }
+      {
+        "type": "checkbox",
+        "id": "predictive_search",
+        "label": "Zoeksuggesties",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "search_collections",
+        "label": "Collecties in suggesties",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "search_pages",
+        "label": "Pagina's in suggesties",
+        "default": true
+      }
     ]
   },
   {
     "name": "Social media",
     "settings": [
-      { "type": "url", "id": "social_instagram", "label": "Instagram" },
-      { "type": "url", "id": "social_facebook", "label": "Facebook" },
-      { "type": "url", "id": "social_linkedin", "label": "LinkedIn" },
-      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
-      { "type": "url", "id": "social_youtube", "label": "YouTube" }
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "social_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "social_linkedin",
+        "label": "LinkedIn"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok"
+      },
+      {
+        "type": "url",
+        "id": "social_youtube",
+        "label": "YouTube"
+      }
     ]
   },
   {
     "name": "Bedrijfsgegevens",
     "settings": [
-      { "type": "text", "id": "org_legal_name", "label": "Juridische naam", "default": "Wico Diervoeding V.O.F." },
-      { "type": "text", "id": "org_street", "label": "Straat en nummer", "default": "Maalbroekweg 1B" },
-      { "type": "text", "id": "org_postcode", "label": "Postcode", "default": "6071 NS" },
-      { "type": "text", "id": "org_city", "label": "Plaats", "default": "Swalmen" },
-      { "type": "text", "id": "org_country", "label": "Land", "default": "Nederland" },
-      { "type": "text", "id": "org_email", "label": "E-mail", "default": "info@wicotreats.com" },
-      { "type": "text", "id": "org_phone", "label": "Telefoon", "default": "+31 6 1314 8616" },
-      { "type": "text", "id": "org_coc", "label": "KvK", "default": "13033716" },
-      { "type": "text", "id": "org_vat", "label": "Btw-nummer", "default": "NL806311551B01" },
-      { "type": "image_picker", "id": "share_image", "label": "Deelafbeelding (social)" }
+      {
+        "type": "text",
+        "id": "org_legal_name",
+        "label": "Juridische naam",
+        "default": "Wico Diervoeding V.O.F."
+      },
+      {
+        "type": "text",
+        "id": "org_street",
+        "label": "Straat en nummer",
+        "default": "Maalbroekweg 1B"
+      },
+      {
+        "type": "text",
+        "id": "org_postcode",
+        "label": "Postcode",
+        "default": "6071 NS"
+      },
+      {
+        "type": "text",
+        "id": "org_city",
+        "label": "Plaats",
+        "default": "Swalmen"
+      },
+      {
+        "type": "text",
+        "id": "org_country",
+        "label": "Land",
+        "default": "Nederland"
+      },
+      {
+        "type": "text",
+        "id": "org_email",
+        "label": "E-mail",
+        "default": "info@wicotreats.com"
+      },
+      {
+        "type": "text",
+        "id": "org_phone",
+        "label": "Telefoon",
+        "default": "+31 6 1314 8616"
+      },
+      {
+        "type": "text",
+        "id": "org_coc",
+        "label": "KvK",
+        "default": "13033716"
+      },
+      {
+        "type": "text",
+        "id": "org_vat",
+        "label": "Btw-nummer",
+        "default": "NL806311551B01"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Deelafbeelding (social)"
+      }
     ]
   }
 ]

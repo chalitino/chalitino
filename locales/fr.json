@@ -1,5 +1,10 @@
 {
   "general": {
+    "404": {
+      "title": "Pas en rayon",
+      "text": "Cette page n'existe pas ou a été déplacée. Nos snacks sont toujours là.",
+      "button": "Voir la gamme"
+    },
     "skip_to_content": "Aller au contenu",
     "search": "Rechercher",
     "search_placeholder": "Rechercher des snacks, espèces ou références",
@@ -44,11 +49,6 @@
       "current": "Page actuelle"
     },
     "breadcrumbs": "Fil d'Ariane",
-    "404": {
-      "title": "Pas en rayon",
-      "text": "Cette page n'existe pas ou a été déplacée. Nos snacks sont toujours là.",
-      "button": "Voir la gamme"
-    },
     "password": {
       "title": "Nous remplissons les rayons",
       "text": "La boutique n'est pas encore ouverte. Laissez votre e-mail et nous vous préviendrons.",
@@ -62,7 +62,8 @@
     "toast_close": "Fermer le message",
     "error": "Une erreur s'est produite. Réessayez.",
     "powered_by": "Propulsé par Shopify",
-    "tags": "Étiqueté {{ tags }}"
+    "tags": "Étiqueté {{ tags }}",
+    "undo": "Annuler"
   },
   "accessibility": {
     "announcer": "Mises à jour",
@@ -93,7 +94,9 @@
     "sold_out": "Épuisé",
     "filter_count": "{{ count }} filtres actifs",
     "expand": "Déplier",
-    "collapse": "Replier"
+    "collapse": "Replier",
+    "previous": "Précédent",
+    "next": "Suivant"
   },
   "header": {
     "apply": "Demander un compte",
@@ -106,7 +109,18 @@
     },
     "nav_label": "Navigation principale",
     "mobile_nav_label": "Navigation mobile",
-    "trade_hint": "Les professionnels voient les prix d'achat après validation."
+    "trade_hint": "Les professionnels voient les prix d'achat après validation.",
+    "cutoff_loading": "Commandez avant 15 h, expédié aujourd'hui",
+    "cutoff_before": "Commandez avant [time], expédié aujourd'hui",
+    "cutoff_remaining": "encore [time]",
+    "cutoff_after": "Commandez maintenant, expédié [day]",
+    "day_names": "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi",
+    "categories": "Catégories",
+    "per_species": "Par animal",
+    "favorites": "Favoris",
+    "quick_order": "Commande rapide",
+    "pending": "Demande en cours",
+    "business": "Professionnel"
   },
   "species": {
     "label": "Espèce",
@@ -226,7 +240,27 @@
         "bags": "sachets",
         "yes": "Oui",
         "no": "Non"
-      }
+      },
+      "per_bag": "par sachet",
+      "unit": "Unité",
+      "unit_bag": "par sachet",
+      "unit_carton": "par carton",
+      "carton_note": "1 carton = [count] sachets",
+      "qty_note_bags": "[bags] sachets = [cartons] cartons",
+      "qty_rounded": "Arrondi à [count] sachets (cartons complets)",
+      "carton_price": "[price] par carton ([count] sachets)",
+      "incl_line": "[price] TTC",
+      "margin": "marge ≈ [percent]%",
+      "stock_ok": "En stock",
+      "stock_low": "Dernières pièces",
+      "stock_backorder": "Sur commande",
+      "choose_variant": "Choisir la taille",
+      "add_short": "Ajouter",
+      "article_short": "Réf.",
+      "protein_short": "Protéines",
+      "fat_short": "Graisses",
+      "fav_added": "Enregistré dans vos favoris",
+      "fav_removed": "Retiré de vos favoris"
     },
     "facets": {
       "filter": "Filtrer",
@@ -300,7 +334,8 @@
         "other": "{{ count }} articles"
       },
       "shipping_estimate": "Livraison calculée au paiement.",
-      "trade_note": "Les prix sont des prix d'achat hors TVA."
+      "trade_note": "Les prix sont des prix d'achat hors TVA.",
+      "removed": "Retiré de votre panier"
     },
     "search": {
       "title": "Recherche",

@@ -1,5 +1,10 @@
 {
   "general": {
+    "404": {
+      "title": "Nicht im Regal",
+      "text": "Diese Seite gibt es nicht oder sie ist umgezogen. Unsere Snacks sind noch da.",
+      "button": "Sortiment ansehen"
+    },
     "skip_to_content": "Zum Inhalt",
     "search": "Suchen",
     "search_placeholder": "Snacks, Tierarten oder Artikelnummern suchen",
@@ -44,11 +49,6 @@
       "current": "Aktuelle Seite"
     },
     "breadcrumbs": "Pfad",
-    "404": {
-      "title": "Nicht im Regal",
-      "text": "Diese Seite gibt es nicht oder sie ist umgezogen. Unsere Snacks sind noch da.",
-      "button": "Sortiment ansehen"
-    },
     "password": {
       "title": "Wir füllen die Regale",
       "text": "Der Shop ist noch nicht offen. Hinterlassen Sie Ihre E-Mail und wir sagen Bescheid.",
@@ -62,7 +62,8 @@
     "toast_close": "Meldung schließen",
     "error": "Etwas ist schiefgelaufen. Versuchen Sie es erneut.",
     "powered_by": "Powered by Shopify",
-    "tags": "Getaggt mit {{ tags }}"
+    "tags": "Getaggt mit {{ tags }}",
+    "undo": "Rückgängig"
   },
   "accessibility": {
     "announcer": "Aktualisierungen",
@@ -93,7 +94,9 @@
     "sold_out": "Ausverkauft",
     "filter_count": "{{ count }} Filter aktiv",
     "expand": "Aufklappen",
-    "collapse": "Zuklappen"
+    "collapse": "Zuklappen",
+    "previous": "Zurück",
+    "next": "Weiter"
   },
   "header": {
     "apply": "Konto beantragen",
@@ -106,7 +109,18 @@
     },
     "nav_label": "Hauptnavigation",
     "mobile_nav_label": "Mobile Navigation",
-    "trade_hint": "Handelskunden sehen Einkaufspreise nach Freigabe."
+    "trade_hint": "Handelskunden sehen Einkaufspreise nach Freigabe.",
+    "cutoff_loading": "Vor 15:00 bestellt, heute versandt",
+    "cutoff_before": "Vor [time] bestellt, heute versandt",
+    "cutoff_remaining": "noch [time]",
+    "cutoff_after": "Jetzt bestellen, Versand am [day]",
+    "day_names": "Sonntag,Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag",
+    "categories": "Kategorien",
+    "per_species": "Nach Tierart",
+    "favorites": "Favoriten",
+    "quick_order": "Schnellbestellung",
+    "pending": "Antrag in Bearbeitung",
+    "business": "Geschäftlich"
   },
   "species": {
     "label": "Tierart",
@@ -226,7 +240,27 @@
         "bags": "Beutel",
         "yes": "Ja",
         "no": "Nein"
-      }
+      },
+      "per_bag": "pro Beutel",
+      "unit": "Einheit",
+      "unit_bag": "pro Beutel",
+      "unit_carton": "pro Karton",
+      "carton_note": "1 Karton = [count] Beutel",
+      "qty_note_bags": "[bags] Beutel = [cartons] Kartons",
+      "qty_rounded": "Auf [count] Beutel gerundet (volle Kartons)",
+      "carton_price": "[price] pro Karton ([count] Beutel)",
+      "incl_line": "[price] inkl. MwSt.",
+      "margin": "Marge ≈ [percent]%",
+      "stock_ok": "Auf Lager",
+      "stock_low": "Letzte Stücke",
+      "stock_backorder": "Auf Bestellung",
+      "choose_variant": "Variante wählen",
+      "add_short": "Hinzufügen",
+      "article_short": "Art.",
+      "protein_short": "Protein",
+      "fat_short": "Fett",
+      "fav_added": "In den Favoriten gespeichert",
+      "fav_removed": "Aus den Favoriten entfernt"
     },
     "facets": {
       "filter": "Filter",
@@ -300,7 +334,8 @@
         "other": "{{ count }} Artikel"
       },
       "shipping_estimate": "Versand wird an der Kasse berechnet.",
-      "trade_note": "Preise sind Einkaufspreise zzgl. MwSt."
+      "trade_note": "Preise sind Einkaufspreise zzgl. MwSt.",
+      "removed": "Aus dem Warenkorb entfernt"
     },
     "search": {
       "title": "Suche",

@@ -4,22 +4,82 @@
     "logo_width_mobile": 132,
     "color_schemes": {
       "scheme-1": {
-        "settings": { "background": "#F3E6CF", "text": "#3B2416", "muted": "#6B4A38", "line": "#D6C3A1", "surface": "#E6D5B5", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#F0B43A" }
+        "settings": {
+          "background": "#FFFFFF",
+          "text": "#3B2416",
+          "muted": "#6B4A38",
+          "line": "#E6DCCB",
+          "surface": "#F3E6CF",
+          "paper": "#FAF5EC",
+          "button": "#3B2416",
+          "button_text": "#F3E6CF",
+          "accent": "#3B2416"
+        }
       },
       "scheme-2": {
-        "settings": { "background": "#3B2416", "text": "#F3E6CF", "muted": "#D6C3A1", "line": "#5A4030", "surface": "#4A3022", "button": "#F3E6CF", "button_text": "#3B2416", "accent": "#F0B43A" }
+        "settings": {
+          "background": "#3B2416",
+          "text": "#F3E6CF",
+          "muted": "#D6C3A1",
+          "line": "#5A4030",
+          "surface": "#4A3022",
+          "paper": "#4A3022",
+          "button": "#F3E6CF",
+          "button_text": "#3B2416",
+          "accent": "#F3E6CF"
+        }
       },
       "scheme-3": {
-        "settings": { "background": "#E6D5B5", "text": "#3B2416", "muted": "#6B4A38", "line": "#C9B48E", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#F0B43A" }
+        "settings": {
+          "background": "#F3E6CF",
+          "text": "#3B2416",
+          "muted": "#6B4A38",
+          "line": "#E0D0B4",
+          "surface": "#FFFFFF",
+          "paper": "#FAF5EC",
+          "button": "#3B2416",
+          "button_text": "#F3E6CF",
+          "accent": "#3B2416"
+        }
       },
       "scheme-4": {
-        "settings": { "background": "#F0B43A", "text": "#3B2416", "muted": "#3B2416", "line": "#C98F24", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#3B2416" }
+        "settings": {
+          "background": "#F0B43A",
+          "text": "#3B2416",
+          "muted": "#3B2416",
+          "line": "#D99E2A",
+          "surface": "#F3E6CF",
+          "paper": "#F3E6CF",
+          "button": "#3B2416",
+          "button_text": "#F3E6CF",
+          "accent": "#3B2416"
+        }
       },
       "scheme-5": {
-        "settings": { "background": "#8FBCE6", "text": "#3B2416", "muted": "#3B2416", "line": "#6E9BC5", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#3B2416" }
+        "settings": {
+          "background": "#8FBCE6",
+          "text": "#3B2416",
+          "muted": "#3B2416",
+          "line": "#79A6D0",
+          "surface": "#F3E6CF",
+          "paper": "#F3E6CF",
+          "button": "#3B2416",
+          "button_text": "#F3E6CF",
+          "accent": "#3B2416"
+        }
       },
       "scheme-6": {
-        "settings": { "background": "#9DB88A", "text": "#3B2416", "muted": "#3B2416", "line": "#7E9A6C", "surface": "#F3E6CF", "button": "#3B2416", "button_text": "#F3E6CF", "accent": "#3B2416" }
+        "settings": {
+          "background": "#9DB88A",
+          "text": "#3B2416",
+          "muted": "#3B2416",
+          "line": "#88A376",
+          "surface": "#F3E6CF",
+          "paper": "#F3E6CF",
+          "button": "#3B2416",
+          "button_text": "#F3E6CF",
+          "accent": "#3B2416"
+        }
       }
     },
     "species_source": "brand",
@@ -28,16 +88,15 @@
     "heading_scale": 100,
     "show_accent_font": true,
     "page_width": 1360,
-    "section_spacing": 110,
+    "section_spacing": 96,
     "radius": "soft",
     "image_blend": "multiply",
-    "card_tile": "sand",
     "card_ratio": "1/1",
-    "image_padding": 8,
+    "image_padding": 6,
     "card_show_species": true,
     "card_show_weight": true,
     "card_show_facts": true,
-    "card_show_sku": false,
+    "card_show_sku": true,
     "card_second_image": true,
     "card_quick_add": true,
     "protein_metafield": "custom.eiwit",
@@ -74,7 +133,29 @@
     "org_email": "info@wicotreats.com",
     "org_phone": "+31 6 1314 8616",
     "org_coc": "13033716",
-    "org_vat": "NL806311551B01"
+    "org_vat": "NL806311551B01",
+    "card_show_stock": true,
+    "card_show_carton": true,
+    "low_stock_threshold": 10,
+    "nummer_metafield": "custom.nummer",
+    "btw_percentage": 21,
+    "carton_metafield": "b2b.zakjes_per_karton",
+    "moq_metafield": "b2b.moq_wederverkoop",
+    "levertijd_metafield": "b2b.levertijd",
+    "min_order_first": 250,
+    "min_order_repeat": 150,
+    "staffel": "5:5\n10:10",
+    "cutoff_time": "15:00",
+    "cutoff_days": "1,2,3,4,5",
+    "delivery_countries": "15 EU-landen",
+    "quick_order_page": "snel-bestellen",
+    "favorites_page": "favorieten",
+    "cart_show_po": true,
+    "motion_dogs": true,
+    "dog_hero": 6,
+    "dog_cart": 1,
+    "dog_empty": 9,
+    "dog_map": "kauwsnacks:6\noren:1\ntrainingssnacks:3\norgaanvlees-pens:4\npootjes-nekken:7\nvleesstrips-filet:10\nhele-vis:2\nnatuurlijke-kauwers:8\nsnackboxen:5\nsupplementen:9"
   },
   "presets": {}
 }

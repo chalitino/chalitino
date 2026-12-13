@@ -1,5 +1,10 @@
 {
   "general": {
+    "404": {
+      "title": "Not on the shelf",
+      "text": "This page does not exist or has moved. Our snacks are still here.",
+      "button": "View the range"
+    },
     "skip_to_content": "Skip to content",
     "search": "Search",
     "search_placeholder": "Search snacks, species or article numbers",
@@ -44,11 +49,6 @@
       "current": "Current page"
     },
     "breadcrumbs": "Breadcrumbs",
-    "404": {
-      "title": "Not on the shelf",
-      "text": "This page does not exist or has moved. Our snacks are still here.",
-      "button": "View the range"
-    },
     "password": {
       "title": "We're stocking the shelves",
       "text": "The shop is not open yet. Leave your email and we tell you when it is.",
@@ -62,7 +62,8 @@
     "toast_close": "Dismiss message",
     "error": "Something went wrong. Try again.",
     "powered_by": "Powered by Shopify",
-    "tags": "Tagged {{ tags }}"
+    "tags": "Tagged {{ tags }}",
+    "undo": "Undo"
   },
   "accessibility": {
     "announcer": "Updates",
@@ -93,7 +94,9 @@
     "sold_out": "Sold out",
     "filter_count": "{{ count }} filters active",
     "expand": "Expand",
-    "collapse": "Collapse"
+    "collapse": "Collapse",
+    "previous": "Previous",
+    "next": "Next"
   },
   "header": {
     "apply": "Apply for an account",
@@ -106,7 +109,18 @@
     },
     "nav_label": "Main navigation",
     "mobile_nav_label": "Mobile navigation",
-    "trade_hint": "Trade customers see purchase prices after approval."
+    "trade_hint": "Trade customers see purchase prices after approval.",
+    "cutoff_loading": "Order before 15:00, shipped today",
+    "cutoff_before": "Order before [time], shipped today",
+    "cutoff_remaining": "[time] left",
+    "cutoff_after": "Order now, shipped [day]",
+    "day_names": "Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday",
+    "categories": "Categories",
+    "per_species": "By animal",
+    "favorites": "Favourites",
+    "quick_order": "Quick order",
+    "pending": "Application pending",
+    "business": "Business"
   },
   "species": {
     "label": "Species",
@@ -226,7 +240,27 @@
         "bags": "bags",
         "yes": "Yes",
         "no": "No"
-      }
+      },
+      "per_bag": "per bag",
+      "unit": "Unit",
+      "unit_bag": "per bag",
+      "unit_carton": "per carton",
+      "carton_note": "1 carton = [count] bags",
+      "qty_note_bags": "[bags] bags = [cartons] cartons",
+      "qty_rounded": "Rounded to [count] bags (full cartons)",
+      "carton_price": "[price] per carton ([count] bags)",
+      "incl_line": "[price] incl. VAT",
+      "margin": "margin ≈ [percent]%",
+      "stock_ok": "In stock",
+      "stock_low": "Last units",
+      "stock_backorder": "Made to order",
+      "choose_variant": "Choose size",
+      "add_short": "Add",
+      "article_short": "Art.",
+      "protein_short": "Protein",
+      "fat_short": "Fat",
+      "fav_added": "Saved to your favourites",
+      "fav_removed": "Removed from your favourites"
     },
     "facets": {
       "filter": "Filter",
@@ -300,7 +334,8 @@
         "other": "{{ count }} items"
       },
       "shipping_estimate": "Shipping is calculated at checkout.",
-      "trade_note": "Prices are purchase prices excl. VAT."
+      "trade_note": "Prices are purchase prices excl. VAT.",
+      "removed": "Removed from your cart"
     },
     "search": {
       "title": "Search",

@@ -1,0 +1,46 @@
+{%- comment -%}
+  Dog panel: a flat species-colour (or Cream) rectangle with the Cream label arch and one crayon dog.
+  Accepts: species (key such as 'chicken', or a hex), dog (1-10), title, line (handwritten), link, cta,
+           size ('s' | 'm' | 'l'), flip (Boolean), motion ('idle' | 'peek' | ...), class, heading (Boolean: render title as h2)
+{%- endcomment -%}
+{%- liquid
+  assign sz = size | default: 'm'
+  assign dog_n = dog | default: settings.dog_empty | default: 9
+  assign dog_n = dog_n | times: 1
+  if species contains '#'
+    assign bg = species
+  elsif species != blank
+    assign bg = 'var(--species-' | append: species | append: ')'
+  else
+    assign bg = 'var(--color-cream)'
+  endif
+  case sz
+    when 's'
+      assign dog_w = 104
+    when 'l'
+      assign dog_w = 250
+    else
+      assign dog_w = 148
+  endcase
+  assign tall = '2,4,5,6' | split: ','
+  assign dog_s = dog_n | append: ''
+  if tall contains dog_s
+    assign dog_w = dog_w | times: 0.72 | round
+  endif
+  assign tag = 'div'
+  if link != blank
+    assign tag = 'a'
+  endif
+  assign dog_motion = motion
+  if settings.motion_dogs == false
+    assign dog_motion = ''
+  endif
+-%}
+<{{ tag }} class="promo promo--{{ sz }}{% if species == blank %} promo--cream{% endif %}{% if class != blank %} {{ class }}{% endif %}"{% if link != blank %} href="{{ link }}"{% endif %} style="--species: {{ bg }}">
+  <div class="promo__text">
+    {%- if title != blank -%}{% if heading %}<h2 class="promo__title">{{ title }}</h2>{% else %}<p class="promo__title">{{ title }}</p>{% endif %}{%- endif -%}
+    {%- if line != blank -%}<p class="promo__line">{{ line }}</p>{%- endif -%}
+    {%- if cta != blank -%}<span class="promo__cta btn btn--small">{{ cta }}</span>{%- endif -%}
+  </div>
+  <div class="promo__arch">{% render 'dog', n: dog_n, width: dog_w, motion: dog_motion, flip: flip %}</div>
+</{{ tag }}>

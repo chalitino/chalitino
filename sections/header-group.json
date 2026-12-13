@@ -4,18 +4,17 @@
   "sections": {
     "announcement": {
       "type": "announcement-bar",
-      "settings": { "color_scheme": "scheme-2", "autoplay": true, "show_localization": false },
+      "settings": { "color_scheme": "scheme-2", "autoplay": true, "interval": 6, "show_localization": false },
       "blocks": {
-        "a1": { "type": "text", "settings": { "text": "100% natuurlijk · één ingrediënt", "species": "chicken" } },
-        "a2": { "type": "text", "settings": { "text": "Levering in 15 EU-landen", "species": "fish" } },
-        "a3": { "type": "text", "settings": { "text": "Gratis verzending vanaf € 350 (NL/BE)", "species": "deer" } },
-        "a4": { "type": "text", "settings": { "text": "Private label vanaf 1 pallet", "species": "beef" } }
+        "a1": { "type": "cutoff", "settings": {} },
+        "a2": { "type": "text", "settings": { "text": "Gratis verzending vanaf € 350 (NL/BE)", "species": "deer" } },
+        "a3": { "type": "trade", "settings": { "visitor_text": "Zakelijk? Vraag een account aan", "approved_text": "Welkom terug, [naam]" } }
       },
-      "block_order": ["a1", "a2", "a3", "a4"]
+      "block_order": ["a1", "a2", "a3"]
     },
     "header": {
       "type": "header",
-      "settings": { "color_scheme": "scheme-1", "menu": "b2b-nav", "show_apply": true, "apply_label": "Account aanvragen" }
+      "settings": { "color_scheme": "scheme-1", "menu": "b2b-nav", "mega_item": "Assortiment", "species_menu": "diersoorten", "show_utility": true, "show_cutoff": true, "utility_text": "Voor dierenwinkels, groothandel en merken", "utility_menu": "b2b-footer", "show_localization": true, "show_favorites": true, "show_apply": true, "apply_label": "Account aanvragen", "promo_species": "chicken", "promo_dog": 4, "promo_title": "Nieuw op het schap", "promo_line": "elke maand iets nieuws" }
     }
   },
   "order": ["announcement", "header"]

@@ -1,8 +1,24 @@
-{%- comment -%} Country + language selectors. params: id, class {%- endcomment -%}
-{%- if localization.available_languages.size > 1 or localization.available_countries.size > 1 -%}
+{%- comment -%} Country and language selectors. params: id, class, languages (Boolean, default true), countries (Boolean, default true) {%- endcomment -%}
+{%- liquid
+  assign show_lang = true
+  assign show_country = true
+  if languages == false
+    assign show_lang = false
+  endif
+  if countries == false
+    assign show_country = false
+  endif
+  if localization.available_languages.size < 2
+    assign show_lang = false
+  endif
+  if localization.available_countries.size < 2
+    assign show_country = false
+  endif
+-%}
+{%- if show_lang or show_country -%}
 <wt-localization class="localization {{ class }}">
   {%- form 'localization', id: id -%}
-    {%- if localization.available_languages.size > 1 -%}
+    {%- if show_lang -%}
       <label class="visually-hidden" for="{{ id }}-lang">{{ 'general.language' | t }}</label>
       <select id="{{ id }}-lang" class="localization__select" data-name="locale_code" aria-label="{{ 'general.language' | t }}">
         {%- for language in localization.available_languages -%}
@@ -11,11 +27,11 @@
       </select>
       <input type="hidden" name="locale_code" value="{{ localization.language.iso_code }}">
     {%- endif -%}
-    {%- if localization.available_countries.size > 1 -%}
+    {%- if show_country -%}
       <label class="visually-hidden" for="{{ id }}-country">{{ 'general.country' | t }}</label>
       <select id="{{ id }}-country" class="localization__select" data-name="country_code" aria-label="{{ 'general.country' | t }}">
         {%- for country in localization.available_countries -%}
-          <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})</option>
+          <option value="{{ country.iso_code }}" {% if country.iso_code == localization.country.iso_code %}selected{% endif %}>{{ country.name }} ({{ country.currency.iso_code }})</option>
         {%- endfor -%}
       </select>
       <input type="hidden" name="country_code" value="{{ localization.country.iso_code }}">

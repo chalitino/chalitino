@@ -4,9 +4,9 @@
   "sections": {
     "footer": {
       "type": "footer",
-      "settings": { "color_scheme": "scheme-2", "show_address": true, "show_newsletter": true, "show_social": true, "show_payment": true },
+      "settings": { "color_scheme": "scheme-3", "show_address": true, "show_trade": true, "show_newsletter": true, "show_social": true, "show_localization": true, "show_payment": true },
       "blocks": {
-        "m1": { "type": "menu", "settings": { "heading": "Assortiment", "menu": "wico-shop" } },
+        "m1": { "type": "menu", "settings": { "heading": "Assortiment", "menu": "b2b-categorieen" } },
         "m2": { "type": "menu", "settings": { "heading": "Zakelijk", "menu": "b2b-footer" } },
         "m3": { "type": "menu", "settings": { "heading": "Service", "menu": "wico-service" } }
       },

@@ -1,7 +1,8 @@
 {%- comment -%}
-  Price for a product or variant, respecting trade access and "on request" products.
-  Accepts: product (Product), variant (Variant, optional), show_range (Boolean), show_rrp (Boolean),
-           show_unit (Boolean), size ('s' | 'm' | 'l'), trade ('true' | 'false', optional)
+  Price for a product or variant, respecting trade access, VAT display and 'on request' products.
+  Accepts: product (Product), variant (Variant, optional), trade ('true'|'false', optional), size ('s'|'m'|'l'),
+           show_range (Boolean), show_rrp (Boolean), show_unit (Boolean), show_carton (Boolean), show_incl (Boolean, default true)
+  Approved trade customers see excl. btw with an incl. line; consumers (price_access = everyone) see incl. btw.
 {%- endcomment -%}
 {%- liquid
   assign target = variant | default: product.selected_or_first_available_variant | default: product.variants.first
@@ -12,6 +13,19 @@
     assign trade = trade | strip
   endif
   assign size = size | default: 'm'
+  assign b2b_customer = false
+  if customer
+    if settings.trade_tag != blank and customer.tags contains settings.trade_tag
+      assign b2b_customer = true
+    endif
+    assign mfk = settings.trade_metafield | split: '.'
+    if mfk.size == 2
+      assign flag = customer.metafields[mfk[0]][mfk[1]].value
+      if flag == true or flag == 'true'
+        assign b2b_customer = true
+      endif
+    endif
+  endif
   assign on_request = false
   assign orq = settings.on_request_metafield | split: '.'
   if orq.size == 2
@@ -23,8 +37,30 @@
   if settings.zero_price_on_request and target.price == 0
     assign on_request = true
   endif
+  assign btw = settings.btw_percentage | default: 21
+  assign factor = btw | plus: 100 | times: 1.0 | divided_by: 100.0
+  if cart.taxes_included
+    assign incl = target.price
+    assign excl = target.price | times: 1.0 | divided_by: factor | round
+    assign cmp_incl = target.compare_at_price
+    assign cmp_excl = target.compare_at_price | times: 1.0 | divided_by: factor | round
+  else
+    assign excl = target.price
+    assign incl = target.price | times: factor | round
+    assign cmp_excl = target.compare_at_price
+    assign cmp_incl = target.compare_at_price | times: factor | round
+  endif
+  assign carton = 0
+  assign ck = settings.carton_metafield | split: '.'
+  if ck.size == 2
+    assign carton = product.metafields[ck[0]][ck[1]].value | default: 0 | times: 1
+  endif
+  assign show_incl_line = true
+  if show_incl == false
+    assign show_incl_line = false
+  endif
 -%}
-<div class="price price--{{ size }}{% if target.compare_at_price > target.price %} price--sale{% endif %}" data-price>
+<div class="price price--{{ size }}{% if target.compare_at_price > target.price %} price--sale{% endif %}" data-price data-excl="{{ excl }}" data-incl="{{ incl }}" data-carton="{{ carton }}">
   {%- if trade != 'true' -%}
     {%- if customer -%}
       <span class="price__locked">{% render 'icon', name: 'lock', size: 14 %}{{ 'products.product.trade.awaiting_approval' | t }}</span>
@@ -33,20 +69,26 @@
     {%- endif -%}
   {%- elsif on_request -%}
     <span class="price__request">{{ 'products.product.on_request' | t }}</span>
-  {%- else -%}
+  {%- elsif b2b_customer -%}
     {%- if show_range and product.price_varies -%}
-      {%- assign low = product.price_min | money -%}
+      {%- if cart.taxes_included -%}{%- assign low = product.price_min | times: 1.0 | divided_by: factor | round | money -%}{%- else -%}{%- assign low = product.price_min | money -%}{%- endif -%}
       <span class="price__current">{{ 'products.product.from_price_html' | t: price: low }}</span>
     {%- else -%}
       {%- if target.compare_at_price > target.price -%}
         <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
-        <s class="price__compare">{{ target.compare_at_price | money }}</s>
+        <s class="price__compare">{{ cmp_excl | money }}</s>
         <span class="visually-hidden">{{ 'products.product.sale_price' | t }}</span>
       {%- endif -%}
-      <span class="price__current">{{ target.price | money }}</span>
+      <span class="price__current">{{ excl | money }}</span>
     {%- endif -%}
-    {%- if settings.show_tax_note -%}
-      <span class="price__tax">{% if cart.taxes_included %}{{ 'products.product.incl_vat' | t }}{% else %}{{ 'products.product.excl_vat' | t }}{% endif %}</span>
+    <span class="price__per">{{ 'products.product.per_bag' | t }}{% if settings.show_tax_note %} · {{ 'products.product.excl_vat' | t }}{% endif %}</span>
+    {%- if show_carton and settings.show_carton and carton > 1 -%}
+      {%- assign carton_price = excl | times: carton | money -%}
+      <span class="price__carton">{{ 'products.product.carton_price' | t: price: carton_price, count: carton }}</span>
+    {%- endif -%}
+    {%- if show_incl_line and settings.show_tax_note -%}
+      {%- assign incl_money = incl | money -%}
+      <span class="price__incl">{{ 'products.product.incl_line' | t: price: incl_money }}</span>
     {%- endif -%}
     {%- if show_unit and target.unit_price_measurement -%}
       <span class="price__unit">{{ target.unit_price | money }} {{ 'products.product.per' | t }} {% if target.unit_price_measurement.reference_value != 1 %}{{ target.unit_price_measurement.reference_value }} {% endif %}{{ target.unit_price_measurement.reference_unit }}</span>
@@ -58,15 +100,37 @@
         if rrp_key.size == 2
           assign rrp = target.metafields[rrp_key[0]][rrp_key[1]].value | default: product.metafields[rrp_key[0]][rrp_key[1]].value
         endif
+        assign rrp_cents = 0
+        if rrp != blank
+          if rrp.amount
+            assign rrp_cents = rrp.amount | times: 100 | round
+          else
+            assign rrp_cents = rrp | times: 100 | round
+          endif
+        endif
       -%}
-      {%- if rrp != blank -%}
-        {%- if rrp.amount -%}
-          {%- assign rrp_cents = rrp.amount | times: 100 -%}
-          <span class="price__rrp">{{ 'products.product.rrp' | t }}: {{ rrp_cents | money }} <small>{{ 'products.product.rrp_note' | t }}</small></span>
-        {%- else -%}
-          <span class="price__rrp">{{ 'products.product.rrp' | t }}: {{ rrp }} <small>{{ 'products.product.rrp_note' | t }}</small></span>
-        {%- endif -%}
+      {%- if rrp_cents > 0 -%}
+        {%- assign rrp_excl = rrp_cents | times: 1.0 | divided_by: factor -%}
+        {%- assign margin = rrp_excl | minus: excl | times: 100.0 | divided_by: rrp_excl | round -%}
+        {%- assign rrp_money = rrp_cents | money -%}
+        <span class="price__rrp">{{ 'products.product.rrp' | t }} {{ rrp_money }}{% if margin > 0 and margin < 100 %} · {{ 'products.product.margin' | t: percent: margin }}{% endif %}</span>
       {%- endif -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- if show_range and product.price_varies -%}
+      {%- if cart.taxes_included -%}{%- assign low = product.price_min | money -%}{%- else -%}{%- assign low = product.price_min | times: factor | round | money -%}{%- endif -%}
+      <span class="price__current">{{ 'products.product.from_price_html' | t: price: low }}</span>
+    {%- else -%}
+      {%- if target.compare_at_price > target.price -%}
+        <span class="visually-hidden">{{ 'products.product.regular_price' | t }}</span>
+        <s class="price__compare">{{ cmp_incl | money }}</s>
+        <span class="visually-hidden">{{ 'products.product.sale_price' | t }}</span>
+      {%- endif -%}
+      <span class="price__current">{{ incl | money }}</span>
+    {%- endif -%}
+    {%- if settings.show_tax_note -%}<span class="price__tax">{{ 'products.product.incl_vat' | t }}</span>{%- endif -%}
+    {%- if show_unit and target.unit_price_measurement -%}
+      <span class="price__unit">{{ target.unit_price | money }} {{ 'products.product.per' | t }} {% if target.unit_price_measurement.reference_value != 1 %}{{ target.unit_price_measurement.reference_value }} {% endif %}{{ target.unit_price_measurement.reference_unit }}</span>
     {%- endif -%}
   {%- endif -%}
 </div>

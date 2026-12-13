@@ -1,111 +1,158 @@
 {%- liquid
   assign menu = section.settings.menu
+  assign species_menu = section.settings.species_menu
   capture trade
     render 'trade-access'
   endcapture
   assign trade = trade | strip
+  assign mega_title = section.settings.mega_item | downcase | strip
+  assign apply_url = section.settings.apply_url | default: routes.account_register_url
+  assign fav_url = routes.root_url | append: 'pages/' | append: settings.favorites_page
+  assign qo_url = routes.root_url | append: 'pages/' | append: settings.quick_order_page
+  assign company = customer.metafields.custom.bedrijfsnaam | default: customer.first_name
 -%}
-<wt-header class="header color-{{ section.settings.color_scheme }}" data-section-id="{{ section.id }}">
-  <div class="page-width">
-    <div class="header__inner">
-      <div class="header__left">
-        <button class="icon-btn header__btn" type="button" data-open="MenuDrawer" aria-label="{{ 'accessibility.open_menu' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'menu', size: 22 %}</button>
-        <button class="icon-btn header__btn" type="button" data-open="SearchDialog" aria-label="{{ 'accessibility.open_search' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'search', size: 20 %}</button>
+<div class="header-wrap">
+  {%- if section.settings.show_utility -%}
+    <div class="utility color-{{ section.settings.color_scheme }}">
+      <div class="page-width utility__inner">
+        <div class="utility__left">
+          {%- if section.settings.show_cutoff -%}
+            {%- assign now_epoch = 'now' | date: '%s' -%}
+            {%- assign now_offset = 'now' | date: '%z' -%}
+            <wt-cutoff class="status" data-time="{{ settings.cutoff_time | default: '15:00' }}" data-days="{{ settings.cutoff_days | default: '1,2,3,4,5' }}" data-now="{{ now_epoch }}" data-offset="{{ now_offset }}" data-before="{{ 'header.cutoff_before' | t: time: '[time]' | escape }}" data-remaining="{{ 'header.cutoff_remaining' | t: time: '[time]' | escape }}" data-after="{{ 'header.cutoff_after' | t: day: '[day]' | escape }}" data-day-names="{{ 'header.day_names' | t | escape }}"><span data-cutoff-text>{{ 'header.cutoff_loading' | t }}</span></wt-cutoff>
+          {%- endif -%}
+          {%- if section.settings.utility_text != blank -%}<span class="utility__text">{{ section.settings.utility_text | escape }}</span>{%- endif -%}
+        </div>
+        <div class="utility__right">
+          {%- for link in section.settings.utility_menu.links limit: 4 -%}
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {%- endfor -%}
+          {%- if shop.customer_accounts_enabled -%}
+            {%- if customer -%}
+              <a href="{{ routes.account_url }}">{% if trade == 'true' and company != blank %}{{ 'header.business' | t }} · {{ company | escape }}{% else %}{{ 'header.my_account' | t }}{% endif %}</a>
+            {%- else -%}
+              <a href="{{ routes.account_login_url }}">{{ 'header.login' | t }}</a>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if section.settings.show_localization and localization.available_languages.size > 1 -%}
+            {% render 'localization', id: 'UtilityLocalization', languages: true, countries: false %}
+          {%- endif -%}
+        </div>
       </div>
+    </div>
+  {%- endif -%}
 
-      <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ 'accessibility.logo_link' | t }}">
-        {%- render 'logo', form: 'wordmark', width: settings.logo_width -%}
-      </a>
+  <wt-header class="header color-{{ section.settings.color_scheme }}" data-section-id="{{ section.id }}">
+    <div class="page-width">
+      <div class="header__inner">
+        <div class="header__left">
+          <button class="icon-btn header__btn" type="button" data-open="MenuDrawer" aria-label="{{ 'accessibility.open_menu' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'menu', size: 22 %}</button>
+          <button class="icon-btn header__btn" type="button" data-open="SearchDialog" aria-label="{{ 'accessibility.open_search' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'search', size: 20 %}</button>
+        </div>
 
-      <nav class="nav" aria-label="{{ 'header.nav_label' | t }}">
-        <ul class="nav__list" role="list">
-          {%- for link in menu.links -%}
-            {%- liquid
-              assign has_sub = false
-              if link.links.size > 0
-                assign has_sub = true
-              endif
-              assign is_mega = false
-              for child in link.links
-                if child.links.size > 0
-                  assign is_mega = true
+        <a class="header__logo" href="{{ routes.root_url }}" aria-label="{{ 'accessibility.logo_link' | t }}">
+          {%- render 'logo', form: 'wordmark', width: settings.logo_width -%}
+        </a>
+
+        <nav class="nav" aria-label="{{ 'header.nav_label' | t }}">
+          <ul class="nav__list" role="list">
+            {%- for link in menu.links -%}
+              {%- liquid
+                assign title_lc = link.title | downcase | strip
+                assign kind = 'link'
+                if title_lc == mega_title and section.settings.mega_item != blank
+                  assign kind = 'mega'
+                elsif link.links.size > 0
+                  assign kind = 'drop'
                 endif
-              endfor
-            -%}
-            <li class="nav__item{% if has_sub %} nav__item--has-sub{% endif %}{% if is_mega %} nav__item--mega{% endif %}">
-              <a class="nav__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}{% if has_sub %} aria-expanded="false" aria-haspopup="true"{% endif %}>
-                {{ link.title | escape }}
-                {%- if has_sub %}{% render 'icon', name: 'chevron-down', size: 14 %}{% endif -%}
-              </a>
-              {%- if has_sub -%}
-                {%- if is_mega -%}
+              -%}
+              <li class="nav__item{% if kind != 'link' %} nav__item--has-sub{% endif %}{% if kind == 'mega' %} nav__item--mega{% endif %}">
+                <a class="nav__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}{% if kind != 'link' %} aria-expanded="false" aria-haspopup="true"{% endif %}>
+                  {{ link.title | escape }}
+                  {%- if kind != 'link' %}{% render 'icon', name: 'chevron-down', size: 14 %}{% endif -%}
+                </a>
+                {%- if kind == 'mega' -%}
                   <div class="nav__dropdown nav__dropdown--mega">
-                    {%- for child in link.links -%}
+                    <div class="nav__col{% if link.links.size > 6 %} nav__col--wide{% endif %}">
+                      <a class="nav__col-title" href="{{ link.url }}">{{ 'header.categories' | t }}</a>
+                      <ul class="nav__sub{% if link.links.size > 6 %} nav__sub--cols{% endif %}" role="list">
+                        {%- for child in link.links -%}
+                          <li><a class="nav__sublink" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                        {%- endfor -%}
+                        <li><a class="nav__sublink nav__sublink--all" href="{{ link.url }}">{{ 'general.view_all' | t }}</a></li>
+                      </ul>
+                    </div>
+                    {%- if species_menu != blank and species_menu.links.size > 0 -%}
                       <div class="nav__col">
-                        <a class="eyebrow nav__col-title" href="{{ child.url }}">{{ child.title | escape }}</a>
-                        {%- if child.links.size > 0 -%}
-                          <ul class="nav__sub{% if child.links.size > 6 %} nav__sub--cols{% endif %}" role="list">
-                            {%- for grand in child.links -%}
-                              {%- capture sp -%}{%- render 'species', text: grand.title -%}{%- endcapture -%}
-                              {%- assign sp = sp | strip | split: '|' -%}
-                              <li><a class="nav__sublink" href="{{ grand.url }}"{% if grand.current %} aria-current="page"{% endif %}>{% if sp[0] != 'other' %}<span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{% endif %}{{ grand.title | escape }}</a></li>
-                            {%- endfor -%}
-                          </ul>
-                        {%- endif -%}
+                        <span class="nav__col-title">{{ 'header.per_species' | t }}</span>
+                        <ul class="nav__sub" role="list">
+                          {%- for s in species_menu.links -%}
+                            {%- capture sp -%}{%- render 'species', text: s.title -%}{%- endcapture -%}
+                            {%- assign sp = sp | strip | split: '|' -%}
+                            <li><a class="nav__sublink" href="{{ s.url }}"{% if s.current %} aria-current="page"{% endif %}><span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{{ s.title | escape }}</a></li>
+                          {%- endfor -%}
+                        </ul>
                       </div>
-                    {%- endfor -%}
+                    {%- endif -%}
+                    <div class="nav__promo">
+                      {%- render 'promo-tile', species: section.settings.promo_species, dog: section.settings.promo_dog, title: section.settings.promo_title, line: section.settings.promo_line, link: section.settings.promo_link, size: 's', flip: true -%}
+                    </div>
                   </div>
-                {%- else -%}
+                {%- elsif kind == 'drop' -%}
                   <div class="nav__dropdown">
-                    <ul class="nav__sub{% if link.links.size > 7 %} nav__sub--cols{% endif %}" role="list">
+                    <ul class="nav__sub" role="list">
                       {%- for child in link.links -%}
                         {%- capture sp -%}{%- render 'species', text: child.title -%}{%- endcapture -%}
                         {%- assign sp = sp | strip | split: '|' -%}
                         <li><a class="nav__sublink" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{% if sp[0] != 'other' %}<span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{% endif %}{{ child.title | escape }}</a></li>
                       {%- endfor -%}
-                      {%- if link.url != '#' and link.url != blank -%}
-                        <li><a class="nav__sublink nav__sublink--all" href="{{ link.url }}">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right', size: 14 %}</a></li>
-                      {%- endif -%}
                     </ul>
                   </div>
                 {%- endif -%}
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        </ul>
-      </nav>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </nav>
 
-      <div class="header__actions">
-        <button class="icon-btn header__btn header__search" type="button" data-open="SearchDialog" aria-label="{{ 'accessibility.open_search' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'search', size: 20 %}</button>
-        {%- if shop.customer_accounts_enabled -%}
-          <a class="icon-btn header__btn" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{% if customer %}{{ 'header.my_account' | t }}{% else %}{{ 'header.login' | t }}{% endif %}">{% render 'icon', name: 'user', size: 20 %}</a>
-        {%- endif -%}
-        {%- if settings.cart_type == 'drawer' -%}
-          <button class="icon-btn header__btn header__cart" type="button" data-open="CartDrawer" aria-label="{{ 'accessibility.open_cart' | t }}" aria-haspopup="dialog">
-            {% render 'icon', name: 'cart', size: 20 %}
-            <span class="cart-count" data-cart-count data-count="{{ cart.item_count }}" aria-hidden="true">{{ cart.item_count }}</span>
-            <span class="visually-hidden">{{ 'header.cart_items' | t: count: cart.item_count }}</span>
-          </button>
-        {%- else -%}
-          <a class="icon-btn header__btn header__cart" href="{{ routes.cart_url }}" aria-label="{{ 'accessibility.open_cart' | t }}">
-            {% render 'icon', name: 'cart', size: 20 %}
-            <span class="cart-count" data-cart-count data-count="{{ cart.item_count }}" aria-hidden="true">{{ cart.item_count }}</span>
-            <span class="visually-hidden">{{ 'header.cart_items' | t: count: cart.item_count }}</span>
-          </a>
-        {%- endif -%}
-        {%- if section.settings.show_apply and shop.customer_accounts_enabled -%}
-          {%- if customer == nil -%}
-            <a class="btn btn--small header__apply" href="{{ section.settings.apply_url | default: routes.account_register_url }}">{% if section.settings.apply_label != blank %}{{ section.settings.apply_label | escape }}{% else %}{{ 'header.apply' | t }}{% endif %}</a>
-          {%- elsif trade != 'true' -%}
-            <a class="btn btn--small btn--secondary header__apply" href="{{ routes.account_url }}">{{ 'products.product.trade.awaiting_approval' | t }}</a>
+        <div class="header__actions">
+          <button class="icon-btn header__btn header__search" type="button" data-open="SearchDialog" aria-label="{{ 'accessibility.open_search' | t }}" aria-haspopup="dialog">{% render 'icon', name: 'search', size: 20 %}</button>
+          {%- if section.settings.show_favorites -%}
+            <a class="icon-btn header__btn" href="{{ fav_url }}" aria-label="{{ 'header.favorites' | t }}">
+              {% render 'icon', name: 'heart', size: 20 %}
+              <span class="count-badge" data-fav-count data-count="0" aria-hidden="true">0</span>
+            </a>
           {%- endif -%}
-        {%- endif -%}
+          {%- if shop.customer_accounts_enabled -%}
+            <a class="icon-btn header__btn" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{% if customer %}{{ 'header.my_account' | t }}{% else %}{{ 'header.login' | t }}{% endif %}">{% render 'icon', name: 'user', size: 20 %}</a>
+          {%- endif -%}
+          {%- if settings.cart_type == 'drawer' -%}
+            <button class="icon-btn header__btn header__cart" type="button" data-open="CartDrawer" aria-label="{{ 'accessibility.open_cart' | t }}" aria-haspopup="dialog">
+              {% render 'icon', name: 'cart', size: 20 %}
+              <span class="count-badge" data-cart-count data-count="{{ cart.item_count }}" aria-hidden="true">{{ cart.item_count }}</span>
+              <span class="visually-hidden">{{ 'header.cart_items' | t: count: cart.item_count }}</span>
+            </button>
+          {%- else -%}
+            <a class="icon-btn header__btn header__cart" href="{{ routes.cart_url }}" aria-label="{{ 'accessibility.open_cart' | t }}">
+              {% render 'icon', name: 'cart', size: 20 %}
+              <span class="count-badge" data-cart-count data-count="{{ cart.item_count }}" aria-hidden="true">{{ cart.item_count }}</span>
+              <span class="visually-hidden">{{ 'header.cart_items' | t: count: cart.item_count }}</span>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.show_apply -%}
+            {%- if trade == 'true' -%}
+              <a class="btn btn--small header__pill" href="{{ qo_url }}">{% render 'icon', name: 'bolt', size: 16 %}{{ 'header.quick_order' | t }}</a>
+            {%- elsif customer -%}
+              <a class="btn btn--small btn--secondary header__pill" href="{{ routes.account_url }}">{{ 'header.pending' | t }}</a>
+            {%- else -%}
+              <a class="btn btn--small header__pill" href="{{ apply_url }}">{% if section.settings.apply_label != blank %}{{ section.settings.apply_label | escape }}{% else %}{{ 'header.apply' | t }}{% endif %}</a>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
       </div>
     </div>
-  </div>
-</wt-header>
+  </wt-header>
+</div>
 
-{%- comment -%} Mobile menu drawer {%- endcomment -%}
 <wt-drawer id="MenuDrawer" class="menu-drawer">
   <dialog class="drawer drawer--left" aria-label="{{ 'header.mobile_nav_label' | t }}">
     <div class="drawer__panel">
@@ -117,73 +164,60 @@
         <nav aria-label="{{ 'header.mobile_nav_label' | t }}">
           <ul class="menu-drawer__list" role="list">
             {%- for link in menu.links -%}
-              <li class="menu-drawer__item" style="--i: {{ forloop.index0 }}">
-                {%- if link.links.size > 0 -%}
-                  <details>
+              {%- assign title_lc = link.title | downcase | strip -%}
+              <li class="menu-drawer__item">
+                {%- if link.links.size > 0 or title_lc == mega_title -%}
+                  <details{% if link.child_active %} open{% endif %}>
                     <summary class="menu-drawer__summary" aria-haspopup="true">{{ link.title | escape }} {% render 'icon', name: 'chevron-down', size: 20 %}</summary>
                     <div class="menu-drawer__sub">
-                      {%- if link.url != '#' and link.url != blank -%}
-                        <a class="menu-drawer__sublink" href="{{ link.url }}">{{ 'general.view_all' | t }} {% render 'icon', name: 'arrow-right', size: 14 %}</a>
-                      {%- endif -%}
+                      {%- if link.url != '#' and link.url != blank -%}<a class="menu-drawer__sublink" href="{{ link.url }}"><strong>{{ 'general.view_all' | t }}</strong></a>{%- endif -%}
                       {%- for child in link.links -%}
                         {%- capture sp -%}{%- render 'species', text: child.title -%}{%- endcapture -%}
                         {%- assign sp = sp | strip | split: '|' -%}
-                        {%- if child.links.size > 0 -%}
-                          <span class="eyebrow" style="padding: .8rem .5rem .2rem">{{ child.title | escape }}</span>
-                          {%- for grand in child.links -%}
-                            {%- capture sp2 -%}{%- render 'species', text: grand.title -%}{%- endcapture -%}
-                            {%- assign sp2 = sp2 | strip | split: '|' -%}
-                            <a class="menu-drawer__sublink" href="{{ grand.url }}">{% if sp2[0] != 'other' %}<span class="species-dot" style="--species: {{ sp2[1] }}" aria-hidden="true"></span>{% endif %}{{ grand.title | escape }}</a>
-                          {%- endfor -%}
-                        {%- else -%}
-                          <a class="menu-drawer__sublink" href="{{ child.url }}">{% if sp[0] != 'other' %}<span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{% endif %}{{ child.title | escape }}</a>
-                        {%- endif -%}
+                        <a class="menu-drawer__sublink" href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{% if sp[0] != 'other' %}<span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{% endif %}{{ child.title | escape }}</a>
                       {%- endfor -%}
+                      {%- if title_lc == mega_title and species_menu != blank -%}
+                        <span class="menu-drawer__group">{{ 'header.per_species' | t }}</span>
+                        {%- for s in species_menu.links -%}
+                          {%- capture sp -%}{%- render 'species', text: s.title -%}{%- endcapture -%}
+                          {%- assign sp = sp | strip | split: '|' -%}
+                          <a class="menu-drawer__sublink" href="{{ s.url }}"><span class="species-dot" style="--species: {{ sp[1] }}" aria-hidden="true"></span>{{ s.title | escape }}</a>
+                        {%- endfor -%}
+                      {%- endif -%}
                     </div>
                   </details>
                 {%- else -%}
-                  <a class="menu-drawer__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }} {% render 'icon', name: 'arrow-right', size: 20 %}</a>
+                  <a class="menu-drawer__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
                 {%- endif -%}
               </li>
             {%- endfor -%}
           </ul>
         </nav>
-      </div>
-      <div class="drawer__foot menu-drawer__foot">
-        {%- if shop.customer_accounts_enabled -%}
-          {%- if customer -%}
-            <a class="btn btn--secondary btn--full" href="{{ routes.account_url }}">{% render 'icon', name: 'user', size: 18 %} {{ 'header.my_account' | t }}</a>
-          {%- else -%}
-            <a class="btn btn--full" href="{{ section.settings.apply_url | default: routes.account_register_url }}">{% if section.settings.apply_label != blank %}{{ section.settings.apply_label | escape }}{% else %}{{ 'header.apply' | t }}{% endif %}</a>
-            <a class="btn btn--secondary btn--full" href="{{ routes.account_login_url }}">{{ 'header.login' | t }}</a>
+        <div class="menu-drawer__foot">
+          <div class="menu-drawer__links">
+            {%- if trade == 'true' -%}
+              <a href="{{ qo_url }}">{% render 'icon', name: 'bolt', size: 18 %}{{ 'header.quick_order' | t }}</a>
+            {%- endif -%}
+            {%- if section.settings.show_favorites -%}
+              <a href="{{ fav_url }}">{% render 'icon', name: 'heart', size: 18 %}{{ 'header.favorites' | t }} <span class="badge badge--cream" data-fav-count data-count="0">0</span></a>
+            {%- endif -%}
+            {%- if shop.customer_accounts_enabled -%}
+              {%- if customer -%}
+                <a href="{{ routes.account_url }}">{% render 'icon', name: 'user', size: 18 %}{{ 'header.my_account' | t }}</a>
+              {%- else -%}
+                <a href="{{ routes.account_login_url }}">{% render 'icon', name: 'user', size: 18 %}{{ 'header.login' | t }}</a>
+              {%- endif -%}
+            {%- endif -%}
+          </div>
+          {%- if section.settings.show_apply and customer == nil -%}
+            <a class="btn btn--full" href="{{ apply_url }}">{% if section.settings.apply_label != blank %}{{ section.settings.apply_label | escape }}{% else %}{{ 'header.apply' | t }}{% endif %}</a>
+          {%- elsif section.settings.show_apply and trade != 'true' -%}
+            <a class="btn btn--full btn--secondary" href="{{ routes.account_url }}">{{ 'header.pending' | t }}</a>
           {%- endif -%}
-        {%- endif -%}
-        <div class="menu-drawer__meta">
-          {%- if settings.org_phone != blank -%}<a href="tel:{{ settings.org_phone | remove: ' ' }}" class="text-link">{% render 'icon', name: 'phone', size: 16 %} {{ settings.org_phone }}</a>{%- endif -%}
-          {%- render 'localization', id: 'MenuLocalization' -%}
+          {%- if localization.available_languages.size > 1 or localization.available_countries.size > 1 -%}
+            {% render 'localization', id: 'MenuLocalization', languages: true, countries: true %}
+          {%- endif -%}
         </div>
-      </div>
-    </div>
-  </dialog>
-</wt-drawer>
-
-{%- comment -%} Search dialog {%- endcomment -%}
-<wt-drawer id="SearchDialog">
-  <dialog class="search-dialog" aria-label="{{ 'general.search' | t }}">
-    <div class="search-dialog__panel">
-      <div class="page-width">
-        <wt-predictive-search>
-          <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
-            <input type="hidden" name="type" value="product,article,page,collection">
-            <input type="hidden" name="options[prefix]" value="last">
-            {% render 'icon', name: 'search', size: 22 %}
-            <input class="search-form__input" type="search" name="q" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="{{ 'general.search_placeholder' | t }}" aria-label="{{ 'general.search' | t }}" autofocus>
-            <button class="btn btn--small" type="submit">{{ 'general.search_submit' | t }}</button>
-            <button class="icon-btn" type="button" data-close aria-label="{{ 'accessibility.close_search' | t }}">{% render 'icon', name: 'close', size: 22 %}</button>
-          </form>
-          <div class="search-results" data-results hidden></div>
-          <p class="visually-hidden" data-status aria-live="polite"></p>
-        </wt-predictive-search>
       </div>
     </div>
   </dialog>
@@ -192,14 +226,30 @@
 {% schema %}
 {
   "name": "Koptekst",
-  "class": "header-wrap",
+  "class": "section-header",
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-1" },
-    { "type": "link_list", "id": "menu", "label": "Hoofdmenu", "default": "main-menu", "info": "Kies het B2B-menu. Submenu's worden dropdowns; een derde niveau wordt een breed menu met kolommen." },
-    { "type": "header", "content": "Zakelijk" },
-    { "type": "checkbox", "id": "show_apply", "label": "Knop 'Account aanvragen' tonen", "default": true },
-    { "type": "text", "id": "apply_label", "label": "Knoptekst", "default": "Account aanvragen" },
-    { "type": "url", "id": "apply_url", "label": "Link van de knop", "info": "Leeg = registratiepagina." }
+    { "type": "link_list", "id": "menu", "label": "Hoofdmenu", "default": "b2b-nav" },
+    { "type": "text", "id": "mega_item", "label": "Menu-item met het grote uitklapmenu", "default": "Assortiment", "info": "De naam van het menu-item. Zijn sub-items worden categorieën; daarnaast komt 'Per diersoort' en de hondentegel." },
+    { "type": "link_list", "id": "species_menu", "label": "Menu 'Per diersoort'", "default": "diersoorten" },
+    { "type": "header", "content": "Bovenste regel (desktop)" },
+    { "type": "checkbox", "id": "show_utility", "label": "Bovenste regel tonen", "default": true },
+    { "type": "checkbox", "id": "show_cutoff", "label": "Besteltijd tonen", "default": true, "info": "Tijd en dagen staan onder Thema-instellingen → Zakelijk." },
+    { "type": "text", "id": "utility_text", "label": "Tekst links", "default": "Voor dierenwinkels, groothandel en merken" },
+    { "type": "link_list", "id": "utility_menu", "label": "Links rechts (max. 4)", "default": "b2b-footer" },
+    { "type": "checkbox", "id": "show_localization", "label": "Taalkeuze tonen", "default": true },
+    { "type": "header", "content": "Knoppen rechts" },
+    { "type": "checkbox", "id": "show_favorites", "label": "Favorieten tonen", "default": true },
+    { "type": "checkbox", "id": "show_apply", "label": "Actieknop tonen", "default": true, "info": "Bezoekers: Account aanvragen. Goedgekeurde klanten: Snel bestellen." },
+    { "type": "text", "id": "apply_label", "label": "Tekst actieknop (bezoekers)", "default": "Account aanvragen" },
+    { "type": "url", "id": "apply_url", "label": "Link actieknop (bezoekers)" },
+    { "type": "header", "content": "Hondentegel in het uitklapmenu" },
+    { "type": "select", "id": "promo_species", "label": "Kleur", "default": "chicken", "options": [
+      { "value": "", "label": "Crème" }, { "value": "beef", "label": "Rund" }, { "value": "chicken", "label": "Kip" }, { "value": "turkey", "label": "Kalkoen" }, { "value": "duck", "label": "Eend" }, { "value": "ostrich", "label": "Struisvogel" }, { "value": "lamb", "label": "Lam" }, { "value": "goat", "label": "Geit" }, { "value": "deer", "label": "Hert" }, { "value": "wild_boar", "label": "Wild zwijn" }, { "value": "pork", "label": "Varken" }, { "value": "horse", "label": "Paard" }, { "value": "rabbit", "label": "Konijn" }, { "value": "camel", "label": "Kameel" }, { "value": "fish", "label": "Vis" }, { "value": "yak", "label": "Yakmelk" }, { "value": "supplement", "label": "Supplement" } ] },
+    { "type": "range", "id": "promo_dog", "label": "Hond", "min": 1, "max": 10, "step": 1, "default": 4 },
+    { "type": "text", "id": "promo_title", "label": "Kop", "default": "Nieuw op het schap" },
+    { "type": "text", "id": "promo_line", "label": "Handgeschreven regel", "default": "elke maand iets nieuws" },
+    { "type": "url", "id": "promo_link", "label": "Link" }
   ]
 }
 {% endschema %}

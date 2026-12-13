@@ -1,0 +1,14 @@
+{%- comment -%} Outputs the dog number mapped to a collection handle (theme setting dog_map, "handle:n" per line). Accepts: handle, fallback {%- endcomment -%}
+{%- liquid
+  assign result = fallback | default: settings.dog_empty | default: 9
+  assign lines = settings.dog_map | newline_to_br | split: '<br />'
+  for line in lines
+    assign pair = line | strip | split: ':'
+    if pair.size == 2
+      assign h = pair[0] | strip
+      if h == handle
+        assign result = pair[1] | strip
+      endif
+    endif
+  endfor
+-%}{{ result }}

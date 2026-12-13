@@ -1,5 +1,10 @@
 {
   "general": {
+    "404": {
+      "title": "Niet in het schap",
+      "text": "Deze pagina bestaat niet of is verhuisd. Onze snacks zijn er nog wel.",
+      "button": "Bekijk het assortiment"
+    },
     "skip_to_content": "Naar de inhoud",
     "search": "Zoeken",
     "search_placeholder": "Zoek snacks, diersoorten of artikelnummers",
@@ -44,11 +49,6 @@
       "current": "Huidige pagina"
     },
     "breadcrumbs": "Kruimelpad",
-    "404": {
-      "title": "Niet in het schap",
-      "text": "Deze pagina bestaat niet of is verhuisd. Onze snacks zijn er nog wel.",
-      "button": "Bekijk het assortiment"
-    },
     "password": {
       "title": "We vullen de schappen",
       "text": "De winkel is nog niet open. Laat je e-mailadres achter en we laten het weten.",
@@ -62,7 +62,8 @@
     "toast_close": "Melding sluiten",
     "error": "Er ging iets mis. Probeer het opnieuw.",
     "powered_by": "Mogelijk gemaakt door Shopify",
-    "tags": "Getagd met {{ tags }}"
+    "tags": "Getagd met {{ tags }}",
+    "undo": "Ongedaan maken"
   },
   "accessibility": {
     "announcer": "Updates",
@@ -93,7 +94,9 @@
     "sold_out": "Uitverkocht",
     "filter_count": "{{ count }} filters actief",
     "expand": "Uitklappen",
-    "collapse": "Inklappen"
+    "collapse": "Inklappen",
+    "previous": "Vorige",
+    "next": "Volgende"
   },
   "header": {
     "apply": "Account aanvragen",
@@ -106,7 +109,18 @@
     },
     "nav_label": "Hoofdnavigatie",
     "mobile_nav_label": "Mobiele navigatie",
-    "trade_hint": "Zakelijke klanten zien inkoopprijzen na goedkeuring."
+    "trade_hint": "Zakelijke klanten zien inkoopprijzen na goedkeuring.",
+    "cutoff_loading": "Bestel voor 15:00, vandaag verzonden",
+    "cutoff_before": "Bestel voor [time], vandaag verzonden",
+    "cutoff_remaining": "nog [time]",
+    "cutoff_after": "Bestel nu, [day] verzonden",
+    "day_names": "zondag,maandag,dinsdag,woensdag,donderdag,vrijdag,zaterdag",
+    "categories": "Categorieën",
+    "per_species": "Per diersoort",
+    "favorites": "Favorieten",
+    "quick_order": "Snel bestellen",
+    "pending": "Aanvraag in behandeling",
+    "business": "Zakelijk"
   },
   "species": {
     "label": "Diersoort",
@@ -226,7 +240,27 @@
         "bags": "zakjes",
         "yes": "Ja",
         "no": "Nee"
-      }
+      },
+      "per_bag": "per zak",
+      "unit": "Eenheid",
+      "unit_bag": "per zak",
+      "unit_carton": "per karton",
+      "carton_note": "1 karton = [count] zakjes",
+      "qty_note_bags": "[bags] zakjes = [cartons] kartons",
+      "qty_rounded": "Afgerond naar [count] zakjes (hele kartons)",
+      "carton_price": "[price] per karton ([count] zakjes)",
+      "incl_line": "[price] incl. btw",
+      "margin": "marge ≈ [percent]%",
+      "stock_ok": "Op voorraad",
+      "stock_low": "Laatste stuks",
+      "stock_backorder": "Op bestelling",
+      "choose_variant": "Kies uitvoering",
+      "add_short": "Toevoegen",
+      "article_short": "Art.",
+      "protein_short": "Eiwit",
+      "fat_short": "Vet",
+      "fav_added": "Bewaard in je favorieten",
+      "fav_removed": "Verwijderd uit je favorieten"
     },
     "facets": {
       "filter": "Filter",
@@ -300,7 +334,8 @@
         "other": "{{ count }} artikelen"
       },
       "shipping_estimate": "Verzendkosten worden bij het afrekenen berekend.",
-      "trade_note": "Prijzen zijn inkoopprijzen excl. btw."
+      "trade_note": "Prijzen zijn inkoopprijzen excl. btw.",
+      "removed": "Verwijderd uit je winkelwagen"
     },
     "search": {
       "title": "Zoeken",

@@ -1,31 +1,52 @@
 {%- liquid
-  assign scheme = section.settings.color_scheme
+  capture trade
+    render 'trade-access'
+  endcapture
+  assign trade = trade | strip
+  assign company = customer.metafields.custom.bedrijfsnaam | default: customer.first_name
+  assign interval = section.settings.interval | default: 6 | times: 1000
 -%}
 {%- if section.blocks.size > 0 -%}
-<div class="announcement color-{{ scheme }}" role="region" aria-label="{{ 'sections.announcement.label' | t | default: 'Mededeling' }}">
+<div class="announcement color-{{ section.settings.color_scheme }}" role="region" aria-label="{{ 'sections.announcement.label' | t }}">
   <div class="page-width">
     <div class="announcement__inner">
-      <wt-marquee class="marquee" data-play="{{ section.settings.autoplay }}">
-        <div class="marquee__viewport">
-        <div class="marquee__track" aria-live="off">
-          {%- for block in section.blocks -%}
-            {%- assign species = block.settings.species -%}
-            <div class="marquee__item" {{ block.shopify_attributes }}>
-              {%- if species != blank -%}<span class="species-dot" style="--species: var(--species-{{ species }})" aria-hidden="true"></span>{%- endif -%}
-              {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
-            </div>
-          {%- endfor -%}
+      <wt-announcement class="announcement__rotator" data-interval="{{ interval }}" data-autoplay="{{ section.settings.autoplay }}" aria-live="off">
+        {%- for block in section.blocks -%}
+          <div class="announcement__item{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }} data-index="{{ forloop.index0 }}">
+            {%- case block.type -%}
+              {%- when 'text' -%}
+                {%- if block.settings.species != blank -%}<span class="species-dot" style="--species: var(--species-{{ block.settings.species }})" aria-hidden="true"></span>{%- endif -%}
+                {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>{%- else -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
+              {%- when 'cutoff' -%}
+                {%- assign now_epoch = 'now' | date: '%s' -%}
+                {%- assign now_offset = 'now' | date: '%z' -%}
+                {% render 'icon', name: 'truck', size: 14 %}
+                <wt-cutoff data-time="{{ settings.cutoff_time | default: '15:00' }}" data-days="{{ settings.cutoff_days | default: '1,2,3,4,5' }}" data-now="{{ now_epoch }}" data-offset="{{ now_offset }}" data-before="{{ 'header.cutoff_before' | t: time: '[time]' | escape }}" data-remaining="{{ 'header.cutoff_remaining' | t: time: '[time]' | escape }}" data-after="{{ 'header.cutoff_after' | t: day: '[day]' | escape }}" data-day-names="{{ 'header.day_names' | t | escape }}"><span data-cutoff-text>{{ 'header.cutoff_loading' | t }}</span></wt-cutoff>
+              {%- when 'trade' -%}
+                {%- if trade == 'true' -%}
+                  {%- assign greet = block.settings.approved_text | replace: '[naam]', company | replace: '[name]', company -%}
+                  <span>{{ greet | escape }}</span>
+                  {%- if settings.quick_order_page != blank -%}<a href="{{ routes.root_url }}pages/{{ settings.quick_order_page }}">{{ 'header.quick_order' | t }}</a>{%- endif -%}
+                {%- elsif customer -%}
+                  <span>{{ 'header.pending' | t }}</span>
+                {%- else -%}
+                  {%- assign apply_url = block.settings.link | default: routes.account_register_url -%}
+                  <a href="{{ apply_url }}">{{ block.settings.visitor_text | escape }}</a>
+                {%- endif -%}
+              {%- when 'accent' -%}
+                <span class="accent">{{ block.settings.text | escape }}</span>
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+      </wt-announcement>
+      {%- if section.blocks.size > 1 -%}
+        <div class="announcement__nav">
+          <button type="button" data-announcement-prev aria-label="{{ 'accessibility.previous' | t }}">{% render 'icon', name: 'chevron-left', size: 16 %}</button>
+          <button type="button" data-announcement-next aria-label="{{ 'accessibility.next' | t }}">{% render 'icon', name: 'chevron-right', size: 16 %}</button>
         </div>
-        </div>
-        {%- if section.blocks.size > 1 -%}
-        <button class="marquee__toggle icon-btn" type="button" aria-pressed="false" aria-label="{{ 'general.pause' | t }}">
-          <span data-icon-pause>{% render 'icon', name: 'pause', size: 14 %}</span>
-          <span data-icon-play hidden>{% render 'icon', name: 'play', size: 14 %}</span>
-        </button>
-        {%- endif -%}
-      </wt-marquee>
-      {%- if section.settings.show_localization and localization.available_languages.size > 1 -%}
-        <div class="announcement__lang">{% render 'localization', id: 'AnnouncementLocalization' %}</div>
+      {%- endif -%}
+      {%- if section.settings.show_localization -%}
+        <div class="announcement__side">{% render 'localization', id: 'AnnouncementLocalization', languages: true, countries: false %}</div>
       {%- endif -%}
     </div>
   </div>
@@ -38,27 +59,40 @@
   "class": "section-announcement",
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Kleurenschema", "default": "scheme-2" },
-    { "type": "checkbox", "id": "autoplay", "label": "Automatisch laten lopen", "default": true, "info": "Bezoekers kunnen altijd pauzeren." },
+    { "type": "checkbox", "id": "autoplay", "label": "Berichten automatisch wisselen", "default": true },
+    { "type": "range", "id": "interval", "label": "Seconden per bericht", "min": 3, "max": 12, "step": 1, "default": 6 },
     { "type": "checkbox", "id": "show_localization", "label": "Taalkeuze tonen", "default": false }
   ],
+  "max_blocks": 4,
   "blocks": [
     {
       "type": "text",
       "name": "Tekst",
       "settings": [
-        { "type": "text", "id": "text", "label": "Tekst", "default": "100% natuurlijk · één ingrediënt" },
+        { "type": "text", "id": "text", "label": "Tekst", "default": "Gratis verzending vanaf € 350 (NL/BE)" },
         { "type": "url", "id": "link", "label": "Link" },
         { "type": "select", "id": "species", "label": "Kleurstip", "default": "", "options": [
           { "value": "", "label": "Geen" }, { "value": "beef", "label": "Rund" }, { "value": "chicken", "label": "Kip" }, { "value": "turkey", "label": "Kalkoen" }, { "value": "duck", "label": "Eend" }, { "value": "ostrich", "label": "Struisvogel" }, { "value": "lamb", "label": "Lam" }, { "value": "goat", "label": "Geit" }, { "value": "deer", "label": "Hert" }, { "value": "wild_boar", "label": "Wild zwijn" }, { "value": "pork", "label": "Varken" }, { "value": "horse", "label": "Paard" }, { "value": "rabbit", "label": "Konijn" }, { "value": "camel", "label": "Kameel" }, { "value": "fish", "label": "Vis" }, { "value": "yak", "label": "Yakmelk" }, { "value": "supplement", "label": "Supplement" } ] }
       ]
-    }
+    },
+    { "type": "cutoff", "name": "Besteltijd (klok)", "limit": 1, "settings": [ { "type": "paragraph", "content": "Toont 'Bestel voor 15:00, vandaag verzonden' met een aftelling. Tijd en dagen: Thema-instellingen → Zakelijk." } ] },
+    {
+      "type": "trade",
+      "name": "Zakelijk (per bezoeker)",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "visitor_text", "label": "Tekst voor bezoekers", "default": "Zakelijk? Vraag een account aan" },
+        { "type": "url", "id": "link", "label": "Link voor bezoekers", "info": "Leeg = registratiepagina." },
+        { "type": "text", "id": "approved_text", "label": "Tekst voor goedgekeurde klanten", "default": "Welkom terug, [naam]", "info": "[naam] wordt de bedrijfsnaam." }
+      ]
+    },
+    { "type": "accent", "name": "Handgeschreven regel", "limit": 1, "settings": [ { "type": "text", "id": "text", "label": "Tekst", "default": "gewoon goed voor je hond" } ] }
   ],
   "default": {
     "blocks": [
-      { "type": "text", "settings": { "text": "100% natuurlijk · één ingrediënt", "species": "chicken" } },
-      { "type": "text", "settings": { "text": "Levering in 15 EU-landen", "species": "fish" } },
+      { "type": "cutoff" },
       { "type": "text", "settings": { "text": "Gratis verzending vanaf € 350 (NL/BE)", "species": "deer" } },
-      { "type": "text", "settings": { "text": "Private label vanaf 1 pallet", "species": "beef" } }
+      { "type": "trade" }
     ]
   }
 }

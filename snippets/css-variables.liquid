@@ -5,13 +5,13 @@
       assign r_m = '4px'
       assign r_l = '8px'
     when 'round'
-      assign r_s = '14px'
-      assign r_m = '22px'
-      assign r_l = '32px'
-    else
-      assign r_s = '10px'
+      assign r_s = '8px'
       assign r_m = '16px'
       assign r_l = '24px'
+    else
+      assign r_s = '4px'
+      assign r_m = '8px'
+      assign r_l = '16px'
   endcase
 -%}
 <style>
@@ -22,7 +22,7 @@
     --body-size: {{ settings.body_size }}px;
     --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
     --page-width: {{ settings.page_width }}px;
-    --section-space: clamp(3.5rem, 8vw, {{ settings.section_spacing }}px);
+    --section-space: clamp(3rem, 6vw, {{ settings.section_spacing }}px);
     --radius-s: {{ r_s }};
     --radius-m: {{ r_m }};
     --radius-l: {{ r_l }};
@@ -32,6 +32,7 @@
     --logo-w-mobile: {{ settings.logo_width_mobile }}px;
     --color-brown: #3B2416;
     --color-cream: #F3E6CF;
+    --color-white: #FFFFFF;
     --species-beef: #E0452C; --species-chicken: #F0B43A; --species-turkey: #D9824A; --species-duck: #B5A58A;
     --species-ostrich: #8C9EB5; --species-lamb: #C4956A; --species-goat: #A8A060; --species-deer: #9DB88A;
     --species-wild_boar: #E8955A; --species-pork: #DE8A86; --species-horse: #A67C6D; --species-rabbit: #C98BB0;
@@ -44,6 +45,7 @@
     --color-muted: {{ scheme.settings.muted }};
     --color-line: {{ scheme.settings.line }};
     --color-surface: {{ scheme.settings.surface }};
+    --color-paper: {{ scheme.settings.paper | default: scheme.settings.surface }};
     --color-button: {{ scheme.settings.button }};
     --color-button-text: {{ scheme.settings.button_text }};
     --color-accent: {{ scheme.settings.accent }};
